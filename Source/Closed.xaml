@@ -1,4 +1,4 @@
-<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="126" Height="102" Stretch="Uniform">
+﻿<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="126" Height="102" Stretch="Uniform">
  <Canvas Width="180" Height="146">
   <Canvas.Resources>
    <LinearGradientBrush x:Key="Shell" StartPoint=".05,.1" EndPoint=".15,1"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#F5F8FF" Offset=".37"/><GradientStop Color="#D9E2F6" Offset=".77"/><GradientStop Color="#B6C6E7" Offset="1"/></LinearGradientBrush>

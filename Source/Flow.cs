@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -31,7 +31,8 @@ internal partial class Studio {
   Bind("BeginGuide",()=>{ShowPage("");if(confirmed=="")FocusModel();else FocusNext();});
   Bind("Step1",FocusModel);Bind("Step2",Choose);
   Bind("Step3",()=>{
-   if(store==null){Notice("请先检查环境",Label("Status").Text);return;}
+   if(isFactory){if(confirmed=="")Scan();else ExportProfile();return;}
+   if(store==null){Notice("请先检查环境",unavailable);return;}
    if(confirmed==""){Scan();return;}if(gif==null){Choose();return;}ReviewAdd();
   });
   Bind("NextAsset",Choose);
@@ -55,6 +56,7 @@ internal partial class Studio {
   model.IsKeyboardFocusWithinChanged+=(s,e)=>Visible("Watermark",model.Text.Length==0&&!model.IsKeyboardFocusWithin);
  }
  void FlowSize(double width,double height){
+  SizeDeviceCard(width<590);
   bool tiny=width<575;
   Get<Border>("Steps").Padding=new Thickness(tiny?7:13,height<660?5:9,tiny?7:13,height<660?5:9);
   Get<Border>("Steps").Margin=new Thickness(0,0,0,height<660?11:15);
@@ -80,7 +82,7 @@ internal partial class Studio {
   model.BringIntoView();
  }
  void FocusNext(){
-  var next=Btn(confirmed==""?"Scan":gif==null?"Choose":"Apply");
+  var next=Btn(confirmed==""?"Scan":gif==null?"Choose":isFactory?"ExportDraft":"Apply");
   win.UpdateLayout();next.Focus();next.BringIntoView();
  }
  void ToggleAdvanced(bool show){
@@ -130,17 +132,23 @@ internal partial class Studio {
    Label("StepLabel"+i).FontWeight=active?FontWeights.Bold:FontWeights.Normal;
    if(i<3)Get<Border>("Line"+i).Background=Ink(done?"#B0E4D6":"#DFE6F4");
   }
-  Visible("Scan",step==1);Visible("NextAsset",step==2);Visible("Apply",step==3);
+  Label("StepLabel3").Text=isFactory?"导出型号":"添加到管家";
+  System.Windows.Automation.AutomationProperties.SetName(Btn("Step3"),Label("StepLabel3").Text);
+  Visible("Scan",step==1);Visible("NextAsset",step==2);Visible("Apply",step==3&&!isFactory);Visible("ExportDraft",isFactory&&step==3);
   Visible("Alternative",confirmed!=""||preset!="");
   Btn("Alternative").Content=confirmed!=""?"重新识别":currentName=="REDMI Clip Neo"?"使用预设":"使用管家记录";
-  if(added){Label("Task").Text="已添加到电脑管家";Hint("重启管家，合盖 20 秒后开盖测试。更换型号可继续添加。");}
-  else if(store==null){Label("Task").Text="请先检查运行环境";Hint(Label("Status").Text);}
+  var existing=ExistingPod;
+  Visible("AddSymbol",existing==null);Label("ApplyText").Text=existing==null?"添加到电脑管家":"查看已安装的耳机详情";
+  if(existing!=null){Label("Task").Text="该编号已安装";Hint("已安装 "+existing.Name+"，无需重复添加。");}
+  else if(added){Label("Task").Text="已添加到电脑管家";Hint("重启管家，合盖 20 秒后开盖测试。更换型号可继续添加。");}
+  else if(isFactory&&step==3){Label("Task").Text="配置已就绪";Hint("可分享单个型号。要启用弹窗，请通过“导入配置”恢复本机 ZIP 备份。");}
+  else if(store==null&&!isFactory){Label("Task").Text="请先检查运行环境";Hint(unavailable);}
   else if(step==1){
    Label("Task").Text=currentName==""?"从这里开始":"准备识别耳机";
    Hint(preset!=""?"不同配色的编号可能不同。建议开盖识别，确认编号一致时也可跳过识别。":
     currentName==""?"先选型号，再点“开盖识别”。看到绿色提示时再开盖。":"保持电脑蓝牙和管家快连开启，按提示合盖、开盖即可获取设备编号。");
   }else if(step==2){Label("Task").Text=source;Hint("下一步，选择一张耳机图片或 GIF 动画作为弹窗素材。");}
-  else {Label("Task").Text=source;Hint(Rules.Admin()?"素材已就绪。请从托盘退出管家，再点击下方按钮。":"素材已就绪。当前为预览模式，添加需要管理员权限。");}
+  else {Label("Task").Text=source;Hint(Rules.Admin()?"素材已就绪。点击添加后，助手会检查管家是否已退出。":"素材已就绪。当前为预览模式，添加需要管理员权限。");}
   var sc=Get<ScrollViewer>("Scroll");
   if(sc.ActualWidth>0)FlowSize(sc.ActualWidth,sc.ActualHeight);
  }
@@ -148,10 +156,11 @@ internal partial class Studio {
   Label("ReviewTitle").Text=title;Label("ReviewNote").Text=text;ShowPage("Review");
  }
  void ReviewAdd(){
+  if(ExistingPod!=null){InstalledDetails(ExistingPod);return;}
   try{
    if(confirmed==""){Scan();return;}
    if(gif==null){Choose();return;}
-   if(store==null){Notice("环境检查未通过",Label("Status").Text);return;}
+   if(store==null){Notice("环境检查未通过",unavailable);return;}
    if(Shown("AdvancedBox") && confirmed!=device.Text.Trim()){Label("CodeError").Text="编号有修改，请先点“确认”，或收起设置放弃修改。";device.Focus();device.BringIntoView();return;}
    var pod=new Pod(confirmed,model.Text);store.Preflight(pod);
    if(!Rules.Admin()){
@@ -162,17 +171,18 @@ internal partial class Studio {
   }catch(Exception e){Notice("暂时无法添加",e.Message);}
  }
  void ShowPage(string target){
-  page=target;Visible("Home",page=="");Visible("Flow",page!="");
-  foreach(string item in new[]{"Tutorial","Prep","Live","Results","Review"})Visible(item,page==item);
+  if(page=="SnapshotPanel"&&target!=page)ClearInspection();
+  page=target;PlaceLinks(Get<ScrollViewer>("Scroll").ActualWidth);Visible("Home",page=="");Visible("Flow",page!="");
+  foreach(string item in new[]{"Tutorial","Prep","Live","Results","Review","NetworkPanel","HealthPanel","BackupPanel","SharePanel","RepoPanel","SnapshotPanel","LocationsPanel"})Visible(item,page==item);
   Visible("FlowBar",page!="Live");Label("Section").Text=page=="Tutorial"?"使用引导":page=="Review"?"添加与管理":"开盖识别";
+  if(page.EndsWith("Panel"))Label("Section").Text=page=="RepoPanel"||page=="NetworkPanel"?"GitHub":page=="SharePanel"?"导出配置":page=="SnapshotPanel"?(viewOnly?"型号管理":"导入配置"):page=="LocationsPanel"?"素材和原厂副本":"管家与恢复";
   var scroll=Get<ScrollViewer>("Scroll");FlowSize(scroll.ActualWidth,scroll.ActualHeight);
   if(page!="")motion.Stop();else if(frames.Count>1)motion.Start();
   Keyboard.ClearFocus();
   win.UpdateLayout();scroll.ScrollToTop();
  }
  void LeaveFlow(){
-  bool running=det!=null;StopScan();ShowPage("");
-  if(running)Status("已取消识别，原有设置保持不变。");
+  StopScan();ShowPage("");
  }
  void Scan(){Prepare(model.Text.Trim());}
  void Prepare(string name){
@@ -183,7 +193,7 @@ internal partial class Studio {
   if(det!=null||page!="Prep")return;
   pendingName=PrepModel.Text.Trim();
   try{
-   Rules.Ok(store!=null,"请先返回主界面检查运行环境。");
+   Rules.Ok(store!=null||isFactory,"请先返回主界面检查运行环境。");
    Rules.Ok(pendingName!="","请先填写要识别的耳机型号。");
    new Pod("020101007D",pendingName);
   }catch(Exception ex){Label("PrepError").Text=ex.Message;PrepModel.Focus();return;}
@@ -251,7 +261,7 @@ internal partial class Studio {
   Label("ResultTitle").Text=found?"找到 "+hits.Count+" 个候选设备":"未发现可添加的耳机";
   Label("ResultNote").Text=found?
    "请为「"+pendingName+"」选择本次开盖的设备。优先核对开盖后出现、信号强的设备。附近耳机也可能被检测到，不确定时请重新识别。":
-   "请检查电脑蓝牙和管家的耳机快连开关，暂时断开手机连接。将耳机靠近电脑，合盖静置 20 秒后重试。\n\n管家已支持和已添加的型号会自动过滤。"+(String.IsNullOrEmpty(error)?"":"\n监听状态  "+error);
+   "请检查电脑蓝牙和管家的耳机快连开关，暂时断开手机连接。将耳机靠近电脑，合盖静置 20 秒后重试。\n\n请确认耳机仍在广播，必要时再开盖一次。"+(String.IsNullOrEmpty(error)?"":"\n监听状态  "+error);
   ShowPage("Results");
  }
  void AcceptCandidate(){
@@ -260,7 +270,7 @@ internal partial class Studio {
    var candidate=new Pod(item.hit.id,pendingName);
    model.SelectedIndex=-1;model.Text=candidate.Name;ModelChanged();
    ShowPage("");ConfirmCode(candidate.Id,"已确认开盖识别结果");
-   Status(candidate.V==1?"已填入编号。V1 设备需要管家能识别其地址。":"编号已自动填入。如需核对，可打开高级设置。");
+   Hint(candidate.V==1?"已填入编号。V1 设备需要管家能识别其地址。":"编号已自动填入。如需核对，可打开高级设置。");
   }catch(Exception ex){Label("ResultNote").Text=ex.Message;}
  }
 }

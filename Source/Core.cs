@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.IO;
@@ -18,7 +18,7 @@ using Windows.Devices.Bluetooth.Advertisement;
 using Windows.Storage.Streams;
 using Dict=System.Collections.Generic.Dictionary<string,object>;
 [assembly:AssemblyTitle("耳机弹窗助手")]
-[assembly:AssemblyVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.1.0.0")]
 class Pod {
  public string Id,Name;
  public string Title {get{return Name;}} public string Code {get{return Id;}}
@@ -51,8 +51,7 @@ static class Rules {
  public static bool Admin(){using(var user=WindowsIdentity.GetCurrent())return new WindowsPrincipal(user).IsInRole(WindowsBuiltInRole.Administrator);}
  public static void NeedExit(){
   Ok(Admin(),"请退出本工具，右键选择“以管理员身份运行”后再应用。");
-  foreach(string app in new[]{"XiaomiPcManager","PcControlCenter","MiSmartShareDevice","MiSmartShare","MiSmartShareHandoff"})
-   Ok(Process.GetProcessesByName(app).Length==0,"请从托盘退出小米电脑管家，等待 "+app+" 退出后重试。");
+  Ok(ManagerExit.Pending().Length==0,"管家仍在运行。请在系统托盘右键小米电脑管家，选择“退出”后重试。");
  }
 }
 class Store {
@@ -62,18 +61,34 @@ class Store {
  static readonly string[] Files={"find.gif","reset.gif","linking.gif","linkon.gif"};
  public string folder,file,bak,assets,current;
  public byte[] baseline;
+ internal Pod BasePod {get;private set;}
+ // Identify the adapted entry by the material set included in supported snapshots.
+ static Pod ReadBasePod(Dict config){
+  var entry=new[]{"v1","v2"}.SelectMany(key=>((object[])config[key]).Cast<Dict>())
+   .Single(row=>row.ContainsKey("discovery_anim")&&(string)row["discovery_anim"]==Snapshot.PicRoot+"find.gif");
+  return new Pod((string)entry["device_id"],(string)entry["device_name"]);
+ }
  public List<Pod> pods=new List<Pod>();
  public HashSet<string> original=new HashSet<string>();
  static JavaScriptSerializer js=new JavaScriptSerializer();
  static string Doc(byte[] dll){return Encoding.UTF8.GetString(dll,Offset+3,Size-3);}
  static Dict Config(byte[] dll){return (Dict)js.DeserializeObject(Doc(dll));}
+ // Only an exact, previously supported baseline can be used for offline reconstruction.
+ internal static Store FromBase(byte[] bytes){
+  Rules.Ok(Rules.Sha(bytes)==BaseHash,"无法识别该备份中的基础组件。");
+  var s=new Store();s.baseline=bytes;
+  var a=Config(bytes);s.BasePod=ReadBasePod(a);
+  foreach(var k in new[]{"v1","v2"})foreach(Dict row in (object[])a[k])s.original.Add((string)row["device_id"]);
+  return s;
+ }
+ private Store(){}
  public Store(string path){
   folder=path;file=Path.Combine(path,"libMiPods.dll");bak=file+".BudsStudio-Test03.bak";assets=Path.Combine(path,"Assets","earphone");
   Rules.Real(assets);
   var live=Rules.Read(file);current=Rules.Sha(live);
   if(File.Exists(bak)){baseline=Rules.Read(bak);Rules.Ok(Rules.Sha(baseline)==BaseHash,"备份与适配的快连组件不匹配，已停止。");}
   else {Rules.Ok(current==BaseHash,"快连组件与适配版本不匹配，请检查安装版本。");baseline=live;}
-  var a=Config(baseline);var b=Config(live);
+  var a=Config(baseline);BasePod=ReadBasePod(a);var b=Config(live);
   foreach(var k in new[]{"v1","v2"}){
    object[] aa=(object[])a[k],bb=(object[])b[k];
    foreach(Dict row in aa)original.Add((string)row["device_id"]);
@@ -120,7 +135,7 @@ class Store {
   return Rules.Sha(Build(pods.Concat(new[]{p})));
  }
  static string Mark(string d){return Path.Combine(d,"BudsStudio.sha256");}
- static bool Own(string dir){
+ internal static bool Own(string dir){
   if(!Directory.Exists(dir))return false;
   Rules.Real(dir);
   if(!File.Exists(Mark(dir))||Directory.GetFileSystemEntries(dir).Length!=5)return false;
@@ -183,8 +198,8 @@ class Store {
 }
 
 static class UIBack {
- const string Stock="F3D1F539B06F38BB6D8442B2ED1F656FA2D2BCB07022D39927A5E5AECB24A318";
- const string Enhanced="D212B49F59E3EE3F25460E45109B0EA9A628ECFB31EBA4700D3C9A6DBB1BC268";
+ internal const string Stock="F3D1F539B06F38BB6D8442B2ED1F656FA2D2BCB07022D39927A5E5AECB24A318";
+ internal const string Enhanced="D212B49F59E3EE3F25460E45109B0EA9A628ECFB31EBA4700D3C9A6DBB1BC268";
  static string FileAt(string folder){return Path.Combine(folder,"PcControlCenter.dll");}
  public static bool Installed(string folder){
   string f=FileAt(folder);
@@ -383,7 +398,7 @@ class Detector : IDisposable {
    if(!events.Values.Any(x=>x.post>0&&x.id.StartsWith("02"))){
     try{ParseLog(LogPath,start);}catch{error="无法读取管家日志";}
    }
-   return events.Values.Where(h=>h.post>=2&&h.peak>=-80&&!store.Taken(new Pod(h.id,"候选"))&&!store.pods.Any(d=>d.Id==h.id))
+   return events.Values.Where(h=>h.post>=2&&h.peak>=-80&&(store==null||(!store.Taken(new Pod(h.id,"候选"))&&!store.pods.Any(d=>d.Id==h.id))))
     .OrderByDescending(h=>h.pre==0).ThenByDescending(h=>h.peak).ToList();
   }
  }

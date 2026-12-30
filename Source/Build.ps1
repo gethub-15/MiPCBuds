@@ -1,4 +1,4 @@
-param([switch]$TestBuild)
+﻿param([switch]$TestBuild)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $ErrorActionPreference='Stop'
@@ -11,15 +11,17 @@ $refs+=@('Windows.Devices','Windows.Foundation','Windows.Storage','Windows.Netwo
 $refs+="/r:$fx\System.Runtime.WindowsRuntime.dll"
 
 
-$refs+=@('WindowsBase','PresentationFramework','PresentationCore') | ForEach-Object {"/r:$fx\WPF\$_.dll"}
+$refs+=@('WindowsBase','PresentationFramework','PresentationCore','UIAutomationClient','UIAutomationTypes') | ForEach-Object {"/r:$fx\WPF\$_.dll"}
 $refs+="/r:$fx\System.Xaml.dll"
 $files=@("/resource:Mark.xaml,Mark.xaml","/resource:Art.xaml,Art.xaml","/resource:Closed.xaml,Closed.xaml","/resource:Studio.xaml,Studio.xaml")
+$manifest='app.manifest'
 if($TestBuild){
+ $manifest='..\QA\test.manifest'
  $files+=@("/define:TEST","/main:Check","/target:exe","/out:..\QA\Check.exe","..\QA\Check.cs")
 }else{
- $files+=@("/win32icon:App.ico","/target:winexe","/out:..\dist\BudsStudio-v1.0.exe")
+ $files+=@("/win32icon:App.ico","/target:winexe","/out:..\dist\BudsStudio-v1.1.exe")
 }
-& "$fx\csc.exe" /nologo /optimize+ /codepage:65001 /platform:x64 /win32manifest:app.manifest /reference:System.Web.Extensions.dll /reference:System.Drawing.dll @refs @files Core.cs Studio.cs Flow.cs
+& "$fx\csc.exe" /nologo /optimize+ /codepage:65001 /platform:x64 "/win32manifest:$manifest" /reference:System.IO.Compression.dll /reference:System.Net.Http.dll /reference:System.Web.Extensions.dll /resource:Octicons-LICENSE.txt,Octicons-LICENSE.txt /reference:System.Drawing.dll @refs @files Core.cs Studio.cs StartupWindow.cs ManagerExit.cs TrayExit.cs Flow.cs Profiles.cs Health.cs Extras.cs Updates.cs Locations.cs Dialogs.cs Snapshots.cs SnapshotUI.cs DeviceViews.cs
 if($LASTEXITCODE -ne 0){throw "Compiler failed."}
 
 
