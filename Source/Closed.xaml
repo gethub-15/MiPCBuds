@@ -1,0 +1,31 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="126" Height="102" Stretch="Uniform">
+ <Canvas Width="180" Height="146">
+  <Canvas.Resources>
+   <LinearGradientBrush x:Key="Shell" StartPoint=".05,.1" EndPoint=".15,1"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#F5F8FF" Offset=".37"/><GradientStop Color="#D9E2F6" Offset=".77"/><GradientStop Color="#B6C6E7" Offset="1"/></LinearGradientBrush>
+   <LinearGradientBrush x:Key="Inner" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#95ADDA" Offset="0"/><GradientStop Color="#E5EEFF" Offset="1"/></LinearGradientBrush>
+   <RadialGradientBrush x:Key="Cast"><GradientStop Color="#5F425C9D" Offset="0"/><GradientStop Color="#00425C9D" Offset="1"/></RadialGradientBrush>
+  </Canvas.Resources>
+  <Ellipse Width="160" Height="19" Canvas.Left="10" Canvas.Top="127" Fill="{StaticResource Cast}"/>
+  <Canvas Name="OpenCase" Visibility="Collapsed">
+   <Rectangle Canvas.Left="20" Canvas.Top="5" RadiusX="33" RadiusY="33" Width="140" Height="70" Fill="{StaticResource Shell}" Stroke="#ACBDE3"/>
+   <Rectangle Canvas.Left="28" Canvas.Top="13" RadiusX="25" RadiusY="25" Width="124" Height="56" Fill="{StaticResource Inner}"/>
+   <Ellipse Width="136" Height="32" Canvas.Top="62" Canvas.Left="22" Fill="#96AACC"/>
+   <Canvas Canvas.Left="27" Canvas.Top="40">
+   <Canvas.RenderTransform><ScaleTransform ScaleX="1"/></Canvas.RenderTransform>
+   <Path Data="M9,50 L9,22 C8,-1 42,-6 52,10 Q64,31 36,40 L30,40 30,54 Z" Fill="{StaticResource Shell}" Stroke="#B0BFDE" StrokeThickness=".8"/>
+   <Ellipse Canvas.Left="36" Canvas.Top="6" Width="16" Height="26" Fill="#2F3F64" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="18"/></Ellipse.RenderTransform></Ellipse>
+   <Ellipse Canvas.Left="17" Canvas.Top="21" Width="5" Height="7" Fill="#34476A"/>
+   </Canvas><Canvas Canvas.Left="153" Canvas.Top="40">
+   <Canvas.RenderTransform><ScaleTransform ScaleX="-1"/></Canvas.RenderTransform>
+   <Path Data="M9,50 L9,22 C8,-1 42,-6 52,10 Q64,31 36,40 L30,40 30,54 Z" Fill="{StaticResource Shell}" Stroke="#B0BFDE" StrokeThickness=".8"/>
+   <Ellipse Canvas.Left="36" Canvas.Top="6" Width="16" Height="26" Fill="#2F3F64" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="18"/></Ellipse.RenderTransform></Ellipse>
+   <Ellipse Canvas.Left="17" Canvas.Top="21" Width="5" Height="7" Fill="#34476A"/>
+   </Canvas>
+  </Canvas>
+  <Path Name="ClosedCase" Data="M19,79 Q17,42 56,42 H124 Q163,42 161,79 Z" Fill="{StaticResource Shell}" Stroke="#A7B8D9" StrokeThickness="1.2"/>
+  <Path Data="M19,78 Q90,82 161,78 L159,100 C157,126 142,133 117,133 L63,133 C36,133 22,126 21,100 Z" Fill="{StaticResource Shell}" Stroke="#A3B7DB" StrokeThickness="1.1"/>
+  <Path Data="M20,78 Q90,82 160,78" Stroke="#7388B5" StrokeThickness="2"/>
+  <Ellipse Canvas.Left="86" Canvas.Top="100" Width="8" Height="8" Fill="#8EA4C9"/>
+  <Ellipse Canvas.Left="87" Canvas.Top="101" Width="6" Height="6" Name="LED" Fill="#456EF1"/>
+ </Canvas>
+</Viewbox>

@@ -1,0 +1,2 @@
+90e0244feecdb8aa2908a2acfdda00155b8f328f4f46bad4e047cc0455805a18  BudsStudio-v1.0.exe
+d9aef91f66e6c9d8cc98f00f298fd29723eb481805164b57db6aecff029049a3  BudsStudio-v1.0.zip
