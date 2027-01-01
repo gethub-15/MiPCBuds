@@ -1,0 +1,4909 @@
+[
+ {
+  "id": "00001500",
+  "mapped": "",
+  "name": "Air 2",
+  "aliases": "Air 2 ",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Air 2/Air 2 白色 中国版 00001500/电脑GIF/find.gif",
+   "Air 2/Air 2 白色 中国版 00001500/电脑GIF/reset.gif",
+   "Air 2/Air 2 白色 中国版 00001500/电脑GIF/linking.gif",
+   "Air 2/Air 2 白色 中国版 00001500/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "E2127A76BDFF34499AEBCD664D4CC782A7AC08963EDA50A45EED0B1EF8E4CACD",
+   "C3FA38EC3ECF0FEB4A7E87EE02BAF993F2C9EAB7B8D7A2724AE3C58A4320D99C",
+   "57971E6899C079E893CFBEC93CCB5E8FAB0AA0F93D07EDEFE0F39DED1C42438E",
+   "A509ABDA0B431930B42C22AD59038A94DB425BC8A9D53C19DEE806A349B45722"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/00001500.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "00001600",
+  "mapped": "",
+  "name": "Air 2",
+  "aliases": "Air 2 ",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "Air 2/Air 2 白色 国际版 00001600/电脑GIF/find.gif",
+   "Air 2/Air 2 白色 国际版 00001600/电脑GIF/reset.gif",
+   "Air 2/Air 2 白色 国际版 00001600/电脑GIF/linking.gif",
+   "Air 2/Air 2 白色 国际版 00001600/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "CEDDE80EABA976E19071BF45260EE2AFAA5E02B49AB0F14CA10CFB85CF4751AF",
+   "44DE9763600078463208D996E60E439C8868B1C84EF2927C39C78DB536972987",
+   "7855FBECF91DA07453A9A5561777E4808FEFDF5CF99D8BBA102D951F8A09FD6B",
+   "1FB42F3C006C282B6FBC419A2AFFE5679A755809FF8C90A7F75C96F04A661849"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/00001600.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "00001601",
+  "mapped": "",
+  "name": "Air 2",
+  "aliases": "Air 2 ",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "Air 2/Air 2 白色 国际版 00001601/电脑GIF/find.gif",
+   "Air 2/Air 2 白色 国际版 00001601/电脑GIF/reset.gif",
+   "Air 2/Air 2 白色 国际版 00001601/电脑GIF/linking.gif",
+   "Air 2/Air 2 白色 国际版 00001601/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "C083BA4EE4CAFDB8DA749B565E5719DAB2A44333219314906D99896F95C875A9",
+   "A5DEC8D939EDC0934E1C1480CE1E2ED758AF5A1AAAB75A80FF97ED58FC581BD4",
+   "F9C7EF3EDD33AA9D956A007F4E9E2ADD2063028427546ABDE8F7CFA65FF3EE9D",
+   "93D543865959CEAA7C51526396EE371E214A1171C0D28DE70050B67A10522CA9"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/00001601.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010101",
+  "mapped": "",
+  "name": "Air 2s",
+  "aliases": "Air 2s Air2s",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Air 2s/Air 2s 白色/01010101.zip"
+  ],
+  "hashes": [
+   "789EB74AB7B2B8B4D3FFBBA9E6D3FA71215BB9E836068BA7985A4DC0F2BC73FC"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010101.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "00001603",
+  "mapped": "",
+  "name": "Air Lite",
+  "aliases": "Air Lite ",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "Air Lite/Air Lite 白色 国际版 00001603/电脑GIF/find.gif",
+   "Air Lite/Air Lite 白色 国际版 00001603/电脑GIF/reset.gif",
+   "Air Lite/Air Lite 白色 国际版 00001603/电脑GIF/linking.gif",
+   "Air Lite/Air Lite 白色 国际版 00001603/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "ABFACCCF4A9BCF32DCF5A9837FD4F710FDEA9A62C01719799B8B7B6D6D764F9F",
+   "DA584F709E560BBCEE6DE12D48E23B0C899D17F9191F2475EF18BF57B465E70A",
+   "6B3DBE88306ADC52804E20CB5E72422F228A40362AF6A349FDB3090B53DFD822",
+   "61F5E8B2C50F79C9138DA1ABE9F5C9671A503420A2616A1F36159C6EBF30DD72"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/00001603.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010604",
+  "mapped": "",
+  "name": "Earphones",
+  "aliases": "Earphones Earphones",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Earphones/Earphones 黑色/01010604.zip"
+  ],
+  "hashes": [
+   "C4C22CA71CE046FBC5523D2495E09E2CBAC22778C144ED97A0D73D0BEF59491C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010604.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010700",
+  "mapped": "",
+  "name": "FlipBuds Pro",
+  "aliases": "FlipBuds Pro FlipBuds Pro",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "FlipBuds Pro/FlipBuds Pro 黑色/01010700.zip"
+  ],
+  "hashes": [
+   "86A9F6D9E440F57579D55C7753B5C5872C12B933B7FAF4263263755D9307126B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010700.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "0201010000",
+  "mapped": "",
+  "name": "FlipBuds Pro",
+  "aliases": "FlipBuds Pro FlipBuds Pro",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "FlipBuds Pro/FlipBuds Pro 黑色/0201010000.zip"
+  ],
+  "hashes": [
+   "B408D2A58B3E7384A5D3A12A21A598AB8BD99A7ECDCB541695DDCE920BA7FDED"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/0201010000.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010502",
+  "mapped": "",
+  "name": "Haylou W1",
+  "aliases": "Haylou W1 Haylou W1",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Haylou W1/Haylou W1 白色/01010502.zip"
+  ],
+  "hashes": [
+   "B2D9DF9A1BF4EEFEBF9BFA366238CD96933CCFAF3A25F317CC3B4F45274F2DBB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010502.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010501",
+  "mapped": "",
+  "name": "Haylou X1",
+  "aliases": "Haylou X1 Haylou X1",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Haylou X1/Haylou X1 黑色/01010501.zip"
+  ],
+  "hashes": [
+   "C95A0179012E21F0A38952E380BA86311EE75A3186E8C1360B36E35C9D8D378C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010501.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010900",
+  "mapped": "",
+  "name": "Haylou X1 Pro",
+  "aliases": "Haylou X1 Pro Haylou X1 Pro",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Haylou X1 Pro/Haylou X1 Pro 黑色/01010900.zip"
+  ],
+  "hashes": [
+   "F550B4528809223B17FCC37AF2BF475670364F1599C56B5D140DE3671EA20350"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010900.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010102",
+  "mapped": "",
+  "name": "Mi Air 2 Pro",
+  "aliases": "Mi Air 2 Pro Mi Air 2 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Mi Air 2 Pro/Mi Air 2 Pro 黑色/01010102.zip"
+  ],
+  "hashes": [
+   "CC11EBA382F559E59E40D6510F061074218205F9BC500382FA689B52BE35E23F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/ecoearphone/fast_connect/01010102.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010100",
+  "mapped": "",
+  "name": "Mi Air 2 SE",
+  "aliases": "Mi Air 2 SE Mi Air 2 SE",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Mi Air 2 SE/Mi Air 2 SE 白色/01010100.zip"
+  ],
+  "hashes": [
+   "7BA6CA4514B6889EA1C7CC8521EB56AA8B1B958843184D1F5859EA7BAA2CED74"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010100.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010407",
+  "mapped": "",
+  "name": "Mi Air 2s Pokemon",
+  "aliases": "Mi Air 2s Pokemon Mi Air 2s Pokemon",
+  "color": "皮卡丘黄",
+  "region": "全地区",
+  "files": [
+   "Mi Air 2s Pokemon/Mi Air 2s Pokemon 皮卡丘黄/01010407.zip"
+  ],
+  "hashes": [
+   "9A8147142E66F9C305533032F4EB6FB98BAAC29B066E30729AEBC0BE49D53608"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/ecoearphone/fast_connect/01010407.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010406",
+  "mapped": "",
+  "name": "Mi TWE 2 Pro",
+  "aliases": "Mi TWE 2 Pro Mi TWE 2 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Mi TWE 2 Pro/Mi TWE 2 Pro 黑色/01010406.zip"
+  ],
+  "hashes": [
+   "B30848A50E5C484BD8FAC9358054EB62EACC5C3052E6E7C48049A7B64BD92B33"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/ecoearphone/fast_connect/01010406.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "0201010044",
+  "mapped": "",
+  "name": "P76G",
+  "aliases": "P76G ",
+  "color": "黑色",
+  "region": "",
+  "files": [
+   "P76G/P76G 黑色/电脑GIF_010044/find.gif",
+   "P76G/P76G 黑色/电脑GIF_010044/reset.gif",
+   "P76G/P76G 黑色/电脑GIF_010044/linking.gif",
+   "P76G/P76G 黑色/电脑GIF_010044/linkon.gif"
+  ],
+  "hashes": [
+   "97FE3082A5AB29A1EFDD0B7FD1BF820DB47A866BA6BB9EB2503EF6089583849C",
+   "F3914C81C5033951CC9EC2858EF8A335AFFE310DA1749D48BAFB50AD83D668D6",
+   "C1A35DD8D92F9474D11B16B5F5C85194AAC9C1E78A25C2D80A5439F37E8F3329",
+   "82F26DE327AFE7B815D8810C51677425C9C72D4DFDFC123EC3C4C6E3F7EC5F4F"
+  ],
+  "urls": [],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010907",
+  "mapped": "",
+  "name": "POCO Buds Pro × Genshin Impact",
+  "aliases": "POCO Buds Pro × Genshin Impact POCO Buds Pro × Genshin Impact",
+  "color": "红金色",
+  "region": "全地区",
+  "files": [
+   "POCO Buds Pro × Genshin Impact/POCO Buds Pro × Genshin Impact 红金色/01010907.zip"
+  ],
+  "hashes": [
+   "6D2622CF9AD8EF0FFA20ACA1F1767EF065D68AAB5BBB76A8008F3E6EEF4F38DA"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010907.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "00001100",
+  "mapped": "",
+  "name": "Redmi AirDots",
+  "aliases": "Redmi AirDots ",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Redmi AirDots/Redmi AirDots 白色 中国版 00001100/电脑GIF/find.gif",
+   "Redmi AirDots/Redmi AirDots 白色 中国版 00001100/电脑GIF/reset.gif",
+   "Redmi AirDots/Redmi AirDots 白色 中国版 00001100/电脑GIF/linking.gif",
+   "Redmi AirDots/Redmi AirDots 白色 中国版 00001100/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "AE16DD71C5B80721CD757DDA87D4382B0B0BBE08712D81530F63C7435D6FF1AB",
+   "E73A8FA852D571DEFA369EF6B481988BEF3514B9B98BDB6EDA214308674996B2",
+   "6693B541086155664492ED49D5DC9D5705E91F29F67F7962B584A5F6223D9801",
+   "4275DF48CF74065549825AF928BD99C9210A6A277ED3EED86277739A960D1010"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/00001100.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010200",
+  "mapped": "",
+  "name": "Redmi AirDots 2S",
+  "aliases": "Redmi AirDots 2S ",
+  "color": "黑色",
+  "region": "",
+  "files": [
+   "Redmi AirDots 2S/Redmi AirDots 2S 黑色 01010200/电脑GIF/find.gif",
+   "Redmi AirDots 2S/Redmi AirDots 2S 黑色 01010200/电脑GIF/reset.gif",
+   "Redmi AirDots 2S/Redmi AirDots 2S 黑色 01010200/电脑GIF/linking.gif",
+   "Redmi AirDots 2S/Redmi AirDots 2S 黑色 01010200/电脑GIF/linkon.gif"
+  ],
+  "hashes": [
+   "B5818CEC1090F707B77A142E0F756DF6938235915829B0E93AB12073F7C901DD",
+   "A9FA4C00B2B8D64C2D7376D8CAD98C0CB815D8F6DF330AF653111D06FC806CC1",
+   "EE300FE6FF4230A38C5BA12ECD7BE46E90BC85B612DBA8DC89382C71D2A1A24E",
+   "77CF5266A3334636917D41B2D90CD2689848AE3BB0A54E9019A0E8761207D5F6"
+  ],
+  "urls": [],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010500",
+  "mapped": "",
+  "name": "Redmi AirDots 3",
+  "aliases": "Redmi AirDots 3 Redmi AirDots 3",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi AirDots 3/Redmi AirDots 3 白色/01010500.zip"
+  ],
+  "hashes": [
+   "A20A40C4D9BFF4EBD689075CA35FA62B4A68B767E5494EBAE4520F89B458962B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010500.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010402",
+  "mapped": "",
+  "name": "Redmi AirDots 3 Pro",
+  "aliases": "Redmi AirDots 3 Pro Redmi AirDots 3 Pro",
+  "color": "银灰色",
+  "region": "全地区",
+  "files": [
+   "Redmi AirDots 3 Pro/Redmi AirDots 3 Pro 银灰色/01010402.zip"
+  ],
+  "hashes": [
+   "C1E978FBD03F6B9AC9313EAAAEC4EB4127D78F3D7147B31370EFD2DB050A9F39"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010402.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010600",
+  "mapped": "",
+  "name": "Redmi AirDots 3 Pro",
+  "aliases": "Redmi AirDots 3 Pro Redmi AirDots 3 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi AirDots 3 Pro/Redmi AirDots 3 Pro 黑色/01010600.zip"
+  ],
+  "hashes": [
+   "FE0623A7FF2AFEA7FE05F40F864A9861EB845DF81C09D85775B4B368EC50DC70"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010600.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010906",
+  "mapped": "",
+  "name": "Redmi AirDots 3 Pro 原神版",
+  "aliases": "Redmi AirDots 3 Pro 原神版 Redmi AirDots 3 Pro 原神版",
+  "color": "红金色",
+  "region": "中国版",
+  "files": [
+   "Redmi AirDots 3 Pro 原神版/Redmi AirDots 3 Pro 原神版 红金色/01010906.zip"
+  ],
+  "hashes": [
+   "E2A43C6B4904303D202125405DFE0BEF499B62AD12CF4DB5C369BF7B9A1C4E2B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010906.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010605",
+  "mapped": "",
+  "name": "Redmi Buds 3",
+  "aliases": "Redmi Buds 3 Redmi Buds 3",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 3/Redmi Buds 3 白色/01010605.zip"
+  ],
+  "hashes": [
+   "3DB75375BC4D6515243C7A63404B397EC242CC6CA9FA1BCD9032C03E94D0EC51"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010605.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010606",
+  "mapped": "",
+  "name": "Redmi Buds 3",
+  "aliases": "Redmi Buds 3 Redmi Buds 3",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 3/Redmi Buds 3 白色/01010606.zip"
+  ],
+  "hashes": [
+   "DC4CA89B7AD57B148AFCE8012346300543393A13B7CCBF86DB2CC06A69CE9A59"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010606.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010602",
+  "mapped": "",
+  "name": "Redmi Buds 3 Pro",
+  "aliases": "Redmi Buds 3 Pro Redmi Buds 3 Pro",
+  "color": "银灰色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 3 Pro/Redmi Buds 3 Pro 银灰色/01010602.zip"
+  ],
+  "hashes": [
+   "21565D4BDF9CAAF37D861C5209CCA405E6C4AA5DFB5C0BEDA4AEB0EC454747B8"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010602.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010603",
+  "mapped": "",
+  "name": "Redmi Buds 3 Pro",
+  "aliases": "Redmi Buds 3 Pro Redmi Buds 3 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 3 Pro/Redmi Buds 3 Pro 黑色/01010603.zip"
+  ],
+  "hashes": [
+   "FE572F0372C7FB55F50A08D4DB270EF23543682C17AF6333403A95650CCD15CA"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010603.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011006",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "浅蓝色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 浅蓝色/01011006.zip"
+  ],
+  "hashes": [
+   "D9A669543F937E3589F835F9210487CDC6EC9797409A8BE3E27FBB0F9AFDCCF0"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011006.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011201",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 浅蓝色/01011201.zip"
+  ],
+  "hashes": [
+   "4805EB806DA38FE92BDEB02DAB64D4110E081A06DB33E34325B3F9A125FC327D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011201.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011203",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 浅蓝色/01011203.zip"
+  ],
+  "hashes": [
+   "2DB89E65D13FF23D4E37213D437ABCA26751F777B99E8686B5009286AFC24708"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011203.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011005",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 白色/01011005.zip"
+  ],
+  "hashes": [
+   "871F3F23057819FA788C7267477FCF369E283312221C351DC12A5A81BA075F1F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011005.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011200",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 白色/01011200.zip"
+  ],
+  "hashes": [
+   "928498A42A5AB4A5D3D5B4B3B2E694936FF833EE1B6C443FE92F3635EE10142A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011200.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011202",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 白色/01011202.zip"
+  ],
+  "hashes": [
+   "A56786D0D54561ED4E774D0B3AEA65D99C60C1566AD6560A62D15354B887E8A6"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011202.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011407",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi buds 4 Redmi Buds 4",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 黑色/01011407.zip"
+  ],
+  "hashes": [
+   "0FF93A3764CA8E6394611E98580E1AB89005141CE9924FEE4F05BB79DA78AFD3"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011407.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011506",
+  "mapped": "",
+  "name": "Redmi Buds 4",
+  "aliases": "Redmi Buds 4 Redmi Buds 4",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4/Redmi Buds 4 黑色/01011506.zip"
+  ],
+  "hashes": [
+   "806FC9EEA500096890DFC5FF7A303C2B48F3C6F6661AE96FF3430F76029320CB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011506.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011500",
+  "mapped": "",
+  "name": "Redmi Buds 4 Lite",
+  "aliases": "Redmi Buds 4 Lite Redmi Buds 4 Lite",
+  "color": "橙色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Lite/Redmi Buds 4 Lite 橙色/01011500.zip"
+  ],
+  "hashes": [
+   "424131C26BD1B720DAA3D2D5D110E62AE3EA5C111F366CBDC78F8AC786845C4F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011500.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011302",
+  "mapped": "",
+  "name": "Redmi Buds 4 Lite",
+  "aliases": "Redmi Buds 4 Lite Redmi Buds 4 青春版",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Lite/Redmi Buds 4 Lite 白色/01011302.zip"
+  ],
+  "hashes": [
+   "AED72C99C006F6AC929F5C2C4F0262B780B05D0614A83FF12759EB193D148CDA"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011302.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011501",
+  "mapped": "",
+  "name": "Redmi Buds 4 Lite",
+  "aliases": "Redmi Buds 4 Lite Redmi Buds 4 Lite",
+  "color": "黑绿色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Lite/Redmi Buds 4 Lite 黑绿色/01011501.zip"
+  ],
+  "hashes": [
+   "7EA38BF64A729AF5F9A404A0A2E0C8C9E11600345424C15C5E27BAEF6E9714B7"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011501.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011303",
+  "mapped": "",
+  "name": "Redmi Buds 4 Lite",
+  "aliases": "Redmi Buds 4 Lite Redmi Buds 4 Lite",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Lite/Redmi Buds 4 Lite 黑色/01011303.zip"
+  ],
+  "hashes": [
+   "03E0571ECF05A8E1201D3403E5DF0E474C015ACF6C69E60F31D1BBA71C20D1ED"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011303.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011003",
+  "mapped": "",
+  "name": "Redmi Buds 4 Pro",
+  "aliases": "Redmi Buds 4 Pro Redmi Buds 4 Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Pro/Redmi Buds 4 Pro 白色/01011003.zip"
+  ],
+  "hashes": [
+   "83C8E2B1E0A05CD3D609E147C604BE332236CDA54F26C89430D869BBD7456876"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011003.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011007",
+  "mapped": "",
+  "name": "Redmi Buds 4 Pro",
+  "aliases": "Redmi Buds 4 Pro Redmi Buds 4 Pro",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4 Pro/Redmi Buds 4 Pro 白色/01011007.zip"
+  ],
+  "hashes": [
+   "E855D4D00B2583A18A21BF73703DC44CEB8F2573E9F6E557A31D9A803C1D7160"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011007.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011001",
+  "mapped": "",
+  "name": "Redmi Buds 4 Pro",
+  "aliases": "Redmi Buds 4 Pro Redmi Buds 4 Pro",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4 Pro/Redmi Buds 4 Pro 黑色/01011001.zip"
+  ],
+  "hashes": [
+   "A355D101BAFB9C47C0A2862C94B81184F6A3206F28F3BAB7ECFE19A757CF47BD"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011001.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011002",
+  "mapped": "",
+  "name": "Redmi Buds 4 Pro",
+  "aliases": "Redmi Buds 4 Pro Redmi Buds 4 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 4 Pro/Redmi Buds 4 Pro 黑色/01011002.zip"
+  ],
+  "hashes": [
+   "249D5D044B88436EA7192F9C6D81D0DD73993F698468B56D7C92526B8F7ED8C9"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011002.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011307",
+  "mapped": "",
+  "name": "Redmi Buds 4 哈利波特版",
+  "aliases": "Redmi Buds 4 哈利波特版 Redmi Buds 4 哈利波特版",
+  "color": "黑金色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4 哈利波特版/Redmi Buds 4 哈利波特版 黑金色/01011307.zip"
+  ],
+  "hashes": [
+   "44524E8B6B5BCD7FA5970A4F08BE86FC9A8F6CC8CD111C1BF999F92C751C968B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011307.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011601",
+  "mapped": "",
+  "name": "Redmi Buds 4 活力版",
+  "aliases": "Redmi Buds 4活力版 Redmi Buds 4活力版",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4 活力版/Redmi Buds 4 活力版 白色/01011601.zip"
+  ],
+  "hashes": [
+   "DAE688CEE343F07242F4EE6DA685ADF5AE139ACB48E84CCBE8DF9CD3B8DCFCA2"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011601.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011602",
+  "mapped": "",
+  "name": "Redmi Buds 4 活力版",
+  "aliases": "Redmi Buds 4活力版 Redmi Buds 4活力版",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Redmi Buds 4 活力版/Redmi Buds 4 活力版 黑色/01011602.zip"
+  ],
+  "hashes": [
+   "A9EE9A76AC48B8AC7BBE3B41BDFACCD4131732DA253585E2E0E5BB909E246199"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011602.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011706",
+  "mapped": "020101000E",
+  "name": "Redmi Buds 5",
+  "aliases": "Redmi Buds 5 ",
+  "color": "浅蓝紫色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5/Redmi Buds 5 浅蓝紫色/电脑GIF_010E/find.gif",
+   "Redmi Buds 5/Redmi Buds 5 浅蓝紫色/电脑GIF_010E/reset.gif",
+   "Redmi Buds 5/Redmi Buds 5 浅蓝紫色/电脑GIF_010E/linking.gif",
+   "Redmi Buds 5/Redmi Buds 5 浅蓝紫色/电脑GIF_010E/linkon.gif"
+  ],
+  "hashes": [
+   "35B453AA7B4B3D36AA635C547840E9535B6E50C7700FABF94986A0D0AAA9CAF4",
+   "C9325BDFA982EC4DA99F83E6BF6F4BB230F9D1366932317A9E3E34A835DF495D",
+   "E305E9A404B177D17B5761D43029CB3041566F37D1BEC8E80BC240B93688A67C",
+   "F7B209B1535471F2182204A97C4EDE94CE6A8E6A34354E032A19CA7C24BD1603"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011706.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101000E.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011603",
+  "mapped": "0201010002",
+  "name": "Redmi Buds 5",
+  "aliases": "Redmi Buds 5 Redmi Buds 5",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5/Redmi Buds 5 白色/0201010002.zip"
+  ],
+  "hashes": [
+   "5FA14EE387810BAAEF3993D0C3B3BD95855674287DC5C35C2EFDE0933A5A0405"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010002.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011604",
+  "mapped": "0201010003",
+  "name": "Redmi Buds 5",
+  "aliases": "Redmi Buds 5 ",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5/Redmi Buds 5 黑色/电脑GIF_0103/find.gif",
+   "Redmi Buds 5/Redmi Buds 5 黑色/电脑GIF_0103/reset.gif",
+   "Redmi Buds 5/Redmi Buds 5 黑色/电脑GIF_0103/linking.gif",
+   "Redmi Buds 5/Redmi Buds 5 黑色/电脑GIF_0103/linkon.gif"
+  ],
+  "hashes": [
+   "F166BC62737E434D4FDAAA6E0B9F2B062655DDEE2F8744E51B4A98138D4153B3",
+   "50866A46899A408B86A38BDBACF00F29EEB753393C61EB615DF8CBF94BD15A89",
+   "FB885B5A4BA0133CE83700507EC2334719614F7A16466785CB9B5419FBE5DD8E",
+   "B6EBF6795C9BA5E5D831535E3F0B8F37A2DD93ACFB96EC77B1B59D0B01DB6404"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011604.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010003.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011605",
+  "mapped": "0201010004",
+  "name": "Redmi Buds 5 AAPE",
+  "aliases": "Redmi Buds 5 AAPE ",
+  "color": "透明迷彩",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5 AAPE/Redmi Buds 5 AAPE 透明迷彩/电脑GIF_0104/find.gif",
+   "Redmi Buds 5 AAPE/Redmi Buds 5 AAPE 透明迷彩/电脑GIF_0104/reset.gif",
+   "Redmi Buds 5 AAPE/Redmi Buds 5 AAPE 透明迷彩/电脑GIF_0104/linking.gif",
+   "Redmi Buds 5 AAPE/Redmi Buds 5 AAPE 透明迷彩/电脑GIF_0104/linkon.gif"
+  ],
+  "hashes": [
+   "B11879D7CEF0AEC05C413174C789238FF8C4A4A4E7F81B8CAE7EE710B7FF912D",
+   "6273AF1336CA6F99BD31C62E2F32BD846D8AD1E9819364EDE48059A427B8E920",
+   "61A79AF1533C5E04CE2B5C0B37771524ED1686BF9575967ABE684963889BDD92",
+   "55E9625908DFC9A1F32775B7D16C6A4E9BD6C5EF508EE2E3874C6C67E1649451"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011605.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010004.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011607",
+  "mapped": "0201010007",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "Redmi Buds 5 Pro ",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 浅蓝色/电脑GIF_010007/find.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 浅蓝色/电脑GIF_010007/reset.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 浅蓝色/电脑GIF_010007/linking.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 浅蓝色/电脑GIF_010007/linkon.gif"
+  ],
+  "hashes": [
+   "73A968A4C195C37FCD64F43A45BBE60556F8CF02D3E035879C523340F7BBF3DA",
+   "A8FBE83A7BD61859A266243F8A31865CAB78A4046DC569BE2A867EC29089F359",
+   "BEAE24838C7FC2B63C13E68388C0D03FA8C19DFD534284C22093EB037252569E",
+   "4A8A8B8D835B6964FF4D81256F52D1212AED267B378C1429DB19C2117A3E63C6"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011607.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010007.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011606",
+  "mapped": "0201010006",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "Redmi Buds 5 Pro ",
+  "color": "深灰色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 深灰色/电脑GIF_010006/find.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 深灰色/电脑GIF_010006/reset.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 深灰色/电脑GIF_010006/linking.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 深灰色/电脑GIF_010006/linkon.gif"
+  ],
+  "hashes": [
+   "C7869D43B1A8BCAD332192CED320377051076B0C281C8144EB87E875885D6DC5",
+   "696C89D83FB0BB4A2E35A11A95E39B6E68B816B16FDDE9FE121DF1CD87C1E115",
+   "5178BDB1A05A43B0FE1125B8AF926D81B8BADB0B9878975CF55A07A10C3EA371",
+   "1B822F5A08B98EA0ADEE57B81C2A37EF3D5D0FF6033E7C6667325F0F140D3C62"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011606.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010006.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011803",
+  "mapped": "0201010005",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "Redmi Buds 5 Pro ",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 白色/电脑GIF_010005/find.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 白色/电脑GIF_010005/reset.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 白色/电脑GIF_010005/linking.gif",
+   "Redmi Buds 5 Pro/Redmi Buds 5 Pro 白色/电脑GIF_010005/linkon.gif"
+  ],
+  "hashes": [
+   "2159C1A64AA2D062D8EAA3AA07A225D6D7809A2CB28AA3F9C0E2F01783A12F77",
+   "F2ABCA81A0A18F2506F5036500F7FD979C7C6EDBF8EACE6F289C099682FE2DDA",
+   "E075949592F0C9367F987C1031219A3E24523F28DB77DD9CF83C2B9FF17DEF1B",
+   "4D2A6B11BFC1DE5A29A0969532D9F8C6887640064A8E9419BBD39CD805D9296F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011803.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010005.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011703",
+  "mapped": "020101000B",
+  "name": "Redmi Buds 5 Pro Gaming",
+  "aliases": "Redmi Buds 5 Pro Gaming ",
+  "color": "黑橙色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 5 Pro Gaming/Redmi Buds 5 Pro Gaming 黑橙色/电脑GIF_01000B/find.gif",
+   "Redmi Buds 5 Pro Gaming/Redmi Buds 5 Pro Gaming 黑橙色/电脑GIF_01000B/reset.gif",
+   "Redmi Buds 5 Pro Gaming/Redmi Buds 5 Pro Gaming 黑橙色/电脑GIF_01000B/linking.gif",
+   "Redmi Buds 5 Pro Gaming/Redmi Buds 5 Pro Gaming 黑橙色/电脑GIF_01000B/linkon.gif"
+  ],
+  "hashes": [
+   "86AAD0B82650CCC3E16E16CA2ED52ADD0FB124269DFBD51F360E460EF8289399",
+   "55546F2CD1200A4BB16642996ADD11D27449CD2D3AB1240154D0DD3EC66BE0C1",
+   "F6C709B28CF97C98695D0337F11995C3459CC10201D2F740088FFF8EE31CA9EE",
+   "42B7D42B8CECAD385554B55E5C3AF747DDED068D0BF1ED532D631E78D2AD85C9"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011703.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101000B.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011E06",
+  "mapped": "020103003F",
+  "name": "Redmi Buds 6",
+  "aliases": "Redmi Buds 6 ",
+  "color": "浅绿色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6/Redmi Buds 6 浅绿色/电脑GIF_03003F/find.gif",
+   "Redmi Buds 6/Redmi Buds 6 浅绿色/电脑GIF_03003F/reset.gif",
+   "Redmi Buds 6/Redmi Buds 6 浅绿色/电脑GIF_03003F/linking.gif",
+   "Redmi Buds 6/Redmi Buds 6 浅绿色/电脑GIF_03003F/linkon.gif"
+  ],
+  "hashes": [
+   "609C0D28D940D9F52F66606BE190985BF2B6F33FFBFC614958611E09306386AC",
+   "7F7D73F662868863AC61AC7719E67248D31CDA49176C1EF4F1C13AE822EF1794",
+   "307F953D5FB826ADD898C50FE385C87902BA338DA165C2E2F911859BF323A864",
+   "8539CDE3100C89DBBEA34BC925C7ABD387EFEA8267DCD63328DABA922C70662B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E06.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003F.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011E05",
+  "mapped": "020103003E",
+  "name": "Redmi Buds 6",
+  "aliases": "Redmi Buds 6 ",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6/Redmi Buds 6 白色/电脑GIF_03003E/find.gif",
+   "Redmi Buds 6/Redmi Buds 6 白色/电脑GIF_03003E/reset.gif",
+   "Redmi Buds 6/Redmi Buds 6 白色/电脑GIF_03003E/linking.gif",
+   "Redmi Buds 6/Redmi Buds 6 白色/电脑GIF_03003E/linkon.gif"
+  ],
+  "hashes": [
+   "47C1D2D406ED3C0D18D9CBC165BD124C1A530A497E77431A95E067CCA356DC66",
+   "C9E3601F7A5CF3A9741ED4B4AF8662CA4C776734EB7D782CC38E11E28403C3E0",
+   "8B41413B3C408B323ABE41A3926E11F914EC3BB54CDE763E9B56971B915A0A98",
+   "8B5964E514B7D92553746D2C775D5CBBF28BEBBCEA30716DE324D692375EC89F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E05.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003E.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011E04",
+  "mapped": "020103003D",
+  "name": "Redmi Buds 6",
+  "aliases": "Redmi Buds 6 ",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6/Redmi Buds 6 黑色/电脑GIF_03003D/find.gif",
+   "Redmi Buds 6/Redmi Buds 6 黑色/电脑GIF_03003D/reset.gif",
+   "Redmi Buds 6/Redmi Buds 6 黑色/电脑GIF_03003D/linking.gif",
+   "Redmi Buds 6/Redmi Buds 6 黑色/电脑GIF_03003D/linkon.gif"
+  ],
+  "hashes": [
+   "E5A84C43EBD53200BF489D3B1AF3989247FD687614A8ACF76DD04F741624739B",
+   "813947326E71A857822AE378C6ACCAB04C457C868ED11C53F5F6E6A3A6E15731",
+   "CA114DF2C6DF951C4CB6080DA5FA7046664D7894A44B5071F8FFDCFD02D37A8E",
+   "25D3070B74815D6F023EE94920B60C79AAE7873B85C1D2AA00F2987727CA3E38"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E04.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003D.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013000",
+  "mapped": "0201030049",
+  "name": "REDMI Buds 6 Pro",
+  "aliases": "REDMI Buds 6 Pro REDMI Buds 6 Pro",
+  "color": "浅绿色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 6 Pro/REDMI Buds 6 Pro 浅绿色/01013000.zip"
+  ],
+  "hashes": [
+   "C123EE1630750B4B2E39852F642C2FC163C2B1F16E2A5FD37EFB5E123B620D09"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013000.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013206",
+  "mapped": "020104005E",
+  "name": "REDMI Buds 6 Pro",
+  "aliases": "REDMI Buds 6 Pro REDMI Buds 6 Pro",
+  "color": "白粉色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 6 Pro/REDMI Buds 6 Pro 白粉色/01013206.zip"
+  ],
+  "hashes": [
+   "6A6831BF9910986BA1470E10AE6A9B3C2B2405158DFCF12B05CAB7ACED5C90BD"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013206.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011F06",
+  "mapped": "0201030047",
+  "name": "REDMI Buds 6 Pro",
+  "aliases": "REDMI Buds 6 Pro REDMI Buds 6 Pro",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 6 Pro/REDMI Buds 6 Pro 白色/01011F06.zip"
+  ],
+  "hashes": [
+   "E95749CE71442FEB9B8159ED6BAF72EFACE8BEC4C58354A6E7BA0D800F3B3292"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F06.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011F07",
+  "mapped": "0201030048",
+  "name": "REDMI Buds 6 Pro",
+  "aliases": "REDMI Buds 6 Pro REDMI Buds 6 Pro",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 6 Pro/REDMI Buds 6 Pro 黑色/01011F07.zip"
+  ],
+  "hashes": [
+   "E67F737298D34D0738D9F34AD6B2E4F8053B471E5F4CF92E14888BC9364965F0"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F07.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013105",
+  "mapped": "0201040057",
+  "name": "REDMI Buds 6 Pro 电竞版",
+  "aliases": "REDMI Buds 6 Pro 电竞版 ",
+  "color": "黑橙色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 6 Pro 电竞版/REDMI Buds 6 Pro 电竞版 黑橙色/电脑GIF_040057/find.gif",
+   "REDMI Buds 6 Pro 电竞版/REDMI Buds 6 Pro 电竞版 黑橙色/电脑GIF_040057/reset.gif",
+   "REDMI Buds 6 Pro 电竞版/REDMI Buds 6 Pro 电竞版 黑橙色/电脑GIF_040057/linking.gif",
+   "REDMI Buds 6 Pro 电竞版/REDMI Buds 6 Pro 电竞版 黑橙色/电脑GIF_040057/linkon.gif"
+  ],
+  "hashes": [
+   "97FE3082A5AB29A1EFDD0B7FD1BF820DB47A866BA6BB9EB2503EF6089583849C",
+   "F3914C81C5033951CC9EC2858EF8A335AFFE310DA1749D48BAFB50AD83D668D6",
+   "C1A35DD8D92F9474D11B16B5F5C85194AAC9C1E78A25C2D80A5439F37E8F3329",
+   "82F26DE327AFE7B815D8810C51677425C9C72D4DFDFC123EC3C4C6E3F7EC5F4F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013105.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201040057.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011A06",
+  "mapped": "0201020021",
+  "name": "Redmi Buds 6 活力版",
+  "aliases": "Redmi Buds 6 活力版 Redmi Buds 6 活力版",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 浅蓝色/0201020021.zip"
+  ],
+  "hashes": [
+   "B667B1383E6978F54BB512F320C180AFC8ABBD1C3830FD1E95EE062D0CD63F51"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020021.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011A05",
+  "mapped": "0201020020",
+  "name": "Redmi Buds 6 活力版",
+  "aliases": "Redmi Buds 6 活力版 ",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 白色/电脑GIF_020020/find.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 白色/电脑GIF_020020/reset.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 白色/电脑GIF_020020/linking.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 白色/电脑GIF_020020/linkon.gif"
+  ],
+  "hashes": [
+   "390061A658AF52448E40DA1F4B0D0D10B82EA4E496809A1F9074967D9F80B973",
+   "9E955C95849EAE1C9299816301E3E69DF0BED70BC5AD626E5859EBA47CEEE316",
+   "48C088EECC909B7DA3BB8B551EE84A5A17D2D8C5DF72F26615F6CA355EF0F19D",
+   "2A9E3DD7B97037CF557E62D5BFC968C9BC511A6103A3A1C1F6A264B9224EFE6A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A05.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020020.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011A07",
+  "mapped": "0201020022",
+  "name": "Redmi Buds 6 活力版",
+  "aliases": "Redmi Buds 6 活力版 ",
+  "color": "透明粉色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 透明粉色/电脑GIF_020022/find.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 透明粉色/电脑GIF_020022/reset.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 透明粉色/电脑GIF_020022/linking.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 透明粉色/电脑GIF_020022/linkon.gif"
+  ],
+  "hashes": [
+   "8D4570B22AF1B29814B2F3B419F6F969353D3FE11A7BA385E27803595D36D7F7",
+   "B5A6DC96D4F9356C1DBFF5873FD88689F22F7CFADC2EA8827245257D496CDE3A",
+   "CC5AA3454D95B3D3C182139DAD79B15EF8A491222DBA9D863F693D301369037A",
+   "FB33F6FDA38D07AD10FCF373A4B0120D72EC568AE35BC85047265A4BFCB9A413"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A07.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020022.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011A04",
+  "mapped": "020101001F",
+  "name": "Redmi Buds 6 活力版",
+  "aliases": "Redmi Buds 6 活力版 ",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 黑色/电脑GIF_01001F/find.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 黑色/电脑GIF_01001F/reset.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 黑色/电脑GIF_01001F/linking.gif",
+   "Redmi Buds 6 活力版/Redmi Buds 6 活力版 黑色/电脑GIF_01001F/linkon.gif"
+  ],
+  "hashes": [
+   "101F10BF1E035AC7E0F75C106FFF8973FB39E90B5E43A206F9243C40BB4341B1",
+   "5F7D8154E72714D550DC393F3F5F0E2AB1C45958A30C85B0743E2FE350E35FE0",
+   "A65D3FB652A8FE27EE52E5F44A9CE7BB85C5303B5DC3626DC2FC9C277201ED41",
+   "24AF6FA0DE844418B6E5D74F08B76704732022B83B3126B59CFE85ABAEFD4A2A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A04.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101001F.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011B06",
+  "mapped": "0201020029",
+  "name": "Redmi Buds 6 青春版",
+  "aliases": "Redmi Buds 6 青春版 ",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 浅蓝色/电脑GIF_020029/find.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 浅蓝色/电脑GIF_020029/reset.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 浅蓝色/电脑GIF_020029/linking.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 浅蓝色/电脑GIF_020029/linkon.gif"
+  ],
+  "hashes": [
+   "9365A138A937959F481534990A1EE8E652CC92C0378AE2D04BCBFAD81E4E4BE0",
+   "50598CC20156C152EEBEA67FCBE0C4B4C298EB7E639DFB390F3FAF4E26D8CAC3",
+   "8C6F2F18462CFB1D444F1BDA5192511739B0ABEB24A20144BA811A2CE2884BBC",
+   "A6C31F8D3E9DE596C714F8A1B700B387394282D791FBA9CA06E9832525ED4D9B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B06.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020029.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011B05",
+  "mapped": "0201020028",
+  "name": "Redmi Buds 6 青春版",
+  "aliases": "Redmi Buds 6 青春版 ",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 白色/电脑GIF_020028/find.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 白色/电脑GIF_020028/reset.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 白色/电脑GIF_020028/linking.gif",
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 白色/电脑GIF_020028/linkon.gif"
+  ],
+  "hashes": [
+   "191E046A1982EA54DC30BF7CA87CCFD5E3AECFFC38B5610FF31F020712113B02",
+   "D7421DD7776F30A0F7381D92F602DB0712DDB5FF3B16E1001D55E8FC5EFC9A7D",
+   "23EE622145D70981E2FA9E1286C2A8E516CD460CB8A59512AA7D28CEEF3F0FBC",
+   "B9B1670E77CB12601AB36DA41D7510CE216A26678AE60B0D400FAAA48C8B99BB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B05.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020028.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011B04",
+  "mapped": "0201020027",
+  "name": "Redmi Buds 6 青春版",
+  "aliases": "Redmi Buds 6 青春版 Redmi Buds 6 青春版",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6 青春版/Redmi Buds 6 青春版 黑色/01011B04.zip"
+  ],
+  "hashes": [
+   "47363BFD814416AC0CFF4CD303F9F68DCE0D55AE302982117F59E96617FB75B6"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B04.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D04",
+  "mapped": "0201030033",
+  "name": "Redmi Buds 6S",
+  "aliases": "Redmi Buds 6S ",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6S/Redmi Buds 6S 浅蓝色/电脑GIF_030033/find.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 浅蓝色/电脑GIF_030033/reset.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 浅蓝色/电脑GIF_030033/linking.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 浅蓝色/电脑GIF_030033/linkon.gif"
+  ],
+  "hashes": [
+   "085458D66D6998CF2B22D6F7BFC5E7A896D73CABD48B56EF571EFE072974CBB1",
+   "CF829060DEF04005A439103A5155861DC71DD0593E7E74CA184FFA63B555EF68",
+   "13063E79B63E9A082753187EFDD22D2404F6EE3E4675713B87A5875355B2AF53",
+   "43FE8A2EA92C8D579D385B53EC7C3E35550EC505464D43FF686427A04C29244D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D04.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030033.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D02",
+  "mapped": "0201030031",
+  "name": "Redmi Buds 6S",
+  "aliases": "Redmi Buds 6S ",
+  "color": "米白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6S/Redmi Buds 6S 米白色/电脑GIF_030031/find.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 米白色/电脑GIF_030031/reset.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 米白色/电脑GIF_030031/linking.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 米白色/电脑GIF_030031/linkon.gif"
+  ],
+  "hashes": [
+   "9B1AEE422E22433456C6A2DFFDAE2F21703DA8BE9523AE807DA442A677479E8F",
+   "1AAD4D8781DB74F7CA413173E6ED6113C0B34282BBB0F66FF9FBAD3169F36855",
+   "9AC9E9A8CC5E4929F321368328810C2AE9970A06034EBA6467F49B76BCA057D1",
+   "9C2B59C6235DE6DBA572506D32D26F3636B700D47E929EB36F6259AD516A2FB3"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030031.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D03",
+  "mapped": "0201030032",
+  "name": "Redmi Buds 6S",
+  "aliases": "Redmi Buds 6S ",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 6S/Redmi Buds 6S 黑色/电脑GIF_030032/find.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 黑色/电脑GIF_030032/reset.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 黑色/电脑GIF_030032/linking.gif",
+   "Redmi Buds 6S/Redmi Buds 6S 黑色/电脑GIF_030032/linkon.gif"
+  ],
+  "hashes": [
+   "FC04C1506047FCC86AC541E64B19FBF339E51509E7894120109A40ABBBEA2CBC",
+   "9892E2217771E2A84F8F9FB80D3508D744720F3F5988ABBB8E58FFDBAD5B0DC5",
+   "C8C329BA2F1BC8273B6B8CCCB283316E113E0AC42F230E377BF9A5D0D89CA3B3",
+   "AF40E7AB1A6BC92F0E749536355E22A7C08EE59A8D91055058A12E69EC13AC42"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D03.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030032.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013306",
+  "mapped": "0201010026",
+  "name": "Redmi Buds 7S",
+  "aliases": "Redmi Buds 7S REDMI Buds 7S",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 7S/Redmi Buds 7S 白色/01013306.zip"
+  ],
+  "hashes": [
+   "B916D5807BB29596F8A2CBD84D8A47A1FFBDC0520FF86A058A48193FDC80D934"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013306.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013307",
+  "mapped": "0201010027",
+  "name": "Redmi Buds 7S",
+  "aliases": "Redmi Buds 7S REDMI Buds 7S",
+  "color": "薄荷绿",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 7S/Redmi Buds 7S 薄荷绿/01013307.zip"
+  ],
+  "hashes": [
+   "11B25E86B76AE2AA5CF17D192C5DE026386473E8A87C8366468A7C05FCAF8235"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013307.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013305",
+  "mapped": "0201010025",
+  "name": "Redmi Buds 7S",
+  "aliases": "Redmi Buds 7S REDMI Buds 7S",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Redmi Buds 7S/Redmi Buds 7S 黑色/01013305.zip"
+  ],
+  "hashes": [
+   "49161911FA7FDF1CC375F8A36302A10557934052C21453CD2B960E293CC34ECC"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013305.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B03",
+  "mapped": "0201010064",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "浅绿色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 浅绿色/01013B03.zip"
+  ],
+  "hashes": [
+   "09D28210D77DF86FE2B0C5271950FDC53726D7D426AB01A70FE6073A600BA05C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B03.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B06",
+  "mapped": "",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "浅绿色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 浅绿色/01013B06.zip"
+  ],
+  "hashes": [
+   "8C717701639B3A5DE58E638177416F2491B73E68F9070CBEB227F930C2E13616"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B06.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B02",
+  "mapped": "0201010063",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 白色/01013B02.zip"
+  ],
+  "hashes": [
+   "10EC6AA23AD6774BEE79B4674B4D8B5AAD276D671785ACAE274C85DE893629A2"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B02.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B05",
+  "mapped": "",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 白色/01013B05.zip"
+  ],
+  "hashes": [
+   "68EAC3076178807DCC7C8A45D255D62B1C044DCD15163AF1744450A3D180C907"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B01",
+  "mapped": "0201010062",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 黑色/01013B01.zip"
+  ],
+  "hashes": [
+   "0AE84F6D6508CFA8A054D67D3EA1A60D6D8F7CA80E1E698C3C01FA9FF0B5E611"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B01.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013B04",
+  "mapped": "",
+  "name": "REDMI Buds 8",
+  "aliases": "REDMI Buds 8 REDMI Buds 8",
+  "color": "黑色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8/REDMI Buds 8 黑色/01013B04.zip"
+  ],
+  "hashes": [
+   "DF2E74318C63EC2154F6602BF402166CFB912EE56B93FE0CAB39FA7DBDF65A3E"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013B04.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013702",
+  "mapped": "0201010043",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 浅蓝色/01013702.zip"
+  ],
+  "hashes": [
+   "3FAA0CD44AEA4B4580501C39157AF31B8366A20B242C8989FB756DD6596D494A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013702.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013706",
+  "mapped": "",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "浅蓝色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 浅蓝色/01013706.zip"
+  ],
+  "hashes": [
+   "2AAA4BAA4242AAEBD9B2FC183580938233A4846C723C667E6430F0D9B2BE618F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013706.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013700",
+  "mapped": "0201010041",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 白色/01013700.zip"
+  ],
+  "hashes": [
+   "583039497DEBA9FC52EFAB796E0C7A33F23EC66891B415D4F9F2CA6841DF7E90"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013700.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013704",
+  "mapped": "",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 白色/01013704.zip"
+  ],
+  "hashes": [
+   "EACA0863C508E6A0E968F234C85BAE90BEB9A6C293BF67DE2DDF32659A000FF4"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013704.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013701",
+  "mapped": "0201010042",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 黑色/01013701.zip"
+  ],
+  "hashes": [
+   "88B682E959908EB730ADFBFF8AFB68735D0FFCDD95B1F0C40F461323C44E3C9B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013701.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013705",
+  "mapped": "",
+  "name": "REDMI Buds 8 Pro",
+  "aliases": "REDMI Buds 8 Pro REDMI Buds 8 Pro",
+  "color": "黑色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 Pro/REDMI Buds 8 Pro 黑色/01013705.zip"
+  ],
+  "hashes": [
+   "438723B737551F4B1A3CA509C502FB5DC402D23A656D6130ABCECA12ECB4FB35"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013705.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013802",
+  "mapped": "020101004B",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 活力版 REDMI Buds 8 活力版",
+  "color": "浅蓝色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 浅蓝色/01013802.zip"
+  ],
+  "hashes": [
+   "4A26C51B6693F7B223055D6DBE9B71C14333A56154796711C21D433D3CE34067"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013802.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013806",
+  "mapped": "020101004F",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 Active REDMI Buds 8 Active",
+  "color": "浅蓝色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 浅蓝色/01013806.zip"
+  ],
+  "hashes": [
+   "6E5AE242AE415A7B432830120B597DF4E0CA21C66C1921CFB08108F613BF92A2"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013806.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013800",
+  "mapped": "0201010049",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 活力版 REDMI Buds 8 活力版",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 白色/01013800.zip"
+  ],
+  "hashes": [
+   "EE30F4C087C8D7786AD3372DBCC7A1544C67892319613189103E92BFDC1BA4DA"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013800.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013804",
+  "mapped": "020101004D",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 Active REDMI Buds 8 Active",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 白色/01013804.zip"
+  ],
+  "hashes": [
+   "EEBA79D8912DAC10D66CC1F16CEBE409EAB0C937D1D45CAC119E8BAF77D97E04"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013804.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013707",
+  "mapped": "0201010048",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 活力版 REDMI Buds 8 活力版",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 黑色/01013707.zip"
+  ],
+  "hashes": [
+   "8E0582265990F8C42622C2E5516E6EB3D28588E27703F03D9EA66330FA29580F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013707.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013803",
+  "mapped": "020101004C",
+  "name": "REDMI Buds 8 活力版",
+  "aliases": "REDMI Buds 8 Active REDMI Buds 8 Active",
+  "color": "黑色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 活力版/REDMI Buds 8 活力版 黑色/01013803.zip"
+  ],
+  "hashes": [
+   "4FCDA7A28AB8E1277E4C7F66B1C3CDEC8D87D95838A6E45F14FC41632AEA57C5"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013803.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A00",
+  "mapped": "0201010059",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 青春版 REDMI Buds 8 青春版",
+  "color": "浅蓝色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 浅蓝色/01013A00.zip"
+  ],
+  "hashes": [
+   "758D7BDC659729E5D075A9829543623B413AB6168C1DCCD555C7C8928C38DBC2"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A00.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A03",
+  "mapped": "020101005C",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 Lite REDMI Buds 8 Lite",
+  "color": "浅蓝色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 浅蓝色/01013A03.zip"
+  ],
+  "hashes": [
+   "9234933744CD8B3CA98C24E0C4F7CD985C173B65EA9CF943BF1D426F97D22F14"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A03.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013906",
+  "mapped": "0201010057",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 青春版 REDMI Buds 8 青春版",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 白色/01013906.zip"
+  ],
+  "hashes": [
+   "15579CA1FC7BC510BA3BA5859C325901D6E6ACA39D90CF1801259D342CC35CEC"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013906.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A01",
+  "mapped": "020101005A",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 Lite REDMI Buds 8 Lite",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 白色/01013A01.zip"
+  ],
+  "hashes": [
+   "F49A2D0DC000339CE5900C22B047CED22A6445A35C01CA878C63FC683AEB4B2E"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A01.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013907",
+  "mapped": "0201010058",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 青春版 REDMI Buds 8 青春版",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 黑色/01013907.zip"
+  ],
+  "hashes": [
+   "6B849FF81FBF87967781A045EA5345E198D1BAD1DEA9A172103D5F56B1B3545C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013907.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A02",
+  "mapped": "020101005B",
+  "name": "REDMI Buds 8 青春版",
+  "aliases": "REDMI Buds 8 Lite REDMI Buds 8 Lite",
+  "color": "黑色",
+  "region": "国际版",
+  "files": [
+   "REDMI Buds 8 青春版/REDMI Buds 8 青春版 黑色/01013A02.zip"
+  ],
+  "hashes": [
+   "FEBB60E4D29C90F1983E058E877AC0B5F6F545715278AD2ED05E6428CB839E29"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A02.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013E07",
+  "mapped": "020101007C",
+  "name": "REDMI Buds 8S",
+  "aliases": "REDMI Buds 8S REDMI Buds 8S",
+  "color": "浅绿色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8S/REDMI Buds 8S 浅绿色/01013E07.zip"
+  ],
+  "hashes": [
+   "4E1AC49BDD1D953D9150D2401C53EE1608D3A7FCC2DABFF90E9560B073AEE5DB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013E07.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013E06",
+  "mapped": "020101007B",
+  "name": "REDMI Buds 8S",
+  "aliases": "REDMI Buds 8S REDMI Buds 8S",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8S/REDMI Buds 8S 白色/01013E06.zip"
+  ],
+  "hashes": [
+   "10B81D0BAE1508BC2AD54A2BC3CB4A5D586DFA318C289660E1DCF50FC12F8A2B"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013E06.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013E05",
+  "mapped": "020101007A",
+  "name": "REDMI Buds 8S",
+  "aliases": "REDMI Buds 8S REDMI Buds 8S",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI Buds 8S/REDMI Buds 8S 黑色/01013E05.zip"
+  ],
+  "hashes": [
+   "0BC5A390563297476715D130A145AD97A3FDE860DF6561064B831956B3EA79F5"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013E05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D07",
+  "mapped": "0201030036",
+  "name": "REDMI Buds SE",
+  "aliases": "REDMI Buds SE ",
+  "color": "浅粉色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds SE/REDMI Buds SE 浅粉色/电脑GIF_030036/find.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅粉色/电脑GIF_030036/reset.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅粉色/电脑GIF_030036/linking.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅粉色/电脑GIF_030036/linkon.gif"
+  ],
+  "hashes": [
+   "8045F24553FEAEB414ACFA3B309A45F8AB6F5A09B7EDCA9AED965D61E1B58845",
+   "2F3A03AA77ECA25867341B5BBF4AB4FF2A4D5A6681FCB4C13FB8E266E57C27C8",
+   "1AD2D392C920975CB9A0689B12C89727D0C709D87D22F3EC80947DE55A622FE8",
+   "93E3F60AD0D70DBB3C903A75CD23BBBD3EEF236FF0B5F8CA6229BA942C10DA82"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D07.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030036.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013104",
+  "mapped": "0201040056",
+  "name": "REDMI Buds SE",
+  "aliases": "REDMI Buds SE ",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds SE/REDMI Buds SE 浅蓝色/电脑GIF_040056/find.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅蓝色/电脑GIF_040056/reset.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅蓝色/电脑GIF_040056/linking.gif",
+   "REDMI Buds SE/REDMI Buds SE 浅蓝色/电脑GIF_040056/linkon.gif"
+  ],
+  "hashes": [
+   "C15B508A948F0981853E9EAB1D10E58A829C11853010D61616109FB726F2BB71",
+   "0394842C42AB498C65AE5946B4EEA118FA0AF32D34029ED01E414DEEED3CF881",
+   "9F7582DDD66157A4B9CE584C159C244C43AC5F7487BCE4F02528CFA7E821A34A",
+   "3B7EE9D14523189197268332EA10A5ED64EB7F92EDA80190AA43FD00223B2D17"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013104.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201040056.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D05",
+  "mapped": "0201030034",
+  "name": "REDMI Buds SE",
+  "aliases": "REDMI Buds SE REDMI Buds SE",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds SE/REDMI Buds SE 白色/01011D05.zip"
+  ],
+  "hashes": [
+   "687C373FB94395D5EBE7FDBD0D651092AC5776BCC3974DDB5441E2789147EDFF"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011D06",
+  "mapped": "0201030035",
+  "name": "REDMI Buds SE",
+  "aliases": "REDMI Buds SE ",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "REDMI Buds SE/REDMI Buds SE 黑色/电脑GIF_030035/find.gif",
+   "REDMI Buds SE/REDMI Buds SE 黑色/电脑GIF_030035/reset.gif",
+   "REDMI Buds SE/REDMI Buds SE 黑色/电脑GIF_030035/linking.gif",
+   "REDMI Buds SE/REDMI Buds SE 黑色/电脑GIF_030035/linkon.gif"
+  ],
+  "hashes": [
+   "EA21AA82B7A1238B1AB76A2BB724725B093D02292FDB4983F4CB937316B170BF",
+   "5348CFABE94A092CA4129781C63B01552820C4654836C01F74559873D282AA39",
+   "CFBABDD4D678A299B85C6268B0B65A1F8D79938926A1F65858C896953FF0F66F",
+   "D38AFB544A8FEFD58BD560E1158DF3BFC63C93AC2899DE064AACB2E21A13D64D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D06.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030035.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F02",
+  "mapped": "020101007F",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "浅野绿",
+  "region": "中国版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 浅野绿/01013F02.zip"
+  ],
+  "hashes": [
+   "B409EF1120F12E2619E371D346DCDE261DC4379FF8253A865BA043730544131A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F02.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F05",
+  "mapped": "0201010182",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "浅野绿",
+  "region": "国际版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 浅野绿/01013F05.zip"
+  ],
+  "hashes": [
+   "90CA2EED09D00927E2FE8393BD3C690D184C43611B19E11AD32998BD427C2A0C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F01",
+  "mapped": "020101007E",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "珍珠白",
+  "region": "中国版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 珍珠白/01013F01.zip"
+  ],
+  "hashes": [
+   "A072777EFDD44B1CF0DA453C2CA6EE71699F867DF2436D79E7736EC8EC625732"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F01.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F04",
+  "mapped": "0201010181",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "珍珠白",
+  "region": "国际版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 珍珠白/01013F04.zip"
+  ],
+  "hashes": [
+   "D8DE5CE47E1D3136EDD6E517B5D7F427F7A5F56EDFC3EF9C304169F71032EF22"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F04.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F00",
+  "mapped": "020101007D",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "零度黑",
+  "region": "中国版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 零度黑/01013F00.zip"
+  ],
+  "hashes": [
+   "FF3A932D2982053A2FF1414A6658229F8CEE452312B352FBCC92557ACE2C17A5"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F00.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013F03",
+  "mapped": "0201010180",
+  "name": "REDMI Clip Neo",
+  "aliases": "REDMI Clip Neo REDMI Clip Neo",
+  "color": "零度黑",
+  "region": "国际版",
+  "files": [
+   "REDMI Clip Neo/REDMI Clip Neo 零度黑/01013F03.zip"
+  ],
+  "hashes": [
+   "80DFDD9142AD3606A766EA32A943B2DDD82B75FD111FA580470ADD2C8EC2A53C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013F03.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010505",
+  "mapped": "",
+  "name": "Redmi Earbuds 3 Pro",
+  "aliases": "Redmi Earbuds 3 Pro Redmi Earbuds 3 Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Redmi Earbuds 3 Pro/Redmi Earbuds 3 Pro 白色/01010505.zip"
+  ],
+  "hashes": [
+   "B800BEB4441CD5D7A928197399790917CFF2E2D314CBDBC6EDABE1C563A8B593"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/ecoearphone/fast_connect/01010505.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A06",
+  "mapped": "020101005F",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI HEADPHONES NEO REDMI 头戴降噪耳机",
+  "color": "灰蓝色",
+  "region": "国际版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 灰蓝色/01013A06.zip"
+  ],
+  "hashes": [
+   "A84ABA62EBAF5528ED313BCFCAC03C57D04BBA6685D5A1D43989195864617C9A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A06.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013D07",
+  "mapped": "0201010077",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI 头戴降噪耳机 REDMI 头戴降噪耳机",
+  "color": "灰蓝色",
+  "region": "中国版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 灰蓝色/01013D07.zip"
+  ],
+  "hashes": [
+   "B35AA5EF97A9C4B453651527E66D92E7434C71FA297E6DEB52C72E383CE5EAB5"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013D07.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A05",
+  "mapped": "020101005E",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI HEADPHONES NEO REDMI 头戴降噪耳机",
+  "color": "白色",
+  "region": "国际版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 白色/01013A05.zip"
+  ],
+  "hashes": [
+   "EE75BC2125EBB27A1A23A17B29FE950ACA9C3EA73E61D0A84B4039EE85F20ABF"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013D06",
+  "mapped": "0201010076",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI 头戴降噪耳机 REDMI 头戴降噪耳机",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 白色/01013D06.zip"
+  ],
+  "hashes": [
+   "B26ADA4755EE7FF946E40844DF5376068B3A5C995005DA2EBB976327EF67E46C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013D06.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013A04",
+  "mapped": "020101005D",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI HEADPHONES NEO REDMI 头戴降噪耳机",
+  "color": "黑色",
+  "region": "国际版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 黑色/01013A04.zip"
+  ],
+  "hashes": [
+   "EAFECB4A3BF1871BE98635EE70A69E5EFE6AC71CF19B5CF76AA880A91E31A1A4"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013A04.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013D05",
+  "mapped": "0201010075",
+  "name": "REDMI 头戴降噪耳机",
+  "aliases": "REDMI 头戴降噪耳机 REDMI 头戴降噪耳机",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "REDMI 头戴降噪耳机/REDMI 头戴降噪耳机 黑色/01013D05.zip"
+  ],
+  "hashes": [
+   "C31BA01D83C2C93E7708D0F7E483A6B4EA14D829872471CB946F83961CEB2D26"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013D05.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013E00",
+  "mapped": "0201010078",
+  "name": "Xiaomi Air 5",
+  "aliases": "Xiaomi Air 5 Xiaomi Air 5",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Air 5/Xiaomi Air 5 白色/01013E00.zip"
+  ],
+  "hashes": [
+   "6AE46007504F1DE84E2431EBB9BA7EC260203D36EBD500A389CE3CF0EDDC0156"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013E00.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011600",
+  "mapped": "",
+  "name": "Xiaomi Air3 SE",
+  "aliases": "Xiaomi Air3 SE Xiaomi Air3 SE",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Air3 SE/Xiaomi Air3 SE 白色/01011600.zip"
+  ],
+  "hashes": [
+   "1161618A919F3D9859896E04FECA7CAEA94311F1650E1D5547AF19FA67F518C1"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011600.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010901",
+  "mapped": "",
+  "name": "Xiaomi Buds 3",
+  "aliases": "Xiaomi Buds 3 Xiaomi Buds 3",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3/Xiaomi Buds 3 白色/01010901.zip"
+  ],
+  "hashes": [
+   "F5E6D6604313D21019B36979B391EFDAE95BCB4BDF972306BCDD6996A0E0C1EB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010901.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010903",
+  "mapped": "",
+  "name": "Xiaomi Buds 3",
+  "aliases": "Xiaomi Buds 3 Xiaomi Buds 3",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3/Xiaomi Buds 3 白色/01010903.zip"
+  ],
+  "hashes": [
+   "FD5141A46AFAAC79532EFAC48D586DC0F9F4EFC2BE97FEDA4409C899BFFE1F8E"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010903.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010902",
+  "mapped": "",
+  "name": "Xiaomi Buds 3",
+  "aliases": "Xiaomi Buds 3 Xiaomi Buds 3",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3/Xiaomi Buds 3 黑色/01010902.zip"
+  ],
+  "hashes": [
+   "E6EB78077306A855F07F06DDB655A6916FC85F15DC32DF41B4A09B459C712175"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010902.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010904",
+  "mapped": "",
+  "name": "Xiaomi Buds 3",
+  "aliases": "Xiaomi Buds 3 Xiaomi Buds 3",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3/Xiaomi Buds 3 黑色/01010904.zip"
+  ],
+  "hashes": [
+   "73725C6DFA1CF4F73C7989C2F4AA02E31713DA3785436AF2592FFA3CDC64BB51"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010904.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011004",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Pro",
+  "aliases": "Xiaomi Buds 3 Pro Xiaomi Buds 3 Pro",
+  "color": "浅蓝色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Buds 3 Pro/Xiaomi Buds 3 Pro 浅蓝色/01011004.zip"
+  ],
+  "hashes": [
+   "CC5F1197D528B72464D4F2DBDFE0757C75C5304CB1D5DD822173ABBA39A00084"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011004.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010703",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Pro",
+  "aliases": "Xiaomi Buds 3 Pro Xiaomi Buds 3 Pro",
+  "color": "深灰色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3 Pro/Xiaomi Buds 3 Pro 深灰色/01010703.zip"
+  ],
+  "hashes": [
+   "22BEEB509818584732DE1444E4A271C83F4FE2B205DF2CE5CF0CFFCF165A952D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010703.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010607",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Pro",
+  "aliases": "Xiaomi Buds 3 Pro Xiaomi Buds 3 Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3 Pro/Xiaomi Buds 3 Pro 白色/01010607.zip"
+  ],
+  "hashes": [
+   "4BF4389DE3EC7F11DCD291A0F16459F9D3640571A2EE70A55787F1239D8BDF8D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010607.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010704",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Pro",
+  "aliases": "Xiaomi Buds 3 Pro Xiaomi Buds 3 Pro",
+  "color": "绿色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3 Pro/Xiaomi Buds 3 Pro 绿色/01010704.zip"
+  ],
+  "hashes": [
+   "608231341258A5A2D43744DDE3F74B0229574BD811573FF143747E922E3DF56E"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010704.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011406",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Star Wars",
+  "aliases": "Xiaomi Buds 3 Star Wars Xiaomi Buds 3 Star Wars",
+  "color": "星战白",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Buds 3 Star Wars/Xiaomi Buds 3 Star Wars 星战白/01011406.zip"
+  ],
+  "hashes": [
+   "43484070146E78831D86607D9B924E8BCC7B6B0D007735BA2CF50A2766ADBD7C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011406.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011103",
+  "mapped": "",
+  "name": "Xiaomi Buds 3T Pro",
+  "aliases": "Xiaomi Buds 3T Pro Xiaomi Buds 3T Pro",
+  "color": "深绿色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3T Pro/Xiaomi Buds 3T Pro 深绿色/01011103.zip"
+  ],
+  "hashes": [
+   "EA89A48335AB798D02F043374CAC4E3953BC1B0650A47752F9F50955D43C4BC6"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011103.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010705",
+  "mapped": "",
+  "name": "Xiaomi Buds 3T Pro",
+  "aliases": "Xiaomi Buds 3T Pro Xiaomi Buds 3T Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3T Pro/Xiaomi Buds 3T Pro 白色/01010705.zip"
+  ],
+  "hashes": [
+   "F6F0169127A11F148C76FB95E4399A99D2AE8DBEE2F92C9A186C5504FC79EA66"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010705.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010707",
+  "mapped": "",
+  "name": "Xiaomi Buds 3T Pro",
+  "aliases": "Xiaomi Buds 3T Pro Xiaomi Buds 3T Pro",
+  "color": "蓝黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 3T Pro/Xiaomi Buds 3T Pro 蓝黑色/01010707.zip"
+  ],
+  "hashes": [
+   "4BCCBF00FCEF530AA35550B719F6BE8208BAAFEE8EB155B55D918CF670F4CDBF"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010707.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011305",
+  "mapped": "",
+  "name": "Xiaomi Buds 4",
+  "aliases": "Xiaomi Buds 4 Xiaomi Buds 4",
+  "color": "浅绿色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Buds 4/Xiaomi Buds 4 浅绿色/01011305.zip"
+  ],
+  "hashes": [
+   "F0F6C29A49F20B268085DB8BB3599539B0C5577892F9397AED2AE4EE415A1F35"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011305.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011205",
+  "mapped": "",
+  "name": "Xiaomi Buds 4",
+  "aliases": "Xiaomi Buds 4 ",
+  "color": "深灰色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/find.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/reset.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/linking.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/linkon.gif"
+  ],
+  "hashes": [
+   "E9B28CBB50014551D57A051FC20CA3DEFCCD469B8C813663DA4B99051D2CE023",
+   "369C75C0555412AADA284C3BF061FDA0DBF3B9E74969DBE7EF7FF68E8E73D201",
+   "60610B235243BDA8D5610DF15103F8D9F1C99B6D3F6E6F90811D35A0F57EAC99",
+   "653A3A2A2F1EE882C4E14998EBDA59D1774B96881DC17F420BE14DA230A6EB36"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011205.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011207",
+  "mapped": "",
+  "name": "Xiaomi Buds 4",
+  "aliases": "Xiaomi Buds 4 ",
+  "color": "深灰色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/find.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/reset.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/linking.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 深灰色/电脑GIF_1205/linkon.gif"
+  ],
+  "hashes": [
+   "E9B28CBB50014551D57A051FC20CA3DEFCCD469B8C813663DA4B99051D2CE023",
+   "369C75C0555412AADA284C3BF061FDA0DBF3B9E74969DBE7EF7FF68E8E73D201",
+   "60610B235243BDA8D5610DF15103F8D9F1C99B6D3F6E6F90811D35A0F57EAC99",
+   "653A3A2A2F1EE882C4E14998EBDA59D1774B96881DC17F420BE14DA230A6EB36"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011207.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011204",
+  "mapped": "",
+  "name": "Xiaomi Buds 4",
+  "aliases": "Xiaomi Buds 4 Xiaomi Buds 4",
+  "color": "白色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Buds 4/Xiaomi Buds 4 白色/01011204.zip"
+  ],
+  "hashes": [
+   "1B7C4EAC554AFA9854BEEB21B287BC4CED105A6F19D86DBD1D8C47BDD7861499"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011204.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011206",
+  "mapped": "",
+  "name": "Xiaomi Buds 4",
+  "aliases": "Xiaomi Buds 4 ",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4/Xiaomi Buds 4 白色/电脑GIF_1204/find.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 白色/电脑GIF_1204/reset.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 白色/电脑GIF_1204/linking.gif",
+   "Xiaomi Buds 4/Xiaomi Buds 4 白色/电脑GIF_1204/linkon.gif"
+  ],
+  "hashes": [
+   "9ECD53C134679F5C8F50732A0447E409E1CCD565D65CEF5582C9B9F7CAB8D229",
+   "BE305A3B45A8099D588CB34F383BB23D95D2C49B57131E788E3FF302CC26C872",
+   "E5AF99CD6C98B5D69881374D0C6886CD435FA6E5D512D31F63CC792412E22BA5",
+   "0562B6177B8E229F2A73B11EF28BDD1F2CE8B1DFA7E6D323BD42566E68553561"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011206.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011106",
+  "mapped": "",
+  "name": "Xiaomi Buds 4 Pro",
+  "aliases": "Xiaomi Buds 4 Pro Xiaomi Buds 4 Pro",
+  "color": "浅金色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4 Pro/Xiaomi Buds 4 Pro 浅金色/01011106.zip"
+  ],
+  "hashes": [
+   "4665091A8E3639567DFDFEE8E47719AA4C785A59A3862B191CD520CA337E1F8D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011106.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011107",
+  "mapped": "",
+  "name": "Xiaomi Buds 4 Pro",
+  "aliases": "Xiaomi Buds 4 Pro Xiaomi Buds 4 Pro",
+  "color": "浅金色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4 Pro/Xiaomi Buds 4 Pro 浅金色/01011107.zip"
+  ],
+  "hashes": [
+   "727D9154885301C37D4B90293678BB885CC7088E3D1A68FCDE0C0BE967FF051D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011107.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011306",
+  "mapped": "",
+  "name": "Xiaomi Buds 4 Pro",
+  "aliases": "Xiaomi Buds 4 Pro Xiaomi Buds 4 Pro",
+  "color": "银色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4 Pro/Xiaomi Buds 4 Pro 银色/01011306.zip"
+  ],
+  "hashes": [
+   "47D3FDC7B7A19E3C99DF390BF8213E0E24348FB566C3B47193348263A2A2656F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011306.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011104",
+  "mapped": "",
+  "name": "Xiaomi Buds 4 Pro",
+  "aliases": "Xiaomi Buds 4 Pro Xiaomi Buds 4 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4 Pro/Xiaomi Buds 4 Pro 黑色/01011104.zip"
+  ],
+  "hashes": [
+   "DCA9D51C6AFB8BCB6B2680D869A8818C0B7E755EC47B2BDB0A4EED5FA370C771"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011104.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011105",
+  "mapped": "",
+  "name": "Xiaomi Buds 4 Pro",
+  "aliases": "Xiaomi Buds 4 Pro Xiaomi Buds 4 Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 4 Pro/Xiaomi Buds 4 Pro 黑色/01011105.zip"
+  ],
+  "hashes": [
+   "821D1EA2D92EB4AE7F46B22CAD9BEC1A8627420CB800A48F9E8892D9110C5130"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011105.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011903",
+  "mapped": "0201010017",
+  "name": "Xiaomi Buds 5",
+  "aliases": "Xiaomi Buds 5 Xiaomi Buds 5",
+  "color": "浅蓝色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5/Xiaomi Buds 5 浅蓝色/01011903.zip"
+  ],
+  "hashes": [
+   "333CC98ABBE17A0CCC50960E9F88FBFFF5575CC60A7002EB15B551EA40202AF7"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011903.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011901",
+  "mapped": "0201010015",
+  "name": "Xiaomi Buds 5",
+  "aliases": "Xiaomi Buds 5 Xiaomi Buds 5",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5/Xiaomi Buds 5 白色/01011901.zip"
+  ],
+  "hashes": [
+   "07216E155E09ACE27A57591E8D5446A6EF870FC11C7D9517C792DEF6658CF229"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011901.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011A00",
+  "mapped": "020101001B",
+  "name": "Xiaomi Buds 5",
+  "aliases": "Xiaomi Buds 5 Xiaomi Buds 5",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5/Xiaomi Buds 5 白色/01011A00.zip"
+  ],
+  "hashes": [
+   "CCFC5AA27F817B78D0EE77B487B9079D1F96C96D9927F6B1331E2D83938D9034"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A00.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011904",
+  "mapped": "0201010018",
+  "name": "Xiaomi Buds 5",
+  "aliases": "Xiaomi Buds 5 Xiaomi Buds 5",
+  "color": "米白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5/Xiaomi Buds 5 米白色/01011904.zip"
+  ],
+  "hashes": [
+   "6FD61EBB623AA1D1A8E945B4FF2134771C41B33550B9C2836C73D97F9CFFDAAB"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011904.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011902",
+  "mapped": "0201010016",
+  "name": "Xiaomi Buds 5",
+  "aliases": "Xiaomi Buds 5 Xiaomi Buds 5",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5/Xiaomi Buds 5 黑色/01011902.zip"
+  ],
+  "hashes": [
+   "FF9DC895800D63106520DB62A037ED7D771B7136F9BED72056EFB2EFD398503A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011902.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013103",
+  "mapped": "0201040055",
+  "name": "Xiaomi Buds 5 Pro",
+  "aliases": "Xiaomi Buds 5 Pro Xiaomi Buds 5 Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5 Pro/Xiaomi Buds 5 Pro 白色/01013103.zip"
+  ],
+  "hashes": [
+   "9986320FADB3F13360CADDA458BFAD830150B2102CDF6CA4D72E7B524D17C218"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013103.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013102",
+  "mapped": "0201040054",
+  "name": "Xiaomi Buds 5 Pro",
+  "aliases": "Xiaomi Buds 5 Pro Xiaomi Buds 5 Pro",
+  "color": "银灰色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5 Pro/Xiaomi Buds 5 Pro 银灰色/01013102.zip"
+  ],
+  "hashes": [
+   "760A8A87AE493AD7111B91DFDC9483F040898D4B5E13787126FEDAFEC33DC797"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013102.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013004",
+  "mapped": "020103004D",
+  "name": "Xiaomi Buds 5 Pro Wi-Fi",
+  "aliases": "Xiaomi Buds 5 Pro Wi-Fi Xiaomi Buds 5 Pro Wi-Fi",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 5 Pro Wi-Fi/Xiaomi Buds 5 Pro Wi-Fi 黑色/01013004.zip"
+  ],
+  "hashes": [
+   "502030A2A0EF4FA48234FB1E0BAB0E05B3BC9860EFFFD5FD9DEFAA877C34E2B7"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013004.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013900",
+  "mapped": "0201010050",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 白色/01013900.zip"
+  ],
+  "hashes": [
+   "48F1631DB1C194164A160D94960CAB893ABFF59A08B00D558BC857E9379FA066"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013900.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013904",
+  "mapped": "0201010054",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 白色/01013904.zip"
+  ],
+  "hashes": [
+   "33F5FA1C30A4EAD8A229D60F96D17C79870BC2C5BB0E6B324C0101CDDA355F15"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013904.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013902",
+  "mapped": "0201010052",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "粉紫色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 粉紫色/01013902.zip"
+  ],
+  "hashes": [
+   "AA15FEE9056DE07D7E83B4E9ECB8390DDC1389C5050BC8464810B172F68F92B5"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013902.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013E03",
+  "mapped": "0201010079",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "粉紫色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 粉紫色/01013E03.zip"
+  ],
+  "hashes": [
+   "5EF252F0906CB5ABA20F707F471ACB66E3CBA49A3566EDAFB7E2F586C8EAFD3A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013E03.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013901",
+  "mapped": "0201010051",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "银色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 银色/01013901.zip"
+  ],
+  "hashes": [
+   "DAC294DFDCC99C8C10B8F645FFC7D3E78A324E66CA03A16B94482C051CC9579F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013901.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013905",
+  "mapped": "0201010055",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "银色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 银色/01013905.zip"
+  ],
+  "hashes": [
+   "770A7D241FA4473472A75E8F2C654D6E255BC0361D0773902D64BA4F20C3B1D2"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013905.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013807",
+  "mapped": "0201010056",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 黑色/01013807.zip"
+  ],
+  "hashes": [
+   "FFA863ACC95678D644AF7FCBD4A90A478FA9DB522A3A666EE43D011A74EEB612"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013807.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013903",
+  "mapped": "0201010053",
+  "name": "Xiaomi Buds 6",
+  "aliases": "Xiaomi Buds 6 Xiaomi Buds 6",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "Xiaomi Buds 6/Xiaomi Buds 6 黑色/01013903.zip"
+  ],
+  "hashes": [
+   "1CAEEBED39E58A77C06DF2E335EB6DCAEE5A48A09DB9EB1C61EE04588E0A7D97"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013903.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011101",
+  "mapped": "",
+  "name": "Xiaomi Earphones Explore",
+  "aliases": "Xiaomi Earphones Explore Xiaomi Earphones Explore",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi Earphones Explore/Xiaomi Earphones Explore 黑色/01011101.zip"
+  ],
+  "hashes": [
+   "8FD5922B668D0F7E6AA2831AB29322CAC7E9EA350CF98897E12D7F8A3B28D0C8"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011101.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011900",
+  "mapped": "020101001A",
+  "name": "Xiaomi 开放式耳机",
+  "aliases": "Xiaomi 开放式耳机 Xiaomi 开放式耳机",
+  "color": "米白色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 开放式耳机/Xiaomi 开放式耳机 米白色/01011900.zip"
+  ],
+  "hashes": [
+   "8215F6FE6B80DB1600CF214D905EB32456391E6C55997D2DF1AA89AB2B5EA67C"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011900.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011807",
+  "mapped": "0201010019",
+  "name": "Xiaomi 开放式耳机",
+  "aliases": "Xiaomi 开放式耳机 Xiaomi 开放式耳机",
+  "color": "黑色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 开放式耳机/Xiaomi 开放式耳机 黑色/01011807.zip"
+  ],
+  "hashes": [
+   "C3BD39D2DE598E412E6B22221D4BE260360FA1C6B9B6EDE6FAF189D0810C5A56"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011807.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013401",
+  "mapped": "0201010029",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi 开放式耳机 Pro Xiaomi 开放式耳机 Pro",
+  "color": "浅灰色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 浅灰色/01013401.zip"
+  ],
+  "hashes": [
+   "FE1DD4BD091A310292BE745B47F7B9026CAC74E6A5FA04A496AC6D9C0218F8BC"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013401.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013500",
+  "mapped": "0201010038",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi OpenWear Stereo Pro Xiaomi OpenWear Stereo Pro",
+  "color": "浅灰色",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 浅灰色/01013500.zip"
+  ],
+  "hashes": [
+   "E9442B31438D570488272803DB183E85CF7CBE747FE906266034C245EE84466D"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013500.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013400",
+  "mapped": "0201010028",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi 开放式耳机 Pro Xiaomi 开放式耳机 Pro",
+  "color": "深灰色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 深灰色/01013400.zip"
+  ],
+  "hashes": [
+   "60E450D481703EB8810BCC7D0428B0469D51F137D2CA3105D7B041E4C11F4123"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013400.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013507",
+  "mapped": "0201010037",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi OpenWear Stereo Pro Xiaomi OpenWear Stereo Pro",
+  "color": "深灰色",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 深灰色/01013507.zip"
+  ],
+  "hashes": [
+   "80639D9F918E03AC085F599FE969AC7833226BA8C04DFB233F4E0FD860D41BC8"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013507.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013402",
+  "mapped": "020101002A",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi 开放式耳机 Pro Xiaomi 开放式耳机 Pro",
+  "color": "金色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 金色/01013402.zip"
+  ],
+  "hashes": [
+   "997212F2BE2FBC720F49685E8FE68AF293AEF93BAB8EDDAF6E87BFAE06D24164"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013402.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013501",
+  "mapped": "0201010039",
+  "name": "Xiaomi 开放式耳机 Pro",
+  "aliases": "Xiaomi OpenWear Stereo Pro Xiaomi OpenWear Stereo Pro",
+  "color": "金色",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 开放式耳机 Pro/Xiaomi 开放式耳机 Pro 金色/01013501.zip"
+  ],
+  "hashes": [
+   "25494E517F6CEBF811DE1BE8488FC4E7684DA8FF1FC14B05766BDDFE749EA129"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013501.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013602",
+  "mapped": "020101003A",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi 耳夹式耳机 Xiaomi 耳夹式耳机",
+  "color": "玄武岩黑",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 玄武岩黑/01013602.zip"
+  ],
+  "hashes": [
+   "046C3DD86F53BEB1B71F7E62388864A85B88402BDD3DBE86CCE77050DB848EA0"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013602.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013605",
+  "mapped": "020101003D",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi ClipBuds Xiaomi Clip",
+  "color": "玄武岩黑",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 玄武岩黑/01013605.zip"
+  ],
+  "hashes": [
+   "E40D24548479CFB6155069F363A1094B90C1140E9F4D718035E851464764D9F7"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013605.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013603",
+  "mapped": "020101003B",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi 耳夹式耳机 Xiaomi 耳夹式耳机",
+  "color": "珍珠白",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 珍珠白/01013603.zip"
+  ],
+  "hashes": [
+   "AF94DC62E608D16066FCA5AB8CE78EE9CC0AF47AEDB2BC954ECED9AA5D966637"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013603.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013606",
+  "mapped": "020101003F",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi ClipBuds Xiaomi Clip",
+  "color": "珍珠白",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 珍珠白/01013606.zip"
+  ],
+  "hashes": [
+   "7D1322951ABCF0247E824A378696C760B39227D6157BF675CBBC93CB5EA0054A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013606.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013D03",
+  "mapped": "0201010073",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi 耳夹式耳机 Xiaomi 耳夹式耳机",
+  "color": "缎光金",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 缎光金/01013D03.zip"
+  ],
+  "hashes": [
+   "BD13028B0D9E738DCA8D6B3951108CE8656C784568974172F44AFC8AF800F39A"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013D03.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013D04",
+  "mapped": "0201010074",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi ClipBuds Xiaomi Clip",
+  "color": "缎光金",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 缎光金/01013D04.zip"
+  ],
+  "hashes": [
+   "0DF1401AB15C7A518C58531AA413F939A94A778435EEE024F5F6338716F44136"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013D04.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013604",
+  "mapped": "020101003C",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi 耳夹式耳机 Xiaomi 耳夹式耳机",
+  "color": "鸢尾紫",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 鸢尾紫/01013604.zip"
+  ],
+  "hashes": [
+   "C238EBB1D3AC9C11256FF3CEED834EB4068074B8AC938A7632FF8CCC00DB7347"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013604.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013607",
+  "mapped": "0201010040",
+  "name": "Xiaomi 耳夹式耳机",
+  "aliases": "Xiaomi ClipBuds Xiaomi Clip",
+  "color": "鸢尾紫",
+  "region": "国际版",
+  "files": [
+   "Xiaomi 耳夹式耳机/Xiaomi 耳夹式耳机 鸢尾紫/01013607.zip"
+  ],
+  "hashes": [
+   "9B79C3A22E9407C6F61CACB1DED044561C23A752D899A785FB75846F685DA2BE"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013607.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013202",
+  "mapped": "020104005B",
+  "name": "Xiaomi 骨传导耳机2",
+  "aliases": "Xiaomi 骨传导耳机2 Xiaomi 骨传导耳机2",
+  "color": "白橙色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 骨传导耳机2/Xiaomi 骨传导耳机2 白橙色/01013202.zip"
+  ],
+  "hashes": [
+   "2CB87E9A2D4E2CF4E219EE45D5163BF3B19FA826172365B9F35FB5818E776F63"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013202.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01013201",
+  "mapped": "020104005A",
+  "name": "Xiaomi 骨传导耳机2",
+  "aliases": "Xiaomi 骨传导耳机2 Xiaomi 骨传导耳机2",
+  "color": "黑橙色",
+  "region": "中国版",
+  "files": [
+   "Xiaomi 骨传导耳机2/Xiaomi 骨传导耳机2 黑橙色/01013201.zip"
+  ],
+  "hashes": [
+   "4234B8428849F0203AA9C96E38A38DF0253460DFD3DA8AA720BBDBC8D45DB555"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013201.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010401",
+  "mapped": "",
+  "name": "ZMI PurPods",
+  "aliases": "ZMI PurPods ZMI PurPods",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "ZMI PurPods/ZMI PurPods 白色/01010401.zip"
+  ],
+  "hashes": [
+   "439E346C8837DA88EFAEE94F9C12340C1C6F80F5AACE1EBCF164C206758C307F"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/aibluetooth/fast_connect/01010401.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010400",
+  "mapped": "",
+  "name": "ZMI PurPods Pro",
+  "aliases": "ZMI PurPods Pro ZMI PurPods Pro",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "ZMI PurPods Pro/ZMI PurPods Pro 白色/01010400.zip"
+  ],
+  "hashes": [
+   "20DA18054E08C2B524B825FD40B59333ADE172D08271076E18CC6C9A25CDDFD8"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/aibluetooth/fast_connect/01010400.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010405",
+  "mapped": "",
+  "name": "ZMI PurPods Pro",
+  "aliases": "ZMI PurPods Pro ZMI PurPods Pro",
+  "color": "黑色",
+  "region": "全地区",
+  "files": [
+   "ZMI PurPods Pro/ZMI PurPods Pro 黑色/01010405.zip"
+  ],
+  "hashes": [
+   "F915518A9B11F1D6838DD986B0926556576361B488ECF93E8AFA0C41C25EF997"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/aibluetooth/fast_connect/01010405.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010403",
+  "mapped": "",
+  "name": "ZMI PurSpace 2 Pro",
+  "aliases": "ZMI PurSpace 2 Pro ZMI PurSpace 2 Pro",
+  "color": "灰黑色",
+  "region": "中国版",
+  "files": [
+   "ZMI PurSpace 2 Pro/ZMI PurSpace 2 Pro 灰黑色/01010403.zip"
+  ],
+  "hashes": [
+   "F96B7A963AF047EAC5599B55CBFAF4CAA061FD1786580B05669AABD316005D14"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010403.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01010404",
+  "mapped": "",
+  "name": "ZMI PurSpace X",
+  "aliases": "ZMI PurSpace X ZMI PurSpace X",
+  "color": "深灰色",
+  "region": "中国版",
+  "files": [
+   "ZMI PurSpace X/ZMI PurSpace X 深灰色/01010404.zip"
+  ],
+  "hashes": [
+   "2D0392D6CA21B079F51A1F4DC77586E9CF6A1C589E7310CB8675DAB67EC59143"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01010404.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011E03",
+  "mapped": "020103003A",
+  "name": "小米 Air4 SE",
+  "aliases": "小米 Air4 SE 小米 Air4 SE",
+  "color": "白色",
+  "region": "全地区",
+  "files": [
+   "小米 Air4 SE/小米 Air4 SE 白色/020103003A.zip"
+  ],
+  "hashes": [
+   "3774928891BFC9923170E19C262C581F8CC3534B4E1235B8FE05AED73B4A9688"
+  ],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003A.zip"
+  ],
+  "refs": [],
+  "note": "",
+  "kind": ""
+ },
+ {
+  "id": "01011507",
+  "mapped": "",
+  "name": "Xiaomi Buds 3 Disney 100th",
+  "aliases": "",
+  "color": "",
+  "region": "中国版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011507.zip"
+  ],
+  "refs": [],
+  "note": "已有 G01 单段引导与 51 张原始 PNG，未取得快连四段。",
+  "kind": "缺四段"
+ },
+ {
+  "id": "01011300",
+  "mapped": "",
+  "name": "Xiaomi Earphones Necklace",
+  "aliases": "",
+  "color": "",
+  "region": "中国版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/01011300.zip"
+  ],
+  "refs": [],
+  "note": "有设备表记录，未找到可确认的本款图片或四段。",
+  "kind": "缺四段"
+ },
+ {
+  "id": "01010103",
+  "mapped": "",
+  "name": "Air 2s",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010103.zip"
+  ],
+  "refs": [
+   "01010101"
+  ],
+  "note": "已有参考 白色 01010101。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "0201010001",
+  "mapped": "",
+  "name": "FlipBuds Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/miuibluetooth/fast_connect/0201010001.zip"
+  ],
+  "refs": [
+   "0201010000",
+   "01010700"
+  ],
+  "note": "已有参考 黑色 0201010000、黑色 01010700。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01010302",
+  "mapped": "",
+  "name": "Mi Air 2 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010302.zip"
+  ],
+  "refs": [
+   "01010102"
+  ],
+  "note": "部分国行蓝牙组件可回退到 01010102，未验证两份原包相同。",
+  "kind": "系统有回退，原包待核"
+ },
+ {
+  "id": "01010303",
+  "mapped": "",
+  "name": "Mi Air 2 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010303.zip"
+  ],
+  "refs": [
+   "01010102"
+  ],
+  "note": "部分国行蓝牙组件可回退到 01010102，未验证两份原包相同。",
+  "kind": "系统有回退，原包待核"
+ },
+ {
+  "id": "01010300",
+  "mapped": "",
+  "name": "Mi Air 2 SE",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010300.zip"
+  ],
+  "refs": [
+   "01010100"
+  ],
+  "note": "部分国行蓝牙组件可回退到 01010100，未验证两份原包相同。",
+  "kind": "系统有回退，原包待核"
+ },
+ {
+  "id": "01010301",
+  "mapped": "",
+  "name": "Mi Air 2 SE",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01010301.zip"
+  ],
+  "refs": [
+   "01010100"
+  ],
+  "note": "部分国行蓝牙组件可回退到 01010100，未验证两份原包相同。",
+  "kind": "系统有回退，原包待核"
+ },
+ {
+  "id": "01013203",
+  "mapped": "020104005C",
+  "name": "O73",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013203.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020104005C.zip"
+  ],
+  "refs": [
+   "01013201",
+   "01013202"
+  ],
+  "note": "可比对 Xiaomi 骨传导耳机2。已有参考 黑橙色 01013201、白橙色 01013202。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013204",
+  "mapped": "020104005D",
+  "name": "O73",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013204.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020104005D.zip"
+  ],
+  "refs": [
+   "01013201",
+   "01013202"
+  ],
+  "note": "可比对 Xiaomi 骨传导耳机2。已有参考 黑橙色 01013201、白橙色 01013202。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011707",
+  "mapped": "020101000F",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011707.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101000F.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011800",
+  "mapped": "0201010010",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011800.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010010.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011801",
+  "mapped": "0201010011",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011801.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010011.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011905",
+  "mapped": "0201010012",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011905.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010012.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011906",
+  "mapped": "0201010013",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011906.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010013.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011907",
+  "mapped": "0201010014",
+  "name": "Redmi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011907.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010014.zip"
+  ],
+  "refs": [
+   "01011603",
+   "01011604",
+   "01011706"
+  ],
+  "note": "已有参考 白色 01011603、黑色 01011604、浅蓝紫色 01011706。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011700",
+  "mapped": "0201010008",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011700.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010008.zip"
+  ],
+  "refs": [
+   "01011606",
+   "01011607",
+   "01011803"
+  ],
+  "note": "已有参考 深灰色 01011606、浅蓝色 01011607、白色 01011803。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011701",
+  "mapped": "0201010009",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011701.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201010009.zip"
+  ],
+  "refs": [
+   "01011606",
+   "01011607",
+   "01011803"
+  ],
+  "note": "已有参考 深灰色 01011606、浅蓝色 01011607、白色 01011803。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011702",
+  "mapped": "020101000A",
+  "name": "Redmi Buds 5 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011702.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101000A.zip"
+  ],
+  "refs": [
+   "01011606",
+   "01011607",
+   "01011803"
+  ],
+  "note": "已有参考 深灰色 01011606、浅蓝色 01011607、白色 01011803。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011C02",
+  "mapped": "020102002D",
+  "name": "Redmi Buds 5C",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011C02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002D.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011C03",
+  "mapped": "020102002E",
+  "name": "Redmi Buds 5C",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011C03.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002E.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011C04",
+  "mapped": "020102002F",
+  "name": "Redmi Buds 5C",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011C04.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002F.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F00",
+  "mapped": "0201030041",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F00.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030041.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F01",
+  "mapped": "0201030042",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030042.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F02",
+  "mapped": "0201030043",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030043.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F03",
+  "mapped": "0201030044",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F03.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030044.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F04",
+  "mapped": "0201030045",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F04.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030045.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011F05",
+  "mapped": "0201030046",
+  "name": "Redmi Buds 6",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011F05.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030046.zip"
+  ],
+  "refs": [
+   "01011E04",
+   "01011E05",
+   "01011E06"
+  ],
+  "note": "已有参考 黑色 01011E04、白色 01011E05、浅绿色 01011E06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011B00",
+  "mapped": "0201020023",
+  "name": "Redmi Buds 6 Active",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B00.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020023.zip"
+  ],
+  "refs": [
+   "01011A06",
+   "01011A04",
+   "01011A05",
+   "01011A07"
+  ],
+  "note": "可比对 Redmi Buds 6 活力版。已有参考 浅蓝色 01011A06、黑色 01011A04、白色 01011A05、透明粉色 01011A07。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011B01",
+  "mapped": "0201020024",
+  "name": "Redmi Buds 6 Active",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020024.zip"
+  ],
+  "refs": [
+   "01011A06",
+   "01011A04",
+   "01011A05",
+   "01011A07"
+  ],
+  "note": "可比对 Redmi Buds 6 活力版。已有参考 浅蓝色 01011A06、黑色 01011A04、白色 01011A05、透明粉色 01011A07。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011B02",
+  "mapped": "0201020025",
+  "name": "Redmi Buds 6 Active",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020025.zip"
+  ],
+  "refs": [
+   "01011A06",
+   "01011A04",
+   "01011A05",
+   "01011A07"
+  ],
+  "note": "可比对 Redmi Buds 6 活力版。已有参考 浅蓝色 01011A06、黑色 01011A04、白色 01011A05、透明粉色 01011A07。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011B03",
+  "mapped": "0201020026",
+  "name": "Redmi Buds 6 Active",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B03.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201020026.zip"
+  ],
+  "refs": [
+   "01011A06",
+   "01011A04",
+   "01011A05",
+   "01011A07"
+  ],
+  "note": "可比对 Redmi Buds 6 活力版。已有参考 浅蓝色 01011A06、黑色 01011A04、白色 01011A05、透明粉色 01011A07。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011B07",
+  "mapped": "020102002A",
+  "name": "Redmi Buds 6 Lite",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011B07.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002A.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011C00",
+  "mapped": "020102002B",
+  "name": "Redmi Buds 6 Lite",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011C00.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002B.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011C01",
+  "mapped": "020102002C",
+  "name": "Redmi Buds 6 Lite",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011C01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020102002C.zip"
+  ],
+  "refs": [
+   "01011B04",
+   "01011B05",
+   "01011B06"
+  ],
+  "note": "可比对 Redmi Buds 6 青春版。已有参考 黑色 01011B04、白色 01011B05、浅蓝色 01011B06。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011E00",
+  "mapped": "0201030037",
+  "name": "Redmi Buds 6 Play",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E00.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030037.zip"
+  ],
+  "refs": [
+   "01011D05"
+  ],
+  "note": "M2420E1 与 SE 的 M2411E1 不同。白色引导 G10 完全相同，不能推定四段或其他颜色相同。",
+  "kind": "仅引导与 SE 相同"
+ },
+ {
+  "id": "01011E01",
+  "mapped": "0201030038",
+  "name": "Redmi Buds 6 Play",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030038.zip"
+  ],
+  "refs": [
+   "01011D05"
+  ],
+  "note": "M2420E1 与 SE 的 M2411E1 不同。白色引导 G10 完全相同，不能推定四段或其他颜色相同。",
+  "kind": "仅引导与 SE 相同"
+ },
+ {
+  "id": "01011E02",
+  "mapped": "0201030039",
+  "name": "Redmi Buds 6 Play",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030039.zip"
+  ],
+  "refs": [
+   "01011D05"
+  ],
+  "note": "M2420E1 与 SE 的 M2411E1 不同。白色引导 G10 完全相同，不能推定四段或其他颜色相同。",
+  "kind": "仅引导与 SE 相同"
+ },
+ {
+  "id": "01011E07",
+  "mapped": "0201030040",
+  "name": "Redmi Buds 6 Play",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011E07.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/0201030040.zip"
+  ],
+  "refs": [
+   "01011D05"
+  ],
+  "note": "M2420E1 与 SE 的 M2411E1 不同。白色引导 G10 完全相同，不能推定四段或其他颜色相同。",
+  "kind": "仅引导与 SE 相同"
+ },
+ {
+  "id": "01013001",
+  "mapped": "020103004A",
+  "name": "Redmi Buds 6 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013001.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103004A.zip"
+  ],
+  "refs": [
+   "01011F06",
+   "01011F07",
+   "01013000",
+   "01013206"
+  ],
+  "note": "已有参考 白色 01011F06、黑色 01011F07、浅绿色 01013000、白粉色 01013206。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013002",
+  "mapped": "020103004B",
+  "name": "Redmi Buds 6 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013002.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103004B.zip"
+  ],
+  "refs": [
+   "01011F06",
+   "01011F07",
+   "01013000",
+   "01013206"
+  ],
+  "note": "已有参考 白色 01011F06、黑色 01011F07、浅绿色 01013000、白粉色 01013206。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013003",
+  "mapped": "020103004C",
+  "name": "Redmi Buds 6 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013003.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103004C.zip"
+  ],
+  "refs": [
+   "01011F06",
+   "01011F07",
+   "01013000",
+   "01013206"
+  ],
+  "note": "已有参考 白色 01011F06、黑色 01011F07、浅绿色 01013000、白粉色 01013206。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011A01",
+  "mapped": "020101001C",
+  "name": "Xiaomi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101001C.zip"
+  ],
+  "refs": [
+   "01011901",
+   "01011902",
+   "01011903",
+   "01011904",
+   "01011A00"
+  ],
+  "note": "已有参考 白色 01011901、黑色 01011902、浅蓝色 01011903、米白色 01011904、白色 01011A00。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011A02",
+  "mapped": "020101001D",
+  "name": "Xiaomi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A02.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101001D.zip"
+  ],
+  "refs": [
+   "01011901",
+   "01011902",
+   "01011903",
+   "01011904",
+   "01011A00"
+  ],
+  "note": "已有参考 白色 01011901、黑色 01011902、浅蓝色 01011903、米白色 01011904、白色 01011A00。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011A03",
+  "mapped": "020101001E",
+  "name": "Xiaomi Buds 5",
+  "aliases": "",
+  "color": "",
+  "region": "全地区",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011A03.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020101001E.zip"
+  ],
+  "refs": [
+   "01011901",
+   "01011902",
+   "01011903",
+   "01011904",
+   "01011A00"
+  ],
+  "note": "已有参考 白色 01011901、黑色 01011902、浅蓝色 01011903、米白色 01011904、白色 01011A00。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013100",
+  "mapped": "",
+  "name": "Xiaomi Buds 5 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013100.zip"
+  ],
+  "refs": [
+   "01013102",
+   "01013103"
+  ],
+  "note": "已有参考 银灰色 01013102、白色 01013103。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013101",
+  "mapped": "",
+  "name": "Xiaomi Buds 5 Pro",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013101.zip"
+  ],
+  "refs": [
+   "01013102",
+   "01013103"
+  ],
+  "note": "已有参考 银灰色 01013102、白色 01013103。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01013007",
+  "mapped": "",
+  "name": "Xiaomi Buds 5 Pro Wi-Fi",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01013007.zip"
+  ],
+  "refs": [
+   "01013004"
+  ],
+  "note": "已有参考 黑色 01013004。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011D00",
+  "mapped": "020103003B",
+  "name": "Xiaomi OpenWear Stereo",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D00.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003B.zip"
+  ],
+  "refs": [
+   "01011807",
+   "01011900"
+  ],
+  "note": "可比对 Xiaomi 开放式耳机。已有参考 黑色 01011807、米白色 01011900。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ },
+ {
+  "id": "01011D01",
+  "mapped": "020103003C",
+  "name": "Xiaomi OpenWear Stereo",
+  "aliases": "",
+  "color": "",
+  "region": "国际版",
+  "files": [],
+  "hashes": [],
+  "urls": [
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/01011D01.zip",
+   "https://cdn.cnbj1.fds.api.mi-img.com/bluetoothencrypt/fast_connect/020103003C.zip"
+  ],
+  "refs": [
+   "01011807",
+   "01011900"
+  ],
+  "note": "可比对 Xiaomi 开放式耳机。已有参考 黑色 01011807、米白色 01011900。缺失编号的配色与四段未核实。",
+  "kind": "同系有包，版本待核"
+ }
+]

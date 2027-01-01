@@ -13,7 +13,7 @@ internal sealed class Snapshot {
  internal Pod BasePod {get;private set;}
  internal const string PicRoot="Assets/earphone/0605/";
  internal string identity,digest;
- internal bool legacy;
+ internal bool legacy,personalized;
  internal byte[] baseline,component,control;
  internal readonly List<Profile> profiles=new List<Profile>();
  internal readonly Dictionary<string,byte[]> pics=new Dictionary<string,byte[]>();
@@ -25,7 +25,7 @@ internal sealed class Snapshot {
   if(n=="checksums.txt")return 8192;
   if(n=="components/base.dll"||n=="components/"+Lib||n=="components/"+Ui)return Profile.Limit;
   if(Pictures.Any(f=>n==PicRoot+f))return Profile.Limit;
-  if(Regex.IsMatch(n,@"\Aprofiles/(?:0201[0-9A-F]{6}|0101[0-9A-F]{4})\.buds\z"))return Profile.Limit+16384;
+  if(Regex.IsMatch(n,@"\Aprofiles/(?:0201[0-9A-F]{6}|0101[0-9A-F]{4})\.buds\z"))return Profile.MaxSize;
   return 0;
  }
  internal static Snapshot Open(string path){
@@ -43,7 +43,7 @@ internal sealed class Snapshot {
   var hashes=new Dictionary<string,string>(StringComparer.Ordinal);
   foreach(var e in z.Entries){
    string n=e.FullName;int limit=Bound(n);
-   Rules.Ok(limit!=0&&!files.ContainsKey(n),"存在未知文件、路径或重复条目。请使用 Buds Studio 的完整备份 ZIP，程序安装包不能用于恢复。");
+   Rules.Ok(limit!=0&&!files.ContainsKey(n),"存在未知文件、路径或重复条目。请使用 MiBuds Studio 的完整备份 ZIP，程序安装包不能用于恢复。");
    var bytes=Profile.ReadEntry(e,limit);files.Add(n,bytes);
    if(n!="checksums.txt")hashes.Add(n,Rules.Sha(bytes));
   }
@@ -56,10 +56,11 @@ internal sealed class Snapshot {
   Rules.Ok(lines.Length==2&&lines[0]==Manager.Target,"仅支持小米电脑管家 "+Manager.Target+" 的备份。");
   identity=lines[1];
   var parts=identity.Split(':');Rules.Ok(parts.Length==2,"组件清单不完整。");
-  Rules.Ok(parts[1]==UIBack.Stock||parts[1]==UIBack.Enhanced,"控制中心版本不受支持。");
+  personalized=parts[1]!=UIBack.Stock&&parts[1]!=UIBack.Enhanced;
+  Rules.Ok(!personalized||parts[0]!=Health.Original,"缺少与弹窗名称相符的配置。");
   if(parts[1]==UIBack.Enhanced){
    Rules.Ok(files.TryGetValue("components/"+Ui,out control)&&Rules.Sha(control)==UIBack.Enhanced,"控制中心文件与已核对的版本不一致。");
-  }else Rules.Ok(!files.ContainsKey("components/"+Ui),"存在清单外的控制中心文件。");
+  }else if(!personalized)Rules.Ok(!files.ContainsKey("components/"+Ui),"存在清单外的控制中心文件。");
   if(parts[0]!=Health.Original){
    Rules.Ok(files.TryGetValue("components/base.dll",out baseline),"缺少耳机基础组件。");
    var validated=Store.FromBase(baseline);BasePod=validated.BasePod;
@@ -71,8 +72,16 @@ internal sealed class Snapshot {
    // Compare the entire saved component with the deterministic output; use only the reconstruction.
    component=validated.Build(profiles.Select(p=>p.Pod));
    byte[] recorded;
-   Rules.Ok(files.TryGetValue("components/"+Lib,out recorded)&&component.SequenceEqual(recorded)&&Rules.Sha(component)==parts[0],"快连组件与基础适配及扩展配置不一致。");
-   foreach(var n in Pictures){
+   Rules.Ok(files.TryGetValue("components/"+Lib,out recorded)&&Rules.Sha(recorded)==parts[0],"快连组件校验失败。");
+   if(!component.SequenceEqual(recorded)&&!validated.StockBase)component=validated.Rebuild(profiles.Select(p=>p.Pod),false);
+   Rules.Ok(component.SequenceEqual(recorded),"快连组件与基础适配及扩展配置不一致。");
+   if(personalized){
+    control=PopupTitle.Build(Manager.Folder,validated,profiles.Select(x=>x.Pod));
+    byte[] uiCheck;
+    Rules.Ok(Rules.Sha(control)==parts[1]&&files.TryGetValue("components/"+Ui,out uiCheck)&&control.SequenceEqual(uiCheck),"控制中心与自定义耳机名称不一致。");
+   }
+   if(BasePod==null)Rules.Ok(!files.Keys.Any(k=>k.StartsWith(PicRoot)),"备份含无关素材。");
+   else foreach(var n in Pictures){
     byte[] picture;
     Rules.Ok(files.TryGetValue(PicRoot+n,out picture),"备份缺少 耳机素材 "+n+"，请从原配置重新导出。");
     Picture.ValidateGif(picture);pics.Add(n,picture);
@@ -82,9 +91,9 @@ internal sealed class Snapshot {
   }
  }
  internal string Description(){
-  var title=BasePod!=null?BasePod.Label+"   ·   基础适配":"仅包含控制中心配置";
+  var title=BasePod!=null?BasePod.Label+"   ·   基础适配":profiles.Count>0?"耳机弹窗配置":"仅包含控制中心配置";
   if(profiles.Count>0)title+="\n"+String.Join("\n",profiles.Select(p=>p.Pod.Label));
-  if(control!=null)title+="\n控制中心  自动打开详情页";
+  if(control!=null)title+=personalized?"\n控制中心  自定义弹窗名称":"\n控制中心  自动打开详情页";
   return title;
  }
 }
@@ -135,7 +144,7 @@ internal sealed class SnapshotPlan {
   if(snap.component!=null){
    Original(Snapshot.Lib,".RB3-original.bak",Health.Original);
    string baseline=lib+".BudsStudio-Test03.bak";
-   if(snap.profiles.Count>0||File.Exists(baseline))Plan(baseline,snap.baseline,false);
+   if(Rules.Sha(snap.baseline)==Store.BaseHash&&(snap.profiles.Count>0||File.Exists(baseline)))Plan(baseline,snap.baseline,false);
    string assets=Path.Combine(root,"Assets","earphone");
    Rules.Real(assets);
    foreach(var kv in snap.pics){
@@ -144,13 +153,14 @@ internal sealed class SnapshotPlan {
     bool known=before.data!=null||HashAt(path)=="0C7422F314CC8D705A968DD3B180AD63D876FD96C77DC2021D7A5E517FA3F71D";
     Plan(path,kv.Value,known);
    }
+   var template=Store.FromBase(snap.baseline);
    foreach(var p in snap.profiles){
-    string dir=Path.Combine(assets,p.Pod.Key);
+    string dir=Path.Combine(assets,p.Pod.ManagedKey(template.Native(p.Pod.Id)));
     bool managed=Directory.Exists(dir)&&Store.Own(dir);
     if(Directory.Exists(dir))Rules.Ok(managed,"素材目录 "+p.Pod.Key+" 已有其他文件，无法安全替换。");
     bool replace=managed&&before.data!=null&&before.data.pods.Any(x=>x.Id==p.Pod.Id);
-    foreach(string n in Snapshot.Pictures)Plan(Path.Combine(dir,n),p.Gif,replace);
-    Plan(Path.Combine(dir,"BudsStudio.sha256"),Encoding.ASCII.GetBytes(Rules.Sha(p.Gif)),replace);
+    for(int i=0;i<4;i++)Plan(Path.Combine(dir,Snapshot.Pictures[i]),p.Images[i],replace);
+    Plan(Path.Combine(dir,"BudsStudio.sha256"),Encoding.ASCII.GetBytes(Store.Manifest(p.Images)),replace);
    }
   }
   if(snap.control!=null)Original(Snapshot.Ui,".RB3-UI-original.bak",UIBack.Stock);

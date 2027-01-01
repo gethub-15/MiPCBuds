@@ -8,7 +8,7 @@ internal partial class Studio {
  bool isFactory;
  string pendingZip,expectedContents,expectedLocal;
  void InitSnapshots(){
-  Bind("ExportDraft",ExportProfile);
+
   Bind("BaseAction",()=>{if(isFactory)ImportProfile();else ExportProfile();});
   Bind("SaveBackup",SaveSnapshot);
   InitDeviceViews();
@@ -23,26 +23,26 @@ internal partial class Studio {
   Bind("CancelBackup",LeaveFlow);
  }
  void UpdateBaseRow(){
-  bool active=store!=null;
-  Visible("BaseRow",active||isFactory);
-  Visible("BaseDetails",active);
-  Label("BaseTitle").Text=active?store.BasePod.Name:"原厂状态";
-  Label("BaseHint").Text=active?"基础适配  ·  "+store.BasePod.Id+"  ·  扩展已用 "+pods.Items.Count+"/"+Store.Max:"可识别和分享型号。导入完整配置后可添加耳机。";
-  if(isFactory&&unavailable!="")Label("BaseHint").Text=unavailable;
-  Btn("BaseAction").Content=isFactory?"导入配置":"完整备份";
-  Visible("Collection",(!active&&!isFactory)||pods.Items.Count!=0);
+  bool legacy=store!=null&&store.BasePod!=null;
+  Visible("BaseRow",legacy);Visible("BaseDetails",legacy);
+  if(legacy){
+   Label("BaseTitle").Text=store.BasePod.Name;
+   Label("BaseHint").Text=store.pods.Exists(p=>p.Id==store.BasePod.Id)?"基础适配原图  ·  移除自定义配置可恢复":"基础适配  ·  "+store.BasePod.Id;
+   Btn("BaseAction").Content="完整备份";
+  }
+  Visible("Collection",!legacy||pods.Items.Count!=0);
  }
  void ShowExportOptions(bool any){
   Health local=detected==Manager.Target?new Health(folder):null;
   Btn("SaveBackup").IsEnabled=local!=null&&local.ready;
   Label("FullSummary").Text=local==null?"请先检查管家版本。":local.stock?"当前为原厂状态，没有已安装的适配可备份。":
-   !local.ready?local.state:local.data!=null?"耳机基础适配  +  "+local.data.pods.Count+" 个扩展型号"+(local.changes.Count>1?"  +  控制中心":""):"控制中心适配";
+   !local.ready?local.state:local.data!=null?local.data.pods.Count+" 个自定义型号"+(local.changes.Count>1?"  +  控制中心":""):"控制中心适配";
   Label("ShareNote").Text=any?"选择要导出的耳机，可按需附带图片。":"先在主页确认耳机编号，或选择已添加的型号。";
   Visible("SingleControls",any);
  }
  string SaveLocal(Health snapshot){
   var dialog=new SaveFileDialog{Title="保存完整适配备份",FileName="MiPCBuds-Local-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".zip",DefaultExt=".zip",Filter="本机完整备份|*.zip",OverwritePrompt=true};
-  if(dialog.ShowDialog(win)!=true)return null;
+  if(Modal(()=>dialog.ShowDialog(win))!=true)return null;
   Rules.Ok(!File.Exists(dialog.FileName),"请使用新文件名，以免覆盖原有备份。");
   Manager.RequireVersion();
   var current=new Health(folder);
@@ -86,7 +86,7 @@ internal partial class Studio {
    }
    if(!PrepareWrite()){if(saved!=null)Notice("已备份，未切换",saved);return;}
    plan.Apply(saved);
-   added=false;draftPod=null;Reload(false);
+   draftPod=null;Reload(false);
    ShowPage("");Inform("完整配置已导入",archive.Description()+"\n\n原厂备份已保留。请重新启动小米电脑管家。"+
     (archive.component==null?"":"将耳机放回盒内，合盖 20 秒后开盖测试。")+(saved==null?"":"\n\n切换前的配置\n"+saved));
   }catch(Exception e){Reload(false);Notice("未能导入完整配置",e.Message+(saved==null?"":"\n\n已保存的备份\n"+saved));}

@@ -77,11 +77,19 @@ internal partial class Studio {
   w.ContentRendered+=(s,e)=>{if(w.IsVisible)target.Focus();};
   return w;
  }
+ internal bool? Modal(Func<bool?> open){
+  var behind=(UIElement)win.Content;var previous=behind.Effect;double opacity=behind.Opacity;
+  try{
+   behind.Effect=new BlurEffect{Radius=9,KernelType=KernelType.Gaussian,RenderingBias=RenderingBias.Performance};
+   behind.Opacity=.73;
+   return open();
+  }finally{behind.Effect=previous;behind.Opacity=opacity;}
+ }
  internal bool Confirm(string text,string title,string accept="确认",bool warn=false){
-  return MakeDialog(title,text,accept,warn,false).ShowDialog()==true;
+  return Modal(MakeDialog(title,text,accept,warn,false).ShowDialog)==true;
  }
  void Inform(string title,string text){
-  MakeDialog(title,text,"知道了",false,true).ShowDialog();
+  Modal(MakeDialog(title,text,"知道了",false,true).ShowDialog);
  }
  internal const string ExitPrompt="写入前需退出小米电脑管家。请先保存工作并完成文件传输。\n\n助手会先尝试托盘菜单中的“退出”。如果仍在后台运行，会再次询问，不会自动强制结束。";
  internal const string ManualExit="请在任务栏右下角展开隐藏图标，右键小米电脑管家，选择“退出”。\n\n退出后点击“重新检查”。如果还有相关进程，本次不会写入。";
@@ -104,7 +112,7 @@ internal partial class Studio {
 #if TEST
   wait.Opacity=0;wait.ShowActivated=false;
 #endif
-  try{wait.ShowDialog();return finished;}finally{timer.Stop();}
+  try{Modal(wait.ShowDialog);return finished;}finally{timer.Stop();}
  }
  internal enum Choice {Cancel,Manual,End}
  internal Window ExitOptions(ManagerExit.Target[] remaining,Action<Choice> select){
@@ -124,7 +132,7 @@ internal partial class Studio {
  Choice ChooseExit(ManagerExit.Target[] targets){
   var choice=Choice.Cancel;
   var prompt=ExitOptions(targets,value=>choice=value);
-  return prompt.ShowDialog()==true?Choice.End:choice;
+  return Modal(prompt.ShowDialog)==true?Choice.End:choice;
  }
  bool NormalExit(ManagerExit.Target[] initial){
   var stop=new CancellationTokenSource();

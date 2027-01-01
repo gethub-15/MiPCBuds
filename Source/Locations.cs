@@ -33,9 +33,9 @@ internal sealed class Retained {
     Rules.Ok(Store.Own(dir),"无法核实素材");
     string marker=Path.Combine(dir,"BudsStudio.sha256");
     byte[] mark=Rules.Read(marker);
-    string expected=System.Text.Encoding.ASCII.GetString(mark);
+    
     foreach(string leaf in Snapshot.Pictures){
-     string p=Path.Combine(dir,leaf);Rules.Check(p,expected);item.hashes.Add(p,expected);
+     string p=Path.Combine(dir,leaf);string expected=Rules.Sha(Rules.Read(p));item.hashes.Add(p,expected);
     }
     item.hashes.Add(marker,Rules.Sha(mark));
    }
@@ -54,7 +54,7 @@ internal sealed class Retained {
     if(Snapshot.Pictures.Any(x=>File.Exists(Path.Combine(primary,x))))result.Add(Pictures(primary,true));
    }
    foreach(var dir in Directory.GetDirectories(assets).OrderBy(x=>x,StringComparer.OrdinalIgnoreCase)){
-    if(!Regex.IsMatch(Path.GetFileName(dir),@"\A(?:[0-9A-F]{4}|[0-9A-F]{6})\z")||String.Equals(dir,primary,StringComparison.OrdinalIgnoreCase))continue;
+    if(!Regex.IsMatch(Path.GetFileName(dir),@"\A(?:[0-9A-F]{4}|[0-9A-F]{6}|BS[0-9A-F]{8,10})\z")||String.Equals(dir,primary,StringComparison.OrdinalIgnoreCase))continue;
     if((File.GetAttributes(dir)&FileAttributes.ReparsePoint)!=0)continue;
     if(File.Exists(Path.Combine(dir,"BudsStudio.sha256")))result.Add(Pictures(dir,false));
    }

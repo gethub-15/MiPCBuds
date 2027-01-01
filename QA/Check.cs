@@ -1,4 +1,6 @@
-﻿using System;
+﻿using System.Threading;
+using System.Web.Script.Serialization;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Threading;
@@ -12,6 +14,13 @@ using System.Linq;
 using System.Threading.Tasks;
 class Check {
  static void Assert(bool ok,string msg){if(!ok)throw new Exception(msg);}
+ static IEnumerable<T> Walk<T>(DependencyObject node) where T:DependencyObject{
+  for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++){
+   var item=VisualTreeHelper.GetChild(node,i);
+   if(item is T)yield return (T)item;
+   foreach(var leaf in Walk<T>(item))yield return leaf;
+  }
+ }
  static void Pump(){Dispatcher.CurrentDispatcher.Invoke(new Action(()=>{}),DispatcherPriority.ApplicationIdle);}
  static byte[] Render(FrameworkElement target,double scale){
   int w=(int)Math.Ceiling(target.ActualWidth*scale),h=(int)Math.Ceiling(target.ActualHeight*scale);
@@ -19,32 +28,6 @@ class Check {
   bmp.Render(target);
   var enc=new PngBitmapEncoder();enc.Frames.Add(BitmapFrame.Create(bmp));
   using(var ms=new MemoryStream()){enc.Save(ms);return ms.ToArray();}
- }
- static void Icon(){
-  using(var b=new BinaryWriter(File.Create(@"Source\App.ico"))){
-   int[] sizes={16,20,24,32,40,48,64,96,128,256};
-   b.Write((short)0);b.Write((short)1);b.Write((short)sizes.Length);
-   int pos=6+16*sizes.Length;var data=new List<byte[]>();
-   foreach(var n in sizes){
-    var mark=(FrameworkElement)Studio.Load("Mark.xaml");
-    mark.Measure(new Size(n,n));mark.Arrange(new Rect(0,0,n,n));mark.UpdateLayout();
-    var png=Render(mark,1);data.Add(png);
-    b.Write((byte)n);b.Write((byte)n);b.Write((short)0);b.Write((short)1);b.Write((short)32);b.Write(png.Length);b.Write(pos);pos+=png.Length;
-   }
-   foreach(var item in data)b.Write(item);
-  }
- }
- static void Audit(DependencyObject target){
-  for(int i=0;i<VisualTreeHelper.GetChildrenCount(target);i++){
-   var v=VisualTreeHelper.GetChild(target,i);
-   var el=v as FrameworkElement;
-   if(el==null||el.Visibility!=Visibility.Visible)continue;
-   if(el is TextBlock&&el.ActualWidth>0){
-    var txt=(TextBlock)el;
-    if(txt.TextTrimming==TextTrimming.None&&txt.Text.Length>0&&VisualTreeHelper.GetClip(txt)!=null)Console.WriteLine("CHECK CLIP "+txt.Text+" "+VisualTreeHelper.GetClip(txt));
-   }
-   Audit(el);
-  }
  }
  static void Layout(Studio s,int w,int h,double scale,string name){
   var root=(ScrollViewer)s.win.Content;
@@ -57,528 +40,436 @@ class Check {
   var left=s.Get<Border>("Details");var right=s.Get<Border>("Assets");
   Assert(root.ScrollableWidth<1,"Horizontal overflow");
   var l=left.TransformToAncestor(page).TransformBounds(new Rect(left.RenderSize));var r=right.TransformToAncestor(page).TransformBounds(new Rect(right.RenderSize));
-  Assert(!l.IntersectsWith(r),"card overlap");
+  if(s.Get<Grid>("Home").Visibility==Visibility.Visible)Assert(!l.IntersectsWith(r),"card overlap");
 
   var ver=s.Get<Border>("Version");
   Assert(ver.ActualWidth>(w<505?170:209),"version");
-  Console.WriteLine(name+" "+w+"x"+h+" scale "+scale+" content="+page.ActualHeight+" scroll="+root.ScrollableHeight+" id="+s.Get<TextBox>("Device").ActualWidth);
-  if(name!="skip"){File.WriteAllBytes(@"QA\"+name+".png",Render(root,scale));Audit(page);}
+  Console.WriteLine(name+" "+w+"x"+h+" scale "+scale+" content="+page.ActualHeight+" scroll="+root.ScrollableHeight+" id="+s.Get<TextBox>("Query").ActualWidth);
+  if(name!="skip"){File.WriteAllBytes(@"QA\"+name+".png",Render(root,scale));}
  }
- [DllImport("user32.dll")]static extern uint GetDpiForWindow(IntPtr hwnd);
- [DllImport("user32.dll")]static extern bool SetWindowPos(IntPtr hwnd,IntPtr after,int x,int y,int width,int height,uint flags);
- [DllImport("user32.dll")]static extern bool GetWindowRect(IntPtr hwnd,out RectI rect);
- public struct RectI{public int x,y,r,b;}
- static void Click(Studio s,string name){
-  var btn=s.Get<Button>(name);
-  Assert(btn.IsEnabled&&btn.Visibility==Visibility.Visible,"disabled "+name);
-  btn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+
+ // Render the actual hover setters in the off-screen test without moving the user's pointer.
+ static void PreviewSearchHover(Studio s){
+  var list=s.Get<ListBox>("SearchList");
+  Layout(s,970,890,1,"skip");
+  var row=(ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(1);
+  var normal=(ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(0);
+  var hover=row.Template.Triggers.OfType<Trigger>().Single(t=>t.Property==UIElement.IsMouseOverProperty);
+  Assert((bool)hover.Value&&hover.Setters.Count==4,"search hover trigger");
+  string markup;
+  using(var reader=new StreamReader(typeof(Studio).Assembly.GetManifestResourceStream("Studio.xaml")))markup=reader.ReadToEnd();
+  int start=markup.IndexOf("<ControlTemplate TargetType=\"ListBoxItem\">",markup.IndexOf("x:Key=\"SearchRow\""));
+  int end=markup.IndexOf("</ControlTemplate>",start)+"</ControlTemplate>".Length;
+  string template=markup.Substring(start,end-start).Replace("<ControlTemplate TargetType=","<ControlTemplate xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" TargetType=").Replace("Property=\"IsMouseOver\"","Property=\"IsEnabled\"");
+  row.Template=(ControlTemplate)System.Windows.Markup.XamlReader.Parse(template);
+  Layout(s,970,890,1,"latestHover");
+  Assert(((Border)row.Template.FindName("SearchAccent",row)).Background!=null&&((Border)normal.Template.FindName("SearchAccent",normal)).Background==null,"single highlighted row");
+  Assert(list.SelectedIndex==-1,"hover should not select a model");
+  row.ClearValue(Control.TemplateProperty);
  }
- static Button DeviceButton(DependencyObject root){
-  var b=root as Button;
-  if(b!=null&&b.Tag as string=="DeviceDetails")return b;
-  for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++){
-   var child=DeviceButton(VisualTreeHelper.GetChild(root,i));if(child!=null)return child;
-  }
-  return null;
- }
- static void CheckAnimation(Studio app){
-  var image=app.Get<Image>("InspectImage");
-  var first=image.Source;
-  System.Threading.Thread.Sleep(125);Pump();
-  Assert(first!=image.Source,"inspector animation advanced");
-  Click(app,"Playback");var paused=image.Source;
-  System.Threading.Thread.Sleep(130);Pump();
-  Assert(paused==image.Source,"playback paused");
-  Click(app,"Playback");Assert(paused!=image.Source,"playback resumed");
- }
- static void Shot(Studio s,string name){
-  s.win.UpdateLayout();Pump();var scroll=s.Get<ScrollViewer>("Scroll");
-  Console.WriteLine(name+" scroll="+scroll.ScrollableHeight+" x="+scroll.ScrollableWidth);
-  File.WriteAllBytes(@"QA\"+name+".png",Render(scroll,1));Audit(scroll);
- }
- static string fixture;
- static string GetFixture(){
-  string file=Environment.GetEnvironmentVariable("BUDS_QA_ARCHIVE");
-  if(String.IsNullOrEmpty(file)){
-   Assert(new Health(Manager.Folder).ready,"Use a verified base-only backup via BUDS_QA_ARCHIVE");
-   return Manager.Folder;
-  }
-  var archive=Snapshot.Open(file);
-  Assert(archive.component!=null&&archive.profiles.Count==0&&archive.control==null,"base-only fixture");
-  string root=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
-  Directory.CreateDirectory(Path.Combine(root,"Assets","earphone"));
-  foreach(string name in new[]{"libMiPods.dll","PcControlCenter.dll"}){
-   var p=Path.Combine(Manager.Folder,name);
-   if(name=="libMiPods.dll"&&Rules.Sha(Rules.Read(p))!=Health.Original)p+=".RB3-original.bak";
-   File.Copy(p,Path.Combine(root,name));
-  }
-  Assert(new Health(root).stock,"factory fixture");
-  new SnapshotPlan(root,archive).Apply(null);
-  Assert(new SnapshotPlan(root,archive).Identical,"actual imported ZIP + assets");
-  Console.WriteLine("OK: local archive opened and restored in isolation");
-  return root;
- }
- static void TestDialog(Studio app,string title,string message,string button,bool warn,string file,bool accept){
-  var w=app.MakeDialog(title,message,button,warn,false);
-  w.ShowActivated=false;w.Opacity=0;
-  w.Loaded+=(s,e)=>w.Dispatcher.BeginInvoke(new Action(()=>{
-   w.UpdateLayout();
-   var card=(Border)w.Content;
-   var root=(Grid)card.Child;
-   var scroll=(ScrollViewer)root.Children[1];
-   var actions=(Grid)root.Children[2];
-   File.WriteAllBytes(@"QA\"+file+".png",Render((FrameworkElement)VisualTreeHelper.GetParent(card),1.5));
-   Assert(scroll.ActualHeight>0&&scroll.ScrollableWidth<1&&actions.ActualHeight>=35,"dialog sizing");Audit(card);
-   ((Button)actions.Children[accept?1:0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-  }),DispatcherPriority.ApplicationIdle);
-  Assert((w.ShowDialog()==true)==accept,"confirmation behavior");
- }
- static void DialogTests(Studio app){
-  TestDialog(app,"恢复原厂组件",Studio.RestoreText(null),"恢复原厂",true,"warning",false);
-  TestDialog(app,"恢复原厂组件",Studio.RestoreText(@"MiPCBuds-Local-20000101-120000.zip"),"恢复原厂",false,"saved",true);
-  TestDialog(app,"是否退出小米电脑管家？",Studio.ExitPrompt,"退出并继续",false,"exit",false);
-  app.win.Width=396;app.win.Height=390;Pump();
-  TestDialog(app,"请手动退出管家",Studio.ManualExit+"\n\n仍在运行  XiaomiPcManager、PcControlCenter","重新检查",false,"manual",false);
-  TestDialog(app,"恢复原厂组件",Studio.RestoreText(new String('a',600)),"恢复原厂",false,"longPath",false);
-  app.win.Width=904;app.win.Height=722;Pump();
-  Assert(app.WaitForExit(()=>new string[0]),"waiting dialog exits after simulated shutdown");
-  var one=new ManagerExit.Target("XiaomiPcManager",14528,5,null);
-  var targets=new[]{one};
-  var forceDialog=app.ExitOptions(targets,x=>{});
-  forceDialog.ShowActivated=false;forceDialog.Opacity=0;
-  forceDialog.Loaded+=(s,e)=>forceDialog.Dispatcher.BeginInvoke(new Action(()=>{
-   forceDialog.UpdateLayout();
-   var card=(Border)forceDialog.Content;
-   File.WriteAllBytes(@"QA\confirmExit.png",Render((FrameworkElement)VisualTreeHelper.GetParent(card),1.5));
-   var actions=(Grid)((Grid)card.Child).Children[2];
-   Assert(actions.Children.Count==3,"manual fallback present");
-   ((Button)actions.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-  }),DispatcherPriority.ApplicationIdle);
-  Assert(forceDialog.ShowDialog()!=true,"force cancel");
-  int calls=0;
-  var empty=new ManagerExit.Target[0];
-  Func<ManagerExit.Target[]> scan=()=>targets;
-  Action<ManagerExit.Target[]> end=x=>{calls++;targets=empty;};
-  Assert(!Studio.CheckExit(scan,()=>false,t=>true,t=>Studio.Choice.End,end,()=>true,n=>true)&&calls==0,"cancel exit");
-  Assert(!Studio.CheckExit(scan,()=>true,t=>false,t=>Studio.Choice.End,end,()=>true,n=>true)&&calls==0,"cancel wait");
-  Assert(!Studio.CheckExit(scan,()=>true,t=>true,t=>Studio.Choice.Cancel,end,()=>true,n=>true)&&calls==0,"refuse force");
-  Assert(Studio.CheckExit(scan,()=>true,t=>true,t=>Studio.Choice.Manual,end,()=>true,n=>{targets=empty;return true;})&&calls==0,"manual exit");
-  Assert(Studio.CheckExit(scan,()=>false,t=>false,t=>Studio.Choice.End,end,()=>false,n=>false)&&calls==0,"already exited");
-  targets=new[]{one};
-  Assert(Studio.CheckExit(scan,()=>true,t=>{targets=empty;return true;},t=>Studio.Choice.End,end,()=>false,n=>false)&&calls==0,"normal exit");
-  targets=new[]{one};
-  Assert(!Studio.CheckExit(scan,()=>true,t=>true,t=>{targets=new[]{new ManagerExit.Target(one.name,one.id,6,null)};return Studio.Choice.End;},end,()=>true,n=>true)&&calls==0,"restarted before confirm");
-  targets=new[]{new ManagerExit.Target(one.name,one.id,0,"unknown")};
-  Assert(!Studio.CheckExit(scan,()=>true,t=>true,t=>Studio.Choice.End,end,()=>true,n=>false)&&calls==0,"unknown process never killed");
-  targets=new[]{one};
-  Assert(Studio.CheckExit(scan,()=>true,t=>true,t=>Studio.Choice.End,end,()=>true,n=>false)&&calls==1,"explicit end");
-  targets=new[]{one};
-  Assert(!Studio.CheckExit(scan,()=>true,t=>true,t=>Studio.Choice.End,t=>{},()=>true,n=>false),"still running blocks writes");
-  Assert(TrayExit.IconName("小米电脑管家")&&!TrayExit.IconName("其他小米电脑管家")&&TrayExit.ExitName("退出")&&!TrayExit.ExitName("退出登录"),"tray filter");
-  Console.WriteLine("OK: consent, cancel, manual, normal, forced, restart and verification guards");
- }
- static void ChildTest(){
-  var dir=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
-  Directory.CreateDirectory(dir);ManagerExit.TestRoot=dir;
-  var file=Path.Combine(dir,"XiaomiPcManager.exe");
-  File.Copy(System.Reflection.Assembly.GetExecutingAssembly().Location,file);
-  var start=new System.Diagnostics.ProcessStartInfo(file,"--fixture"){UseShellExecute=false,CreateNoWindow=true,WindowStyle=System.Diagnostics.ProcessWindowStyle.Hidden};
-  using(var child=System.Diagnostics.Process.Start(start)){
-   System.Threading.Thread.Sleep(310);
-   var t=ManagerExit.Scan().Single(x=>x.id==child.Id);
-   Assert(t.Verified,"isolated process verified");
-   ManagerExit.Normal(new[]{t},System.Threading.CancellationToken.None);
-   Assert(!child.HasExited,"background fixture persists after ordinary close");
-   ManagerExit.EndConfirmed(new[]{new ManagerExit.Target(t.name,t.id,t.start+1,null)});
-   Assert(!child.HasExited,"stale identity rejected");
-   Assert(Studio.CheckExit(ManagerExit.Scan,()=>true,items=>true,items=>Studio.Choice.End,ManagerExit.EndConfirmed,()=>child.WaitForExit(2400),names=>false),"isolated process stopped");
-   Assert(child.HasExited&&ManagerExit.Pending().Length==0,"re-scan empty");
-  }
-  Console.WriteLine("OK: isolated verified background process stopped only after explicit confirmation");
- }
- sealed class SimulatedGitHub:System.Net.Http.HttpMessageHandler {
-  internal string dist,sum;
-  internal bool limited;
-  internal int count;
-  protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage r,System.Threading.CancellationToken token){
-   count++;
-   string url=r.RequestUri.AbsoluteUri;
-   Assert(r.Headers.UserAgent.ToString()=="MiPCBuds/1.1","client version");
-   if(url=="https://raw.githubusercontent.com/gethub-15/MiPCBuds/main/dist/SHA256SUMS.txt")
-    return Task.FromResult(new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.OK){Content=new System.Net.Http.StringContent(sum)});
-   Assert(url.StartsWith("https://api.github.com/repos/gethub-15/MiPCBuds/"),"API host");
-   if(limited){
-    var capped=new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.Forbidden);
-    capped.Headers.Add("X-RateLimit-Remaining","0");
-    return Task.FromResult(capped);
-   }
-   if(url.EndsWith("/releases/latest"))return Task.FromResult(new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.NotFound));
-   Assert(url.EndsWith("/contents/dist"),"directory path");
-   return Task.FromResult(new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.OK){Content=new System.Net.Http.StringContent(dist)});
-  }
- }
- static void UpdateCases(Studio app){
-  string dist=File.Exists("QA/live-dist.json")?File.ReadAllText("QA/live-dist.json"):@"[{""name"":""BudsStudio-v1.0.zip"",""type"":""file""}]";
-  string sum=File.Exists("QA/live-sums.txt")?File.ReadAllText("QA/live-sums.txt"):new String('0',64)+"  BudsStudio-v1.0.zip";
-  Func<Func<string,string>,Releases.Result> run=read=>Releases.Check(p=>Task.FromResult(read(p))).GetAwaiter().GetResult();
-  var github=new SimulatedGitHub{dist=dist,sum=sum};
-  var normal=Releases.Fetch(github).GetAwaiter().GetResult();
-  Assert(github.count==2,"normal requests");
-  var cap=new SimulatedGitHub{dist=dist,sum=sum,limited=true};
-  var fromRaw=Releases.Fetch(cap).GetAwaiter().GetResult();
-  Assert(cap.count==3&&fromRaw.label=="v1.0"&&fromRaw.note.Contains("上限"),"HTTP 403 rate limit and raw response");
-  Console.WriteLine("OK: HTTP 404 + directory, HTTP 403 + public manifest");
-  Assert(normal.label=="v1.0"&&normal.Summary().Contains("dist"),"dist without release");
-  Click(app,"Updates");app.Get<TextBlock>("OnlineDetail").Text=normal.Summary();Shot(app,"checkResult");Click(app,"Offline");
-  var partial=run(p=>{if(p==Releases.ReleasePath)throw new TaskCanceledException();return dist;});
-  Assert(partial.label=="v1.0"&&partial.note.Contains("超时"),"partial API failure");
-  var raw=run(p=>{if(p!=Releases.ChecksumPath)throw new TaskCanceledException();return sum;});
-  Assert(raw.label=="v1.0"&&raw.note.Contains("清单"),"raw fallback");
-  var stable=run(p=>p==Releases.ReleasePath?@"{""tag_name"":""v1.5"",""draft"":false,""prerelease"":false}":"not json");
-  Assert(stable.label=="v1.5"&&stable.note.Contains("异常"),"release survives bad dist response");
-  var unavailable=run(p=>{throw new TaskCanceledException();});
-  Assert(unavailable.version==null&&unavailable.note.Contains("超时")&&!unavailable.Summary().Contains("无需更新"),"both requests failed");
-  Assert(run(p=>null).Summary().Contains("暂未找到"),"empty repo");
-  Console.WriteLine("OK: no Release, timeout, bad API data, all failed, manifest fallback, empty repository");
- }
- static void CheckLocations(Studio app,string root,string full){
-  string dll=Path.Combine(root,Snapshot.Lib);
-  string dir=Path.Combine(root,"Assets","earphone","0605");
-  string copy=dll+".RB3-original.bak";
-  string keep=Path.Combine(dir,"my-notes.txt");
-  File.WriteAllText(keep,"unrelated");
-  var zipHash=Rules.Sha(File.ReadAllBytes(full));
-  var active=Retained.List(root);
-  bool denied=false;
-  try{active.First(x=>x.original).Delete(root);}catch{denied=true;}
-  Assert(denied&&File.Exists(copy),"active original copy protected");
-  app.folder=root;app.Reload(false);Click(app,"Locations");
-  Assert(!app.allowCleanup,"active cleanup disabled");Shot(app,"filesActive");Click(app,"LocationBack");
-  var current=new Health(root);current.Restore();
-  app.ShowRestoreResult(false,"原厂副本无法校验。",null);Pump();
-  Assert(!app.allowCleanup&&app.Get<TextBlock>("RestoreOutcome").Text.Contains("失败"),"failure page protected");
-  Shot(app,"filesFailed");Click(app,"LocationBack");
-  app.ShowRestoreResult(true,null,null);Pump();
-  Assert(app.allowCleanup&&app.Get<TextBlock>("OutcomeDetail").Text.Contains("未另存"),"successful restore");
-  Assert(app.Get<StackPanel>("LocationRows").Children.Count>=2,"files visible");
-  Shot(app,"filesQA");
-  // For UI previews only, render the normal installation path in place of the isolated test root.
-  foreach(Border row in app.Get<StackPanel>("LocationRows").Children){
-   var label=(TextBlock)((StackPanel)((Grid)row.Child).Children[0]).Children[2];
-   label.Text=label.Text.Replace(root,Manager.Folder);
-  }
-  Shot(app,"filesMany");app.win.Width=396;app.win.Height=410;Pump();Shot(app,"filesSmall");
-  Assert(app.Get<ScrollViewer>("Scroll").ScrollableWidth<1,"location overflow");
-  app.win.Width=904;app.win.Height=722;Pump();Click(app,"LocationBack");
-  Click(app,"Locations");Assert(app.allowCleanup&&!app.Get<Border>("RestoreBanner").IsVisible,"home file button");
-  Click(app,"RefreshFiles");Click(app,"Back");
-  var list=Retained.List(root);
-  var original=list.Single(i=>i.original);
-  var basePics=list.Single(i=>i.path==dir);
-  Assert(Studio.ExplorerArgs(original)=="/select,\""+copy+"\""&&Studio.ExplorerArgs(basePics)=="\""+dir+"\"","Explorer paths");
-  var gif=Path.Combine(dir,"linkon.gif");
-  var before=File.ReadAllBytes(gif);
-  File.WriteAllText(gif,"different");
-  denied=false;try{basePics.Delete(root);}catch{denied=true;}
-  Assert(denied&&File.Exists(Path.Combine(dir,"find.gif")),"changed file refused before cleanup");
-  File.WriteAllBytes(gif,before);
-  using(var locked=File.Open(gif,FileMode.Open,FileAccess.Read,FileShare.None)){
-   denied=false;try{basePics.Delete(root);}catch{denied=true;}
-   Assert(denied&&File.Exists(Path.Combine(dir,"find.gif")),"locked file protected");
-  }
-  var stock=File.ReadAllBytes(copy);
-  File.WriteAllText(copy,"invalid");
-  denied=false;try{original.Delete(root);}catch{denied=true;}
-  Assert(denied&&File.Exists(copy),"changed backup protected");
-  File.WriteAllBytes(copy,stock);
-  foreach(var item in list.Where(i=>!i.original)){
-   Assert(item.Verified,"verified managed picture");
-   item.Delete(root);
-   Assert(item.hashes.Keys.All(f=>!File.Exists(f)),"target files gone");
-  }
-  Assert(File.Exists(copy)&&File.Exists(keep)&&Retained.Stock(root),"only managed pictures removed");
-  original.Delete(root);
-  Assert(!File.Exists(copy)&&File.Exists(keep)&&Retained.Stock(root)&&Rules.Sha(File.ReadAllBytes(full))==zipHash,"ZIP/current components and unrelated files preserved");
-  Assert(!Retained.List(root).Any(i=>i.Verified),"nothing remains to clean");
-  new SnapshotPlan(root,Snapshot.Open(full)).Apply(null);
-  Assert(new SnapshotPlan(root,Snapshot.Open(full)).Identical&&File.Exists(copy)&&File.Exists(keep),"full backup usable after cleanup");
-  app.folder=fixture;app.Reload(false);
-  Console.WriteLine("OK: home entry, restore results, graceful failure, protected deletion, complete re-import");
- }
- static void FeatureChecks(Studio app){
-  var pod=new Pod("020101007D","REDMI Clip Neo");
-  var gif=File.ReadAllBytes("QA/test.gif");
-  var config=new Profile(pod,gif);var b=config.Pack();
-  var back=Profile.Load(b);Assert(back.Pod.Id==pod.Id&&back.Pod.Name==pod.Name&&back.Gif.SequenceEqual(gif),"profile import");
-  app.PreviewProfile(back,"REDMI Clip Neo.buds");Pump();Shot(app,"single");
-  Assert(app.Get<TextBlock>("ImportTitle").Text=="导入耳机信息"&&app.Get<Image>("InspectImage").Source!=null,"single preview");
-  CheckAnimation(app);Click(app,"ApplyBackup");Click(app,"DraftDetails");Assert(app.Get<TextBlock>("InspectTitle").Text==pod.Name,"draft details");Click(app,"Back");
-  Assert(app.model.Text==pod.Name&&app.device.Text==pod.Id&&app.gif.SequenceEqual(gif),"UI import");
-  Shot(app,"loaded");
-  app.PreviewProfile(Profile.Load(new Profile(pod,null).Pack()),"noimage.buds");Pump();Assert(app.Get<Image>("InspectImage").Source==null,"image-free preview");Click(app,"ApplyBackup");Assert(app.gif==null&&app.device.Text==pod.Id&&app.Get<Button>("NextAsset").IsVisible,"ID-only");
-  app.LoadProfile(back);Pump();
-  bool failed=false;
-  try{Profile.Load(b.Take(80).ToArray());}catch{failed=true;}Assert(failed,"truncation");
-  using(var stream=new MemoryStream()){
-   using(var z=new System.IO.Compression.ZipArchive(stream,System.IO.Compression.ZipArchiveMode.Create,true)){
-    Profile.Entry(z,"../source.dll",gif);
-   }
-   failed=false;try{Profile.Load(stream.ToArray());}catch{failed=true;}Assert(failed,"invalid entry");
-  }
-  var result=Releases.Parse(@"{""tag_name"":""v1.3"",""draft"":false,""prerelease"":false}",@"[{""type"":""file"",""name"":""BudsStudio-v1.10.zip""},{""type"":""file"",""name"":""BudsStudio-v1.11-preview.zip""}]");
-  Assert(result.label=="v1.10"&&result.url==Releases.Repo+"/tree/main/dist","update dist");
-  Assert(Releases.Parse(@"{""tag_name"":""v2.0"",""draft"":false,""prerelease"":true}",null).version==null,"prerelease");
-  Assert(Releases.Parse(null,@"[{""name"":""BudsStudio-v1.0.zip"",""type"":""file""}]").version<Releases.Current,"repository version");
-  Assert(Releases.Parse(@"{""tag_name"":""v1.1.1"",""draft"":false,""prerelease"":false}",null).version>Releases.Current,"stable");
-  Console.WriteLine("OK: profile data, images, invalid archives, release and dist version comparisons");
-  var box=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
-  var assets=Path.Combine(box,"Assets","earphone");
-  Directory.CreateDirectory(Path.Combine(assets,"0605"));
-  File.WriteAllText(Path.Combine(box,".run"),"{\"version\":\"6.0.0.39\"}");
-  Assert(Manager.FromRun(box)=="6.0.0.39"&&Manager.Strict("..\\5.8.1.140")==null,"version marker");
-  string dll=Path.Combine(box,"libMiPods.dll");
-  foreach(string file in new[]{"libMiPods.dll","PcControlCenter.dll","libMiPods.dll.RB3-original.bak"})
-   File.Copy(Path.Combine(fixture,file),Path.Combine(box,file));
-  string[] parts={"find.gif","linking.gif","linkon.gif","reset.gif"};
-  foreach(var p in parts)File.WriteAllBytes(Path.Combine(assets,"0605",p),gif);
-  var draft=new Store(box);var ext=draft.Dir(pod);
-  Directory.CreateDirectory(ext);
-  foreach(var p in parts)File.WriteAllBytes(Path.Combine(ext,p),gif);
-  File.WriteAllText(Path.Combine(ext,"BudsStudio.sha256"),Rules.Sha(gif),System.Text.Encoding.ASCII);
-  File.Copy(dll,dll+".BudsStudio-Test03.bak");
-  File.WriteAllBytes(dll,draft.Build(new[]{pod}));
-  var audit=new Health(box);
-  Assert(audit.ready&&audit.data.pods.Count==1,"recognize extensions");
-  var snapshot=audit.Backup(Path.Combine(box,"rollback.zip"));
-  using(var z=new System.IO.Compression.ZipArchive(File.OpenRead(snapshot))){
-   var saved=Profile.Load(Profile.ReadEntry(z.GetEntry("profiles/"+pod.Id+".buds"),8404992));
-   Assert(saved.Pod.Id==pod.Id&&saved.Gif.SequenceEqual(gif),"profile backup");
-  }
-  var official=File.ReadAllBytes(dll+".RB3-original.bak");var corrupt=(byte[])official.Clone();corrupt[96]^=1;
-  File.WriteAllBytes(dll+".RB3-original.bak",corrupt);
-  Assert(!new Health(box).ready,"changed backup");
-  failed=false;try{audit.Restore();}catch{failed=true;}Assert(failed,"restore stale backup");
-  File.WriteAllBytes(dll+".RB3-original.bak",official);
-  audit.Restore();
-  Assert(Trust.Verify(dll)==0&&new Health(box).stock&&File.ReadAllBytes(dll).SequenceEqual(official),"restore on isolated copy");
-  Assert(!new Health(box).ready,"nothing to do");
-  var extArchive=Snapshot.Open(snapshot);
-  Directory.Move(ext,ext+"-held");
-  File.Move(dll+".BudsStudio-Test03.bak",dll+".previous");
-  var extPlan=new SnapshotPlan(box,extArchive);
-  Assert(!extPlan.Identical&&!extPlan.NeedsBackup,"extension import plan");
-  extPlan.simulateFailureAt=7;
-  failed=false;try{extPlan.Apply(null);}catch(IOException e){failed=e.Message.Contains("simulated write failure");}
-  Assert(failed&&new Health(box).stock&&!Directory.Exists(ext)&&!File.Exists(dll+".BudsStudio-Test03.bak"),"rollback after final DLL swap");
-  new SnapshotPlan(box,extArchive).Apply(null);
-  Assert(new Health(box).identity==audit.identity&&new Store(box).pods.Count==1&&Store.Own(ext),"full extension restore");
-  app.PreviewSnapshot(snapshot);
-  var picker=app.Get<ListBox>("InspectPicker");Assert(picker.Items.Count==2,"both base and extension");
-  picker.SelectedIndex=1;Pump();Shot(app,"snapshot");
-  Assert(app.Get<TextBlock>("InspectTitle").Text==pod.Name&&app.Get<Image>("InspectImage").Source!=null,"extension preview");Click(app,"Back");
-  app.folder=box;app.Reload(false);Pump();Shot(app,"installedModels");
-  Assert(!app.Get<Border>("DraftRow").IsVisible,"no duplicate pending entry");
-  Click(app,"Apply");Assert(app.Get<TextBlock>("InspectTitle").Text==pod.Name,"already installed routes to details");Click(app,"Back");
-  var details=DeviceButton(app.pods);Assert(details!=null&&details.IsVisible,"extension details button");
-  details.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
-  Assert(app.Get<TextBlock>("InspectTitle").Text==pod.Name,"extension detail pod");
-  CheckAnimation(app);Click(app,"Back");Assert(app.Get<Image>("InspectImage").Source==null,"dispose inspection");
-  app.folder=fixture;app.Reload(false);Pump();
-  Console.WriteLine("OK: simulated interrupted write and extension DLL + assets round trip");
-  var second=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
-  string baseAssets=Path.Combine(second,"Assets","earphone","0605");
-  Directory.CreateDirectory(baseAssets);
-  foreach(string file in new[]{"libMiPods.dll","PcControlCenter.dll","libMiPods.dll.RB3-original.bak"})
-   File.Copy(Path.Combine(fixture,file),Path.Combine(second,file));
-  foreach(string f in parts)File.Copy(Path.Combine(fixture,"Assets","earphone","0605",f),Path.Combine(baseAssets,f));
-  var active=new Health(second);
-  string full=active.Backup(Path.Combine(second,"new.zip"));
-  Assert(!Snapshot.Open(full).legacy&&new SnapshotPlan(second,Snapshot.Open(full)).Identical,"verified export with zero extensions");
-  string path11=Path.Combine(second,"MiPCBuds-Local-v1.1.zip");
-  var oldExe=Path.GetFullPath(@"..\MiPCBuds-v1.1\dist\BudsStudio-v1.1.exe");
-  if(File.Exists(oldExe)&&Rules.Sha(File.ReadAllBytes(oldExe))=="8A75CE7088466CDDFDAAA1CAD2299904413B153DD3AD293D108FE77E62391773"){
-   var type11=System.Reflection.Assembly.Load(File.ReadAllBytes(oldExe)).GetType("Health",true);
-   var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
-   var instance=Activator.CreateInstance(type11,flags,null,new object[]{second},null);
-   type11.GetMethod("Backup",flags).Invoke(instance,new object[]{path11});
-   Console.WriteLine("OK: produced ZIP with pinned original v1.1 release code");
-  }else{
-   File.Copy(full,path11);
-   using(var z=new System.IO.Compression.ZipArchive(File.Open(path11,FileMode.Open,FileAccess.ReadWrite),System.IO.Compression.ZipArchiveMode.Update))z.GetEntry("checksums.txt").Delete();
-  }
-  var legacy=Snapshot.Open(path11);
-  Assert(legacy.legacy&&legacy.profiles.Count==0&&legacy.pics.Count==4,"legacy import");
-  app.PreviewSnapshot(path11);Shot(app,"legacy");Click(app,"Back");
-  active.Restore();
-  Assert(new Health(second).stock,"base-only factory restore");
-  app.folder=second;app.ShowRestoreResult(true,null,null);Pump();
-  foreach(Border row in app.Get<StackPanel>("LocationRows").Children){
-   var label=(TextBlock)((StackPanel)((Grid)row.Child).Children[0]).Children[2];
-   label.Text=label.Text.Replace(second,Manager.Folder);
-  }
-  Shot(app,"files");Click(app,"LocationBack");Click(app,"Refresh");Click(app,"Back");Shot(app,"factoryDraft");
-  Assert(app.Get<Button>("ExportDraft").IsVisible,"draft still available");
-  Click(app,"ExportDraft");Shot(app,"exportStock");Click(app,"Back");
-  app.model.Text="";Pump();Shot(app,"factory");
-  var fresh=new Studio();fresh.folder=second;fresh.Reload(false);Layout(fresh,891,686,1,"stockHome");
-  Assert(app.Get<Button>("ImportProfile").IsVisible&&app.Get<Button>("Scan").IsVisible&&app.Get<Grid>("Editor").IsVisible,"stock home");
-  Click(app,"Scan");app.Get<TextBox>("PrepModel").Text="Test";Click(app,"BeginScan");Click(app,"CancelScan");
-  Assert(app.Get<Grid>("Home").IsVisible,"home after scan");
-  app.win.Width=396;app.win.Height=410;Pump();Shot(app,"factorySmall");
-  app.win.Width=904;app.win.Height=722;Pump();app.PreviewSnapshot(Environment.GetEnvironmentVariable("BUDS_QA_ARCHIVE")??path11);Shot(app,"toBuds");
-  Assert(app.Get<TextBlock>("InspectTitle").Text=="Redmi Buds 3"&&app.Get<TextBlock>("InspectCode").Text.Contains("01010605"),"base import");
-  Assert(app.Get<Image>("InspectImage").Source!=null&&app.Get<TextBlock>("ImportTitle").Text=="导入完整配置","ZIP content");
-  app.win.Width=396;app.win.Height=410;Pump();Shot(app,"smallImport");Assert(app.Get<ScrollViewer>("Scroll").ScrollableWidth==0,"small import width");app.win.Width=904;app.win.Height=722;Pump();Click(app,"CancelBackup");
-  app.folder=fixture;app.Reload(false);
-  File.Move(Path.Combine(baseAssets,"linkon.gif"),Path.Combine(second,"linkon.held"));
-  File.Move(Path.Combine(second,"libMiPods.dll.RB3-original.bak"),Path.Combine(second,"original.held"));
-  new SnapshotPlan(second,legacy).Apply(null);
-  Assert(new Health(second).identity==active.identity&&new Store(second).original.Contains("01010605")&&new SnapshotPlan(second,Snapshot.Open(full)).Identical,"legacy backup -> exact baseline and assets");
-  var keepPlan=new SnapshotPlan(second,extArchive);
-  Assert(keepPlan.NeedsBackup,"pre-switch backup required");
-  failed=false;try{keepPlan.Apply(null);}catch{failed=true;}
-  Assert(failed&&new Health(second).identity==active.identity,"refuse unprotected overwrite");
-  keepPlan.Apply(full);
-  Assert(new Health(second).identity==audit.identity,"preserve current config then import extension");
-  var backToBase=new SnapshotPlan(second,legacy);
-  backToBase.Apply(snapshot);
-  Assert(new SnapshotPlan(second,legacy).Identical&&new Store(second).pods.Count==0,"switch extension to base");
-  new Health(second).Restore();
-  Assert(new Health(second).stock&&Trust.Verify(Path.Combine(second,Snapshot.Lib))==0,"second stock restore");
-  new SnapshotPlan(second,Snapshot.Open(full)).Apply(null);
-  Assert(new SnapshotPlan(second,legacy).Identical,"v1.1 ZIP restores base again");
-  foreach(string key in new[]{"components/base.dll","components/libMiPods.dll","version.txt","../outside","checksums.txt"}){
-   var sample=Path.Combine(second,Guid.NewGuid().ToString("N")+".zip");
-   File.Copy(key=="checksums.txt"?full:path11,sample);
-   using(var z=new System.IO.Compression.ZipArchive(File.Open(sample,FileMode.Open,FileAccess.ReadWrite),System.IO.Compression.ZipArchiveMode.Update)){
-    using(var st=(z.GetEntry(key)??z.CreateEntry(key)).Open()){int first=st.ReadByte();st.Position=0;st.WriteByte((byte)(first^1));}
-   }
-   failed=false;try{Snapshot.Open(sample);}catch{failed=true;}Assert(failed,"corrupt or unknown entry "+key);
-  }
-  CheckLocations(app,second,full);
-  Console.WriteLine("OK: zero extensions early + current v1.1, stock -> base, required backup, rejected five corrupt archives");
-  Console.WriteLine("OK: isolated changed DLL, archive verification, refusal on invalid backup and original signed DLL restored");
+ static string root=Path.GetFullPath(@"..\快连资源整理\小米耳机弹窗资源库");
+ static byte[] Local(string path){return File.ReadAllBytes(Path.Combine(root,path));}
+ static byte[][] samples;
+ static void Same(byte[][] a,byte[][] b){Assert(a.Select(Rules.Sha).SequenceEqual(b.Select(Rules.Sha)),"All four images must match");}
+ static void TestScanner(){
+  DateTime t=new DateTime(2026,1,1,12,0,0);
+  string path=Path.Combine("QA","events-"+Guid.NewGuid().ToString("N")+".txt");
+  Func<int,int,int,int,string> log=(sec,major,minor,add)=>t.AddSeconds(sec).ToString("yyyy-MM-dd HH:mm:ss.fff",System.Globalization.CultureInfo.InvariantCulture)+
+   " INFO [tws]mipods watcher notify observers info: major_id = ["+major+"], minor_id = ["+minor+"], discovery flag = [0], is add = ["+add+"]";
+  try{
+   File.WriteAllLines(path,new[]{log(-1,6,0,1),log(2,6,0,1),log(9,6,5,1),log(10,6,5,1),log(11,6,6,0),log(12,1,2,1),log(26,1,72,1),
+    "2026-01-01 12:00:16.050 TRACE [tws]ParseDataSection: 2dfd01015000"+new string('0',40)+" type=0 dbm=-66"});
+   var d=new Detector(null);d.error="DisabledByUser";d.CheckWatcher();Assert(d.Status.Contains("权限"),"permission error");d.Note("020101007D",-51,10);d.Note("020101007D",-47,12);
+   var a=d.Resolve(path,t);
+   var b=a.Single(h=>h.id=="01010605");
+   Assert(a.Count==3&&b.post==2&&b.ManagerOnly,"V1 watcher not suppressed by V2; ignore stale, removal, ambiguous");
+   Assert(a.Any(h=>h.id=="0201010050"&&h.peak==-66),"raw V2 log");
+   var c=new Detector(null);c.Note("01010605",-52,10);
+   Assert(c.Resolve(path,t).Single(h=>h.id=="01010605").post==2,"deduplicate sources");
+   var shortV1=new byte[19];shortV1[0]=143;shortV1[1]=3;shortV1[2]=15;shortV1[3]=1;shortV1[4]=6;shortV1[5]=138;shortV1[13]=1;
+   Assert(Detector.V1(shortV1)=="01010605","short V1 packet");
+   shortV1[13]=0;Assert(Detector.V1(shortV1)==null,"incomplete V1");
+   var v2=new byte[18];v2[0]=45;v2[1]=253;v2[2]=1;v2[3]=1;v2[4]=125;
+   Assert(Detector.V2(v2)=="020101007D"&&Detector.PairId(1,125)=="020101007D","V2 byte order");
+   Assert(Detector.PairId(1,2)==null&&Detector.PairId(6,5)=="01010605"&&Detector.PairId(6,6)=="01010606","unambiguous only");
+   Assert(ModelEntry.All.All(m=>ModelEntry.ForId(m.id)==m&&ModelEntry.ForId(m.Code)==m),"catalog + aliases");
+   Assert(ModelEntry.All.Count(m=>m.HasPopup)==184,"available materials");
+   Assert(!ModelEntry.ForId("01011507").HasPopup&&ModelEntry.ForId("01013F00")==ModelEntry.ForId("020101007D"),"mapped resource");
+   var s=new Studio();s.SetPermissionStatus(true);
+   s.Get<TextBox>("PrepModel").Text="Redmi Bdus 3";s.TestResults(new List<Detector.Hit>{b},"");
+   Assert(s.Hits.SelectedItem==null&&!s.Get<Button>("Accept").IsEnabled,"require manual selection");
+   s.Hits.SelectedIndex=0;Pump();Layout(s,940,750,1,"scan-match");
+   Assert(s.Get<TextBlock>("ScanMatch").Text.Contains("Redmi Buds 3")&&s.Get<CheckBox>("KeepScanName").IsChecked==false,"match despite typo");
+   s.MaterialFetch=(url,max,token)=>Task.FromResult(Local(ModelEntry.ForId("01010605").files[0]));
+   s.Get<Button>("Accept").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   for(int i=0;i<1300&&s.gif==null;i++){Pump();Thread.Sleep(10);}
+   Assert(s.gif!=null&&s.model.Text=="Redmi Buds 3"&&s.pieces.All(p=>p!=null),"download matched catalog art");
+   var keep=s.pieces.ToArray();
+   s.Get<TextBox>("PrepModel").Text="我的耳机";s.TestResults(new List<Detector.Hit>{b},"");s.Hits.SelectedIndex=0;
+   s.Get<CheckBox>("KeepScanName").IsChecked=true;Layout(s,440,660,1,"scan-narrow");
+   s.MaterialFetch=(url,max,token)=>{throw new IOException("offline");};
+   s.Get<Button>("Accept").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+   Assert(s.model.Text=="我的耳机","preserve name");Same(keep,s.pieces);
+   s.Get<TextBox>("PrepModel").Text="";
+   s.TestResults(new List<Detector.Hit>{new Detector.Hit{id="01011507",post=2,peak=-45},new Detector.Hit{id="020101007D",post=2,peak=-57},new Detector.Hit{id="0201FFAAAA",post=2,peak=-60}},"");
+   s.Hits.SelectedIndex=0;Assert(s.Get<TextBlock>("ScanMatch").Text.Contains("暂缺"),"missing art not advertised");
+   s.Hits.SelectedIndex=1;Assert(s.Get<TextBlock>("ScanMatch").Text.Contains("01013F00"),"mapped ID visible");
+   Layout(s,940,760,1,"scan-multi");
+   s.Hits.SelectedIndex=2;
+   s.Get<Button>("Accept").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Assert(s.model.Text=="我的耳机"&&s.pieces.All(x=>x==null),"unknown ID gets editable name, no wrong art");
+   s.TestResults(new List<Detector.Hit>(),"未收到蓝牙广播，请检查蓝牙开关与权限。");Layout(s,940,680,1,"scan-empty");
+   s.Get<Button>("Retry").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.Get<Button>("BeginScan").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+   Assert(s.Get<FrameworkElement>("Live").Visibility==Visibility.Visible,"blank name scan");
+   s.Get<Button>("CancelScan").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.win.Close();
+   var wav=ScanChime.Wave;
+   Assert(BitConverter.ToInt32(wav,40)==wav.Length-44&&BitConverter.ToInt32(wav,24)==44100,"chime PCM");
+   File.WriteAllBytes(@"QA\MiBuds-Open.wav",wav);
+   Console.WriteLine("PASS BLE frames / manager log / ID lookup / no name / typo / keep existing / WAV");
+  }finally{if(File.Exists(path))File.Delete(path);}
  }
  [STAThread]static int Main(string[] args){
-  if(args.Length==1&&args[0]=="--fixture"){System.Threading.Thread.Sleep(12000);return 0;}
+  EmbeddedLibrary.Init();
   try{
-   var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-   var first=new Window{ShowInTaskbar=false,Opacity=0,Width=60,Height=60};
-   StartupWindow.Arm(first);Assert(first.Topmost&&first.ShowActivated,"raise on startup");
-   first.Show();Pump();System.Threading.Thread.Sleep(100);Pump();
-   Assert(!first.Topmost,"startup lift released");first.Close();
-   Console.WriteLine("OK: initial front request released after rendering");
-
-   fixture=GetFixture();var s=new Studio();s.folder=fixture;s.Reload(false);
-   var status=s.Get<TextBlock>("Status");
-   string initial=Rules.Admin()?"已通过管理员身份运行":"请通过管理员身份运行本软件";
-   Assert(status.Text==initial,"process permission");
-   foreach(bool admin in new[]{true,false}){
-    s.SetPermissionStatus(admin);
-    Assert(status.Text==(admin?"已通过管理员身份运行":"请通过管理员身份运行本软件"),"permission text");
-    Assert((s.Get<FrameworkElement>("PermissionCheck").Visibility==Visibility.Visible)==admin&&
-      (s.Get<FrameworkElement>("PermissionAlert").Visibility==Visibility.Visible)!=admin,"matching shield");
-    Layout(s,888,665,1,admin?"adminFooter":"userFooter");
-    Layout(s,371,436,1,"skip");
+   if(args.Length==1&&args[0]=="swap-child"){
+    string active=Releases.ProgramPath;
+    Assert(Path.GetFileName(active)=="Probe.exe"&&active.StartsWith(Path.GetFullPath(@"QA\sandbox")+"\\",StringComparison.OrdinalIgnoreCase),"fixture only");
+    string candidate=active+".next";
+    File.Copy(active,candidate,false);
+    Releases.Swap(active,candidate,f=>{
+     using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(f,"swap-restarted"){UseShellExecute=false,CreateNoWindow=true})){
+      Assert(child.WaitForExit(5000)&&child.ExitCode==17,"restart");
+     }
+    });
+    return 0;
    }
-   s.SetPermissionStatus(Rules.Admin());
-   Assert(s.store!=null,"store");
-   Layout(s,888,665,1,"main");
-   Layout(s,888,665,2,"large");
-   Layout(s,648,525,1,"stack");
-   Layout(s,371,436,1,"narrow");
-   Layout(s,784,510,1.5,"compact");
-   Layout(s,749,592,1.25,"threshold");
-   Layout(s,820,605,1.75,"middle");
-   Layout(s,548,410,1,"mid");Layout(s,480,510,1,"mid2");
-   Layout(s,888,665,1,"reset");
-   s.model.SelectedIndex=1;Pump();
-   Console.WriteLine("changed="+s.model.Text+" id="+s.device.Text);
-   Assert(s.model.Text=="Xiaomi Clip"&&s.device.Text!="020101007D","model switch");
-   s.model.SelectedIndex=2;Pump();Assert(s.model.Text==""&&s.device.Text=="","manual");
-   s.model.SelectedIndex=0;Pump();Click(s,"Alternative");Assert(s.device.Text=="020101007D","preset");
-   s.Import(Path.GetFullPath("QA/main.png"));
-   Assert(s.gif!=null,"image");
-   for(int i=0;i<16;i++)s.pods.Items.Add(new Pod("02012200FF","示例型号 "+i+" 长名称适配测试示例示例示例示例示例示例示例示例示例"));
-   s.Collection();s.pods.SelectedIndex=0;s.Get<Button>("Undo").Visibility=Visibility.Visible;
-   Layout(s,888,665,1,"filled");Layout(s,371,410,1,"narrowfull");
-   var n=new Studio();n.folder=fixture;n.Reload(false);n.win.ShowActivated=false;n.win.ShowInTaskbar=false;n.win.Opacity=0;n.win.Show();Pump();
-   IntPtr hwnd=new WindowInteropHelper(n.win).Handle;
-   for(int i=0;i<3;i++){
-    if(i>0)SetWindowPos(hwnd,IntPtr.Zero,i==1?-2700:200,80,0,0,0x15);
-    Pump();System.Threading.Thread.Sleep(130);Pump();
-    RectI p;GetWindowRect(hwnd,out p);
-    var scroll=n.Get<ScrollViewer>("Scroll");
-    Console.WriteLine("native dpi="+GetDpiForWindow(hwnd)+" xy="+p.x+","+p.y+" size="+(p.r-p.x)+"x"+(p.b-p.y)+" logical="+scroll.ActualWidth+"x"+scroll.ActualHeight+" scroll="+scroll.ScrollableHeight);
-    File.WriteAllBytes(@"QA\native"+i+".png",Render(scroll,GetDpiForWindow(hwnd)/96d));Audit(scroll);
+   if(args.Length==1&&args[0]=="swap-restarted")return 17;
+   if(args.Length>0&&args[0]=="check-update"){
+    try{
+     var hit=ReleaseLookup.Check(ReleaseLookup.Query,ReleaseLookup.UsesProxy(),Console.WriteLine).GetAwaiter().GetResult();
+     Console.WriteLine(hit.route+" "+hit.label+" "+hit.detail);return 0;
+    }catch(Exception e){Console.WriteLine(e.Message);return 1;}
    }
-   n.model.IsDropDownOpen=true;Pump();Assert(n.model.IsDropDownOpen,"dropdown");n.model.IsDropDownOpen=false;Pump();
-   Assert(n.Get<Border>("AdvancedBox").Visibility==Visibility.Collapsed,"advanced");
-   DialogTests(n);ChildTest();UpdateCases(n);
-   Click(n,"Locations");Assert(!n.allowCleanup,"protected");Click(n,"Back");
-   Assert(n.Get<TextBlock>("BaseTitle").Text=="Redmi Buds 3"&&n.Get<TextBlock>("Count").Text=="已安装 1 款","baseline on home");
-   Click(n,"BaseDetails");Shot(n,"device");
-   foreach(Button tab in n.Get<WrapPanel>("StateButtons").Children){
-    tab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
-    Assert(n.Get<Image>("InspectImage").Source!=null,"base preview: "+tab.Content);
+   if(args.Length>0&&args[0]=="title"){
+    var a=new Store(Manager.Folder);
+    Assert(PopupTitle.CheckFixture(a),"getter test");
+    var list=new[]{new Pod("01010605","自定义耳机"),new Pod("020101007D","自定义耳夹")};
+    var one=PopupTitle.Build(Manager.Folder,a,list);
+    var two=PopupTitle.Build(Manager.Folder,a,list.Reverse());
+    Assert(one.SequenceEqual(two),"title reproducibility");Console.WriteLine("Title OK "+one.Length+" "+Rules.Sha(one));return 0;
    }
-   Click(n,"Back");
-   Click(n,"BaseAction");Shot(n,"noExtensions");Click(n,"Back");
-   Click(n,"Updates");Shot(n,"update");Click(n,"Offline");
-   Click(n,"Repo");Shot(n,"repo");Click(n,"StayLocal");
-   Click(n,"Refresh");Shot(n,"health");Click(n,"RestoreStock");Shot(n,"backup");Click(n,"AbortRestore");Click(n,"Back");
-   Click(n,"Guide");Shot(n,"guide");Click(n,"BeginGuide");
-   Click(n,"Scan");Shot(n,"prep");Click(n,"BeginScan");Assert(n.Get<TextBlock>("PrepError").Text!="","no name");
-   n.Get<TextBox>("PrepModel").Text="REDMI Clip Neo";
-   Click(n,"BeginScan");Shot(n,"closed");n.PaintTime(9.3);Shot(n,"open");
-   n.win.Width=396;n.win.Height=390;Pump();Shot(n,"smallLive");Click(n,"CancelScan");
-   Assert(n.device.Text=="","cancel");n.win.Width=904;n.win.Height=722;Pump();
-   n.model.SelectedIndex=0;Pump();Shot(n,"preset");
-   Click(n,"Scan");n.TestResults(new List<Detector.Hit>(),"");Shot(n,"zero");
-   Click(n,"Retry");n.TestResults(new List<Detector.Hit>{new Detector.Hit{id="020101007D",peak=-41,post=30},new Detector.Hit{id="01010A01",peak=-67,post=5,pre=3}},"");
-   Assert(!n.Get<Button>("Accept").IsEnabled,"no guessing");
-   n.Hits.SelectedIndex=0;Shot(n,"pick");Click(n,"Accept");
-   Assert(n.device.Text=="020101007D","pick");
-   Shot(n,"chosen");
-   double prior=n.Get<Border>("Details").ActualWidth;
-   Click(n,"Advanced");Shot(n,"adv");
-   Assert(Math.Abs(prior-n.Get<Border>("Details").ActualWidth)<0.1,"horizontal shift");
-   n.Get<ScrollViewer>("Scroll").ScrollToBottom();Pump();Shot(n,"advBottom");n.device.Text="XYZ";Click(n,"SaveCode");Assert(n.Get<TextBlock>("CodeError").Text!="","invalid");Click(n,"Advanced");
-   n.model.Text="New Model";Pump();Assert(n.device.Text=="","stale");Click(n,"Advanced");n.device.Text="020101007D";Click(n,"SaveCode");
-   Assert(n.device.Text=="020101007D","custom id");
-   var gif=new GifBitmapEncoder();
-   foreach(string name in new[]{"Mark.xaml","Art.xaml"}){
-    var item=(FrameworkElement)Studio.Load(name);item.Measure(new Size(150,150));item.Arrange(new Rect(0,0,150,150));item.UpdateLayout();
-    var b=new RenderTargetBitmap(150,150,96,96,PixelFormats.Pbgra32);b.Render(item);var metadata=new BitmapMetadata("gif");metadata.SetQuery("/grctlext/Delay",(ushort)10);gif.Frames.Add(BitmapFrame.Create(b,null,metadata,null));
+   if(args.Length>0&&args[0]=="net"){
+    foreach(string url in new[]{ModelEntry.All.Single(x=>x.id=="01010605").urls[0],ModelEntry.All[0].Raw(0,false),ModelEntry.All[0].Raw(0,true)}){
+     try{var bytes=Download.Read(url,Animation.Limit,CancellationToken.None).GetAwaiter().GetResult();Console.WriteLine(new Uri(url).Host+" "+bytes.Length);}
+     catch(Exception e){Console.WriteLine(new Uri(url).Host+" "+e.GetBaseException().Message);}
+    }return 0;
    }
-      using(var f=new MemoryStream()){
-    gif.Save(f);var data=f.ToArray().ToList();
-    int at=13+((data[10]&128)==0?0:3*(2<<(data[10]&7)));
-    data.InsertRange(at,new byte[]{33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0});
-    File.WriteAllBytes("QA/test.gif",data.ToArray());
-    Console.WriteLine("test frames="+Picture.ValidateGif(data.ToArray()));
-   }
-   n.Import(Path.GetFullPath("QA/test.gif"));Pump();
-   Assert(n.Get<TextBlock>("Meta").Text.Contains("2 帧"),"GIF preview");
-   var before=n.Get<Image>("Preview").Source;System.Threading.Thread.Sleep(125);Pump();
-   Assert(before!=n.Get<Image>("Preview").Source,"GIF advance");
-   Assert(n.Get<Button>("Apply").IsEnabled&&n.Get<Button>("Apply").Visibility==Visibility.Visible,"final");
-   Shot(n,"ready");Click(n,"ExportProfile");Shot(n,"export");Click(n,"Back");Console.WriteLine("Controller tests OK");
-   if(Environment.GetEnvironmentVariable("TIMED")=="1"){
-    Click(n,"Alternative");Click(n,"BeginScan");
-    var timer=System.Diagnostics.Stopwatch.StartNew();double transition=0;
-    while(n.Get<StackPanel>("Live").Visibility==Visibility.Visible && timer.Elapsed.TotalSeconds<30){
-     System.Threading.Thread.Sleep(35);Pump();
-     if(n.Get<Canvas>("OpenCase").Visibility==Visibility.Visible&&transition==0)transition=timer.Elapsed.TotalSeconds;
+   SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+   if(args.Length>0&&args[0]=="radio"){
+    using(var radioProbe=new Detector(null)){
+     radioProbe.Begin();Thread.Sleep(1000);radioProbe.CheckWatcher();Thread.Sleep(5000);Console.WriteLine(radioProbe.ScanStats);
+     return radioProbe.error==""?0:1;
     }
-    Console.WriteLine("Open at "+transition+", results at "+timer.Elapsed.TotalSeconds+" seconds, count="+n.Hits.Items.Count);
-    Assert(transition>=8.8&&transition<9.7&&timer.Elapsed.TotalSeconds>25.8&&timer.Elapsed.TotalSeconds<27.0,"timing");
-    Assert(n.Hits.Items.Count==1&&n.Hits.SelectedIndex<0,"results");
    }
-   FeatureChecks(n);Assert(n.Get<TextBlock>("Status").Text==initial,"permission after actions");n.win.Close();
-   return 0;
+   if(args.Length>0&&args[0]=="replay"){
+    var when=DateTime.ParseExact(args[1],"yyyyMMddHHmmss",System.Globalization.CultureInfo.InvariantCulture);
+    var replay=new Detector(null).Resolve(Detector.LogPath,when);
+    foreach(var h in replay)Console.WriteLine("ID "+h.id+" post="+h.post+" pre="+h.pre+" manager="+h.managerPost+" match="+(ModelEntry.ForId(h.id)==null?"unknown":ModelEntry.ForId(h.id).Title));
+    return replay.Count==0?1:0;
+   }
+   if(args.Length>0&&args[0]=="scan"){TestScanner();return 0;}
+   TestScanner();
+   var s=new Studio();
+   Assert(s.win.Title=="MiBuds Studio v1.2"&&Releases.Current==new Version(1,2,0,0),"assembly branding");
+   Assert(!Releases.ParseTag("MiBudsStudio-v1.2").Newer,"same release");
+   s.ShowManagerVersion("未安装");Layout(s,440,650,1,"missing");
+   Assert(s.Get<Border>("ManagerBadge").Background.ToString()=="#FFD54B58","missing");
+   s.ShowManagerVersion("6.0.0.0");Layout(s,970,770,1,"mismatch");
+   Assert(s.Get<Border>("ManagerBadge").Background.ToString()=="#FFCF760D","mismatch");
+   s.Reload(false);Layout(s,970,770,1,"home");
+   Assert(s.Get<Border>("ManagerBadge").Background.ToString()=="#FF07976F","match");
+   Assert(s.win.FindName("LoadZip")==null&&s.pieces.All(b=>b==null)&&s.gif==null,"demo cannot be applied");
+   Assert(s.win.FindName("StateButtons")==null,"no phase buttons");
+   var samplesPath=Path.GetFullPath(@"Source\Demo");
+   var share=s.Get<CheckBox>("ShareAll");
+   for(int i=0;i<4;i++){
+    s.SetImages(new byte[4][]);
+    s.ImportAt(Path.Combine(samplesPath,Snapshot.Pictures[i]),i);
+    Assert(s.pieces.Count(a=>a!=null)==1&&s.pieces[i]!=null,"uploaded tile "+i);
+    share.IsChecked=true;share.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    Assert(s.pieces.All(a=>a!=null&&a==s.pieces[i]),"share from "+i);
+    share.IsChecked=false;share.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    Assert(s.pieces.Count(a=>a!=null)==1,"restore previous tiles");
+   }
+   s.SetImages(new byte[4][]);
+   Console.WriteLine("PASS demo isolation / share from every tile");
+   Assert(s.Get<Border>("Drop").Visibility==Visibility.Collapsed&&s.Get<Button>("Apply").Visibility==Visibility.Collapsed,"initial");
+   Assert(!s.Get<Border>("Step3").IsHitTestVisible&&s.Get<TextBlock>("StepLabel3").Text=="应用配置"&&s.win.FindName("Tray")==null,"no background, read-only steps");
+   s.Get<Button>("Updates").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Layout(s,970,770,1,"updates");
+   s.CheckUpdateState(true,null);Assert((string)s.Get<Button>("CheckOnce").Content=="重新检测更新","retry");
+   s.CheckUpdateState(false,Releases.ParseTag("v1.3"));Assert((string)s.Get<Button>("CheckOnce").Content=="立即更新","new");
+   s.CheckUpdateState(false,Releases.ParseTag("v1.2"));Assert((string)s.Get<Button>("CheckOnce").Content=="再次检测更新","same");
+   s.CheckUpdateState(false,null);
+   s.Get<Button>("Offline").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.Query.Text="小 米";
+   Layout(s,970,770,1,"dropdown");
+   Assert(s.Get<Border>("Drop").Visibility==Visibility.Visible,"dropdown");
+   Assert(ModelEntry.All.Length==234&&ModelEntry.All.Count(i=>i.refs.Length>0)==48,"index");
+   Assert(ModelEntry.Search("小 米 b U d s 6").Any(x=>x.id=="01013900"),"xiaomi");
+   Assert(ModelEntry.Search("红米BUDS 3").Any(x=>x.id=="01010605"),"redmi");
+   Assert(ModelEntry.Search("02 01 01 007D").First().id=="01013F00","mapped");
+   s.MaterialFetch=(url,max,token)=>{throw new IOException("测试离线");};
+   s.Query.Text="01011B07";
+   s.Get<ListBox>("SearchList").SelectedIndex=0;
+   for(int i=0;i<15;i++){Pump();Thread.Sleep(10);}
+   Layout(s,970,770,1,"reference");
+   s.Get<Button>("ClearQuery").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.Query.Text="01010605";
+   s.MaterialFetch=(url,max,token)=>Task.FromResult(Local(ModelEntry.All.Single(x=>x.id=="01010605").files[0]));
+   s.Get<ListBox>("SearchList").SelectedIndex=0;
+   for(int i=0;i<1100&&s.gif==null;i++){Pump();Thread.Sleep(10);}
+   Layout(s,970,770,1,"downloaded");Assert(s.gif!=null,"download");
+   Assert(s.Query.Text.Contains("Redmi Buds 3")&&s.Query.IsReadOnly&&s.Get<Button>("ClearQuery").ToolTip.ToString()=="重选耳机","selection");
+   Assert(s.Get<Button>("Apply").IsEnabled&&s.Get<TextBlock>("ApplyText").Text=="应用选定耳机配置","apply on factory");
+   Assert(s.Get<TextBlock>("Transfer").Text=="小米原址下载成功 · 弹窗素材已准备好","transfer");
+   samples=s.pieces.ToArray();
+   s.ImportAt(Path.Combine(samplesPath,"find.gif"),0);Assert(s.Modified(0)&&!s.Modified(3),"one custom");
+   Assert(s.Get<Button>("SyncConnected").Visibility==Visibility.Visible,"offer connected");
+   s.Get<Button>("SyncConnected").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Assert(s.Modified(0)&&s.Modified(3)&&s.pieces[0]==s.pieces[3]&&!s.Modified(1)&&!s.Modified(2),"copy discovery");
+   s.RestoreTile(3);Assert(!s.Modified(3)&&s.Modified(0),"independent restore");
+   Layout(s,970,770,1,"revert");
+   s.RestoreTile(0);s.ImportAt(Path.Combine(samplesPath,"find.gif"),0);
+   Layout(s,970,770,1,"custom");
+   s.RestoreTile(0);Same(s.pieces,samples);
+   share.IsChecked=true;share.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.RestoreTile(3);Assert(share.IsChecked==false&&!s.Modified(3)&&s.Modified(2),"unshare single restore");
+   s.SetImages(samples);
+   bool blurred=false;
+   s.Modal(()=>{blurred=((UIElement)s.win.Content).Effect is System.Windows.Media.Effects.BlurEffect;return true;});
+   Assert(blurred&&((UIElement)s.win.Content).Effect==null,"modal blur");
+   Console.WriteLine("PASS overlay / individual undo / connected copy / unshare / modal blur");
+   s.SetImages(new byte[][]{null,samples[1],samples[2],null});
+   Assert(s.gif==null&&s.Get<Button>("Apply").IsEnabled&&s.MissingMessage().Contains("发现」「已连接")&&!s.MissingMessage().Contains("重置"),"missing prompt");
+   Layout(s,970,770,1,"partial");
+   s.SetImages(samples);
+   s.PreviewProfile(Profile.Four(new Pod("01010605","Redmi Buds 3"),samples),"Demo.buds");
+   Layout(s,970,770,1,"details");Assert(s.Get<System.Windows.Controls.Primitives.UniformGrid>("InspectArt").Children.Count==4,"detail");
+   s.Get<Button>("CancelBackup").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   var d=new Store(Manager.Folder);
+   Assert(PopupTitle.CheckFixture(d),"paired rename");Console.WriteLine("PASS name after paired-device callback / all states / other devices");
+   Console.WriteLine("Manager "+Manager.Detect()+" stock="+d.StockBase);
+   var mouse=new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice,0,System.Windows.Input.MouseButton.Left){RoutedEvent=UIElement.PreviewMouseLeftButtonDownEvent};
+   s.Query.RaiseEvent(mouse);
+   Assert(!s.Query.IsReadOnly&&s.Get<Border>("Drop").Visibility==Visibility.Visible,"click to reselect");
+   s.MaterialFetch=(url,max,token)=>{throw new IOException("offline");};
+   s.SelectItem(ModelEntry.All.First(x=>x.Legacy));
+   Pump();Layout(s,970,770,1,"legacy");Assert(s.Get<FrameworkElement>("ScanWarning").Visibility==Visibility.Visible,"warning");
+   if(args.Length>0&&args[0]=="ui")return 0;
+   var failed=new List<string>();
+   foreach(var row in ModelEntry.All){
+    if(!row.Legacy)try{d.Build(new[]{new Pod(row.Code,row.name)});}catch(Exception e){failed.Add(row.id+":"+e.Message);}
+    for(int i=0;i<row.files.Length;i++){
+     var f=Local(row.files[i]);Assert(Rules.Sha(f)==row.hashes[i],"hash "+row.id);
+     if(row.files.Length==4)Picture.ValidateGif(f);
+    }
+   }
+   Assert(failed.Count==3,"unexpected registration conflict");
+   Console.WriteLine("Catalog restrictions "+String.Join(",",failed));
+   var pod=new Pod("01010605","我的耳机");
+   var profile=Profile.Four(pod,samples);var copy=Profile.Load(profile.Pack());Same(samples,copy.Images);
+   var legacy=Profile.Load(new Profile(pod,samples[0]).Pack());Same(legacy.Images,Enumerable.Repeat(samples[0],4).ToArray());
+   s.LoadProfile(copy);Layout(s,970,770,1,"filled");Layout(s,440,650,1,"small");
+   s.model.Text="小米专属";Assert(s.gif!=null,"rename");
+   var cb=s.Get<CheckBox>("ShareAll");cb.IsChecked=true;cb.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Assert(s.pieces.Distinct().Count()==1,"share");
+   cb.IsChecked=false;cb.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Same(samples,s.pieces);
+   s.Get<Button>("ClearQuery").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Assert(s.Get<Button>("Apply").Visibility==Visibility.Collapsed&&s.Get<Button>("Scan").Visibility==Visibility.Visible,"reset selection UI");
+   s.Query.Text="红米 buds 3";Layout(s,970,770,1,"filter");
+   var dir=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
+   Directory.CreateDirectory(Path.Combine(dir,"Assets","earphone"));
+   File.WriteAllBytes(Path.Combine(dir,Snapshot.Lib),d.baseline);
+   var probe=Path.Combine(dir,"Probe.exe");
+   File.Copy(Releases.ProgramPath,probe,false);
+   using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(probe,"swap-child"){UseShellExecute=false,CreateNoWindow=true})){
+    Assert(child.WaitForExit(12000)&&child.ExitCode==0&&Directory.GetFiles(dir,"Probe.exe.*.previous").Length==1,"live swap");
+   }
+   Console.WriteLine("PASS running EXE swap and restart");
+   File.WriteAllBytes(Path.Combine(dir,Snapshot.Ui),PopupTitle.Stock(Manager.Folder));
+   var store=new Store(dir);
+   PopupTitle.SimulateFailure=true;bool rolledBack=false;
+   try{store.Add(pod,samples);}catch(IOException){rolledBack=true;}finally{PopupTitle.SimulateFailure=false;}
+   Assert(rolledBack&&!Directory.Exists(store.Dir(pod)),"failed add retained images");
+   Rules.Check(Path.Combine(dir,Snapshot.Ui),UIBack.Stock);Rules.Check(Path.Combine(dir,Snapshot.Lib),Health.Original);
+   s.folder=dir;s.Reload(false);s.LoadProfile(Profile.Four(pod,samples));
+   share.IsChecked=true;share.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Assert(s.pieces.Distinct().Count()==1&&s.model.Text==pod.Name,"custom title shared");
+   store.Add(pod,s.pieces);s.Reload(false);s.FinishApplied(pod);Pump();
+   var banner=s.Get<Border>("AppliedNotice");var message=s.Get<TextBlock>("AppliedText");
+   Assert(banner.Visibility==Visibility.Visible&&message.Text.StartsWith(pod.Name+" 配置已应用。"),"uses the custom name");
+   Assert(share.IsChecked==false&&s.pieces.All(x=>x==null)&&s.model.Text==""&&s.Query.Text=="","shared custom apply reset");
+   s.ImportAt(Path.Combine(samplesPath,Snapshot.Pictures[2]),2);
+   Assert(s.pieces.Count(x=>x!=null)==1&&s.pieces[2]!=null,"next config independent");
+   Console.WriteLine("PASS shared config, custom name and independent next draft");
+   store=new Store(dir);store.Add(pod,samples);
+   Assert(new Health(dir).ready,"custom title applied");
+   var reloaded=new Store(dir);var p=reloaded.pods.Single();Same(samples,Profile.Installed(reloaded,p).Images);
+   reloaded.Add(new Pod(p.Id,"Redmi Buds 3"),samples.Reverse().ToArray());
+   reloaded=new Store(dir);Same(samples.Reverse().ToArray(),Profile.Installed(reloaded,reloaded.pods.Single()).Images);
+   reloaded.Add(new Pod("020101007D","Clip Neo"),samples);
+   Assert(new Store(dir).pods.Count==2,"native+extension");
+   foreach(string name in new[]{Snapshot.Ui,Snapshot.Lib+".RB3-original.bak",Snapshot.Ui+".RB3-UI-original.bak"}){
+    string src=Path.Combine(Manager.Folder,name);
+    if(File.Exists(src)&&!File.Exists(Path.Combine(dir,name)))File.Copy(src,Path.Combine(dir,name));
+   }
+   string primary=Path.Combine(dir,"Assets","earphone","0605");Directory.CreateDirectory(primary);
+   foreach(var n in Snapshot.Pictures)File.Copy(Path.Combine(d.assets,"0605",n),Path.Combine(primary,n));
+   var health=new Health(dir);Console.WriteLine("Backup "+health.state);
+   Assert(health.ready,"fixture must be recoverable");
+   var archive=Snapshot.Open(health.Backup(Path.Combine(dir,"backup.zip")));
+   Assert(new SnapshotPlan(dir,archive).Identical,"snapshot round trip");
+   var recovered=archive.profiles.First(x=>x.Pod.Id==pod.Id);
+   Same(samples.Reverse().ToArray(),recovered.Images);
+   Console.WriteLine("PASS full backup");
+   s.folder=dir;s.Reload(false);
+   s.LoadProfile(Profile.Four(new Pod("01010605","Redmi Buds 3"),samples));
+   Assert(s.pods.Items.Count==2,"applied count");
+   s.pods.SelectAll();Pump();
+   Assert(s.Get<TextBlock>("Count").Text=="共 2 项  ·  已选 2 项","multi-select count");
+   s.pods.SelectedItems.RemoveAt(1);Pump();Layout(s,970,870,1,"applied");
+   Assert(s.Get<TextBlock>("Count").Text=="共 2 项  ·  已选 1 项","unselect");
+   var listItem=(ListBoxItem)s.pods.ItemContainerGenerator.ContainerFromIndex(0);
+   var detail=Walk<Button>(listItem).First(x=>Object.Equals(x.Tag,"DeviceDetails"));
+   detail.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Layout(s,970,770,1,"appliedDetails");
+   Assert(s.Get<System.Windows.Controls.Primitives.UniformGrid>("InspectArt").Children.Count==4,"applied four");
+   s.Get<Button>("EditInstalled").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   Pump();Same(samples.Reverse().ToArray(),s.pieces);
+   Assert(s.model.Text=="Redmi Buds 3","read installed name");
+   var saved=(Pod)s.pods.Items[0];
+   bool mismatch=false;
+   try{s.FinishApplied(new Pod(saved.Id,"不一致的名称"));}catch(Exception){mismatch=true;}
+   Assert(mismatch&&s.model.Text==saved.Name&&s.Query.IsReadOnly,"keep draft on failure");
+   Same(samples.Reverse().ToArray(),s.pieces);
+   var other=(Pod)s.pods.Items[1];
+   s.LoadProfile(Profile.Installed(s.store,other));s.FinishApplied(other);Pump();
+   Assert(message.Text.StartsWith(other.Name+" 配置已应用。"),"second model name");
+   s.LoadProfile(Profile.Installed(s.store,saved));
+   Assert(banner.Visibility==Visibility.Visible&&message.Text.StartsWith(other.Name+" 配置已应用。"),"notice persists through editing");
+   s.Reload(false);s.FinishApplied(saved);Pump();
+   Assert(banner.Visibility==Visibility.Visible&&message.Text==saved.Name+" 配置已应用。可继续添加耳机，全部完成后重启小米电脑管家。","only latest name");
+   Assert(s.Query.Text==""&&!s.Query.IsReadOnly&&s.model.Text==""&&s.Get<Border>("Drop").Visibility==Visibility.Collapsed,"blank search");
+   Assert(s.Get<Button>("Apply").Visibility==Visibility.Collapsed&&s.Get<Button>("Scan").Visibility==Visibility.Visible,"first step");
+   Assert(s.pieces.All(x=>x==null)&&s.gif==null&&share.IsChecked==false&&s.pods.Items.Count==2,"cleared editor, retained rows");
+   Layout(s,970,890,1,"afterApply");Layout(s,440,650,1,"compactRows");
+   s.Get<ScrollViewer>("Scroll").ScrollToBottom();Pump();Layout(s,440,650,1,"smallRows");
+   s.Get<ScrollViewer>("Scroll").ScrollToTop();Pump();
+   s.Query.Text="红 米 Buds";PreviewSearchHover(s);
+   Assert(banner.Visibility==Visibility.Visible,"search keeps notice");
+   listItem=(ListBoxItem)s.pods.ItemContainerGenerator.ContainerFromIndex(0);
+   var direct=Walk<Button>(listItem).First(x=>Object.Equals(x.Tag,"ReloadEditor"));
+   direct.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+   Assert(s.model.Text==saved.Name&&s.Query.IsReadOnly&&s.pods.SelectedItems.Count==0&&banner.Visibility==Visibility.Visible,"edit from row");
+   s.Get<Button>("DismissApplied").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+   Assert(banner.Visibility==Visibility.Collapsed&&message.Text==""&&s.pods.Items.Count==2&&s.model.Text==saved.Name,"dismiss preserves rows and draft");
+   s.Reload(false);Assert(banner.Visibility==Visibility.Collapsed,"dismiss survives refresh");
+   s.FinishApplied(saved);Assert(banner.Visibility==Visibility.Visible,"reapply after dismissal");
+   s.Get<Button>("DismissApplied").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   s.LoadProfile(Profile.Installed(s.store,saved));Pump();
+   Console.WriteLine("PASS search hover / latest named notice / dismiss and reapply");
+   Same(samples.Reverse().ToArray(),s.pieces);
+   Layout(s,970,835,1,"editFromRow");
+   Console.WriteLine("PASS verified reset / failed reset / direct edit / version badges");
+   var alternate=new Store(dir);alternate.Add(new Pod("020101004B","蓝色耳机"),samples);
+   Assert(new Store(dir).pods.Any(x=>x.Id=="020101004B"),"native mapping");
+   var opts=Store.Options(archive.component).Cast<Dictionary<string,object>>().Single(x=>(string)x["pod_code"]=="K76s");
+   Assert((bool)opts["paired_flow"]&&(bool)opts["show_battery"]&&!(bool)opts["unpaired_flow"],"K76s native settings");
+   var legacyFile=Directory.GetFiles(Environment.GetFolderPath(Environment.SpecialFolder.Desktop),"MiPCBuds-Local-*.zip").FirstOrDefault();
+   if(legacyFile!=null){var old=Snapshot.Open(legacyFile);Assert(old.BasePod!=null,"legacy snapshot");
+    var ld=Path.Combine(dir,"v11");Directory.CreateDirectory(Path.Combine(ld,"Assets","earphone"));
+    var lf=Path.Combine(ld,Snapshot.Lib);
+    File.WriteAllBytes(lf+".BudsStudio-Test03.bak",old.baseline);
+    File.WriteAllBytes(lf+".RB3-original.bak",d.baseline);
+    var edit=Store.FromBase(old.baseline).Rebuild(new[]{pod},false);
+    File.WriteAllBytes(lf,edit);
+    var imported=new Store(ld);Assert(!imported.StockBase&&imported.pods.Single().Name==pod.Name,"legacy edit");
+    File.WriteAllBytes(lf,d.Build(new[]{pod}));
+    Assert(new Store(ld).StockBase,"stock with legacy backup");
+    Console.WriteLine("PASS legacy snapshot and edited 0605");}
+   new Store(dir).Remove(null);
+   Rules.Check(Path.Combine(dir,Snapshot.Lib),Health.Original);
+   Rules.Check(Path.Combine(dir,Snapshot.Ui),UIBack.Stock);
+   var factory=new Store(dir);Assert(factory.StockBase&&factory.pods.Count==0,"restore stock");
+   var plan=new SnapshotPlan(dir,archive);
+   plan.simulateFailureAt=3;try{plan.Apply(null);}catch(IOException){}
+   Rules.Check(Path.Combine(dir,Snapshot.Lib),Health.Original);
+   new SnapshotPlan(dir,archive).Apply(null);
+   Assert(new Store(dir).pods.Count==2,"reapply backup");
+   var keepDir=Path.Combine(dir,"retained");
+   Directory.CreateDirectory(Path.Combine(keepDir,"Assets","earphone"));
+   File.WriteAllBytes(Path.Combine(keepDir,Snapshot.Lib),d.baseline);
+   File.WriteAllBytes(Path.Combine(keepDir,Snapshot.Ui),PopupTitle.Stock(Manager.Folder));
+   new Store(keepDir).Add(pod,samples);
+   File.WriteAllBytes(Path.Combine(keepDir,Snapshot.Ui),PopupTitle.Stock(Manager.Folder));
+   File.WriteAllBytes(Path.Combine(keepDir,Snapshot.Lib),d.baseline);
+   var restored=new Store(keepDir);bool guard=false;
+   try{restored.Add(pod,samples);}catch(InvalidOperationException){guard=true;}
+   Assert(guard&&Store.Own(restored.Dir(pod)),"retained art must be confirmed");
+   restored.Add(pod,samples,restored.Retained(pod));
+   Assert(new Store(keepDir).pods.Count==1,"reapply after restore");
+   var official=factory.Build(new[]{new Pod("0201010050","我的小米")});
+   Assert(official.Take(968416).SequenceEqual(factory.baseline.Take(968416)),"native profile preserves code");
+   Console.WriteLine("PASS native options / rollback / stock / reapply");
+   var verifyRestore=new Health(keepDir);
+   Assert(verifyRestore.ready,"restorable title");verifyRestore.Restore();
+   Rules.Check(Path.Combine(keepDir,Snapshot.Ui),UIBack.Stock);
+   Rules.Check(Path.Combine(keepDir,Snapshot.Lib),Health.Original);
+   Console.WriteLine("PASS full factory restore including title UI");
+   var both=new Store(dir);both.RemoveMany(both.pods.Select(q=>q.Id).ToArray());
+   Assert(new Store(dir).pods.Count==0,"bulk removal");
+   var routes=new List<string>();
+   var rel=ReleaseLookup.Check((url,proxy)=>{
+    routes.Add(url);
+    return Task.FromResult(proxy?new ReleaseLookup.Reply{code=403}:new ReleaseLookup.Reply{code=302,location="/gethub-15/MiPCBuds/releases/tag/v1.3"});
+   },true,t=>{}).GetAwaiter().GetResult();
+   Assert(rel.Newer&&rel.route.Contains("直连")&&routes.Count==2&&routes.All(url=>url==ReleaseLookup.Web),"Release page only");
+   var pkg=ReleaseLookup.Package(rel,url=>{
+    routes.Add(url);
+    return Task.FromResult(url.EndsWith(".sha256")?System.Text.Encoding.ASCII.GetBytes(Rules.Sha(samples[0])+"  MiBudsStudio-v1.3.exe\r\n"):samples[0]);
+   }).GetAwaiter().GetResult();
+   Assert(pkg==samples[0]&&routes[2]==routes[3]+".sha256"&&routes[3]==Releases.Repo+"/releases/download/v1.3/MiBudsStudio-v1.3.exe","pinned direct download");
+   var pagePackage=ReleaseLookup.Package(rel,url=>{
+    if(url.EndsWith(".sha256"))throw new FileNotFoundException();
+    if(url.Contains("/expanded_assets/"))return Task.FromResult(System.Text.Encoding.UTF8.GetBytes(
+      "<li><a href=\"/gethub-15/MiPCBuds/releases/download/v1.3/MiBudsStudio-v1.3.exe\">exe</a><span>sha256:"+Rules.Sha(samples[0])+"</span></li>"));
+    return Task.FromResult(samples[0]);
+   }).GetAwaiter().GetResult();
+   Assert(pagePackage==samples[0],"Release attachment without separate checksum");
+   foreach(string invalid in new[]{"https://evil.example/gethub-15/MiPCBuds/releases/tag/v99.1",Releases.Repo+"/releases/tag/v4.0-beta",Releases.Repo+"/releases/tag/v2.1%2Ftest"}){
+    bool block=false;try{ReleaseLookup.WebResult(new ReleaseLookup.Reply{code=302,location=invalid});}catch{block=true;}Assert(block,"bad redirect");
+   }
+   Console.WriteLine("PASS direct Releases / 403 fallback / tag pinning / SHA256");
+   bool rejected=false;try{Releases.Verify(rel,samples[1]);}catch{rejected=true;}Assert(rejected,"digest");
+   string live=Path.Combine(dir,"live"),next=Path.Combine(dir,"next");
+   File.WriteAllText(live,"old");File.WriteAllText(next,"new");
+   try{Releases.Swap(live,next,x=>{throw new IOException();});}catch(IOException){}
+   Assert(File.ReadAllText(live)=="old","rollback");
+   Releases.Swap(live,next,x=>{});Assert(File.ReadAllText(live)=="new","update");
+   var model=ModelEntry.All.First(x=>x.files.Length==4&&x.urls.Length==1);
+   var trace=new List<string>();
+   var result=model.Get(CancellationToken.None,x=>{},(url,max,token)=>{
+    trace.Add(new Uri(url).Host);
+    if(!url.Contains("jsdelivr"))throw new IOException("offline");
+    return Task.FromResult(Local(model.files[Array.FindIndex(model.files,f=>Uri.UnescapeDataString(url).EndsWith(f))]));
+   }).GetAwaiter().GetResult();
+   Assert(result!=null&&trace.Count==6&&trace[1]=="raw.githubusercontent.com"&&trace[2]=="cdn.jsdelivr.net","fallback");
+   Same(model.Local(root,CancellationToken.None,t=>{}),result);
+   var calls=0;var bad=model.Get(CancellationToken.None,x=>{},(url,max,token)=>{calls++;return Task.FromResult(new byte[12]);}).GetAwaiter().GetResult();
+   Assert(bad==null&&calls==3,"all three fail safely");
+   Console.WriteLine("PASS");return 0;
   }catch(Exception e){Console.WriteLine(e);return 1;}
  }
 }
-
-

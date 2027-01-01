@@ -76,7 +76,7 @@ internal static class Manager {
    var installed=RegistryVersion();
    if(installed!=null&&ver!=null&&installed!=ver)return "版本不一致";
    ver=ver??installed;
-   if(ver==null)return "未识别";
+   if(ver==null)return !Directory.Exists(Root)||!Directory.EnumerateDirectories(Root).Any(d=>File.Exists(Path.Combine(d,"XiaomiPcManager.exe")))?"未安装":"未识别";
    string path=Path.Combine(Root,ver,"XiaomiPcManager.exe");
    if(!File.Exists(path))return "未安装";
    Rules.Real(path);
@@ -114,13 +114,13 @@ internal sealed class Health {
     changes.Add(new Part{file=lib,bak=lib+".RB3-original.bak",hash=live,target=Original});
    }
    if(currentUI!=UIBack.Stock){
-    Rules.Ok(currentUI==UIBack.Enhanced,"控制中心存在未知改动，已停止自动恢复。");
+    Rules.Ok(currentUI==UIBack.Enhanced||PopupTitle.Matches(root,data,currentUI),"控制中心存在未知改动，已停止自动恢复。");
     changes.Add(new Part{file=ui,bak=ui+".RB3-UI-original.bak",hash=currentUI,target=UIBack.Stock});
    }
    stock=changes.Count==0;
    if(stock){state="两个组件都与已核对的原厂文件一致，无需恢复。";return;}
    state=(data==null?"":"已启用耳机弹窗，包含 "+data.pods.Count+" 个扩展型号。")+
-     (currentUI==UIBack.Enhanced?"控制中心已修改。":"");
+     (currentUI==UIBack.Enhanced?"控制中心已修改。":currentUI!=UIBack.Stock?"已启用弹窗自定义名称。":"");
    foreach(var item in changes)item.Check();
    state+="原厂备份的哈希和签名已通过校验。";
    ready=true;
@@ -144,7 +144,7 @@ internal sealed class Health {
       var profile=Profile.Installed(data,p);
       put("profiles/"+p.Id+".buds",profile.Pack());
      }
-     foreach(string n in names){
+     if(data.BasePod!=null)foreach(string n in names){
       string file=Path.Combine(data.assets,"0605",n);
       var pic=Rules.Read(file);Picture.ValidateGif(pic);put("Assets/earphone/0605/"+n,pic);
      }
@@ -155,7 +155,7 @@ internal sealed class Health {
    s.Flush(true);s.Position=0;
    using(var z=new ZipArchive(s,ZipArchiveMode.Read,true)){
     Rules.Ok(z.Entries.Count==checks.Count,"备份不完整。");
-    foreach(var pair in checks)Rules.Ok(Rules.Sha(Profile.ReadEntry(z.GetEntry(pair.Key),8404992))==pair.Value,"备份校验失败。");
+    foreach(var pair in checks)Rules.Ok(Rules.Sha(Profile.ReadEntry(z.GetEntry(pair.Key),Profile.MaxSize))==pair.Value,"备份校验失败。");
    }
   }
   Snapshot.Open(path);return path;

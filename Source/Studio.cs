@@ -15,8 +15,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly:AssemblyProduct("Buds Studio")]
-[assembly:AssemblyFileVersion("1.1.0.0")]
+[assembly:AssemblyInformationalVersion("1.2")]
+[assembly:AssemblyProduct("MiBuds Studio")]
+[assembly:AssemblyFileVersion("1.2.0.0")]
 
 internal partial class Studio {
 #if TEST
@@ -25,19 +26,14 @@ internal partial class Studio {
  static readonly string folder=Manager.Folder;
 #endif
  internal readonly Window win;
- internal readonly ComboBox model;
- internal readonly TextBox device;
+ internal readonly TextBox model;
  internal readonly ListBox pods;
  internal Store store;
  internal byte[] gif;
  Detector det;
- bool opened,selecting;
+ bool opened;
 
  DispatcherTimer clock = new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(200)};
- DispatcherTimer motion = new DispatcherTimer();
- List<BitmapSource> frames=new List<BitmapSource>();
- List<int> delays=new List<int>();
- int frame;
  internal static object Load(string resource){
   using(Stream s=Assembly.GetExecutingAssembly().GetManifestResourceStream(resource))return XamlReader.Load(s);
  }
@@ -61,40 +57,20 @@ internal partial class Studio {
   win=(Window)Load("Studio.xaml");
   SetPermissionStatus(Rules.Admin());
   Get<ContentControl>("Logo").Content=Load("Mark.xaml");
-  Get<ContentControl>("Placeholder").Content=Load("Art.xaml");
-  model=Get<ComboBox>("Model");device=Get<TextBox>("Device");pods=Get<ListBox>("Pods");
-  win.Width=904;win.Height=722;
+  model=Get<TextBox>("Model");pods=Get<ListBox>("Pods");
+  win.Width=994;win.Height=836;
   win.SourceInitialized+=(s,e)=>Fit(true);
   win.DpiChanged+=(s,e)=>win.Dispatcher.BeginInvoke(new Action(()=>Fit(false)),DispatcherPriority.Loaded);
 
   var scroll=Get<ScrollViewer>("Scroll");
   scroll.SizeChanged+=(s,e)=>Arrange(scroll.ActualWidth,scroll.ActualHeight);
-  Bind("Choose",Choose);Bind("Scan",Scan);Bind("Refresh",HealthView);
+  Bind("DismissApplied",DismissApplied);
+  Bind("Scan",Scan);Bind("Refresh",HealthView);
   Bind("Apply",ReviewAdd);Bind("Remove",()=>Change(2));Bind("Clear",()=>Change(3));Bind("Undo",UndoUI);
-  Btn("Choose").PreviewDragOver+=(s,e)=>{
-    e.Effects=FileDrop(e)!=null?DragDropEffects.Copy:DragDropEffects.None;e.Handled=true;
-  };
-  Btn("Choose").Drop+=(s,e)=>{e.Handled=true;var f=FileDrop(e);if(f!=null)Import(f);};
-  model.Items.Add("REDMI Clip Neo");model.Items.Add("Xiaomi Clip");model.Items.Add("其他型号（手动输入）");
-  InitFlow();InitExtras();
-  model.AddHandler(TextBoxBase.TextChangedEvent,new TextChangedEventHandler((sender,e)=>{
-   if(!selecting)ModelChanged();
-  }));
-  model.SelectionChanged+=(sender,e)=>{
-   if(model.SelectedIndex<0)return;
-   int index=model.SelectedIndex;
-   win.Dispatcher.BeginInvoke(new Action(()=>{
-    if(model.SelectedIndex!=index)return;
-    if(index==2){
-     selecting=true;model.SelectedIndex=-1;model.Text="";selecting=false;
-     ModelChanged();FocusModel();
-    }else Lookup();
-   }),DispatcherPriority.Input);
-  };
-  model.LostKeyboardFocus+=(sender,e)=>{if(!model.IsDropDownOpen)Lookup();};
+  InitFlow();InitExtras();InitEditor();
   pods.SelectionChanged+=(s,e)=>Buttons();
-  clock.Tick+=(s,e)=>UpdateScan();motion.Tick+=(s,e)=>ShowFrame((frame+1)%frames.Count);
-  win.Closed+=(s,e)=>{clock.Stop();motion.Stop();if(det!=null)det.Dispose();};
+  clock.Tick+=(s,e)=>UpdateScan();
+  win.Closed+=(s,e)=>{clock.Stop();if(det!=null)det.Dispose();};
   Reload(false);
  }
  [DllImport("user32.dll")]static extern IntPtr MonitorFromWindow(IntPtr hwnd,int flags);
@@ -115,72 +91,93 @@ internal partial class Studio {
   win.MinWidth=Math.Min(396,Math.Max(0,sz.Width-14));
   win.MinHeight=Math.Min(390,Math.Max(0,sz.Height-14));
   if(win.WindowState!=WindowState.Normal)return;
-  win.Width=Math.Min(opening?904:win.Width,Math.Max(win.MinWidth,sz.Width-28));
-  win.Height=Math.Min(opening?722:win.Height,Math.Max(win.MinHeight,sz.Height-24));
+  win.Width=Math.Min(opening?994:win.Width,Math.Max(win.MinWidth,sz.Width-28));
+  win.Height=Math.Min(opening?836:win.Height,Math.Max(win.MinHeight,sz.Height-24));
  }
  internal void Arrange(double width,double height){
   FlowSize(width,height);
-  bool single=width<749, tight=height<671, small=width<548;
+  bool single=width<749, tight=height<745, small=width<548;
   var page=Get<Grid>("Page");
   double edge=small?14:width<820?18:26;
-  page.Margin=new Thickness(edge,tight?12:20,edge,tight?7:12);
-  Get<Grid>("Header").Margin=new Thickness(0,0,0,tight?12:19);
+  bool medium=height<822;
+  page.Margin=new Thickness(edge,medium?12:20,edge,medium?7:12);
+  Get<Grid>("Header").Margin=new Thickness(0,0,0,medium?12:19);
   PlaceLinks(width);
+  pods.Tag=width<575?"compact":null;
   var info=Get<Border>("Details");var assets=Get<Border>("Assets");
   Grid.SetColumnSpan(info,single?2:1);Grid.SetColumn(assets,single?0:1);Grid.SetColumnSpan(assets,single?2:1);Grid.SetRow(assets,single?1:0);
-  int gap=tight?12:16;
+  int gap=medium?12:16;
   info.Margin=single?new Thickness(0,0,0,gap):new Thickness(0,0,gap,0);
   int pad=small?14:width<820?17:22;
   info.Padding=assets.Padding=new Thickness(pad,tight?14:19,pad,tight?14:21);
-  Get<Grid>("Artwork").Height=tight?122:146;
+  foreach(var t in tiles)if(t!=null)t.img.Height=tight?89:113;
   var lib=Get<Border>("Library");lib.Margin=new Thickness(0,gap,0,0);
-  lib.Padding=new Thickness(pad,tight?8:13,pad,tight?8:14);
+  lib.Padding=new Thickness(pad,medium?8:13,pad,medium?8:14);
   var actions=Get<StackPanel>("Actions");
-  Grid.SetRow(actions,small?1:0);
-  actions.HorizontalAlignment=small?HorizontalAlignment.Left:HorizontalAlignment.Right;
-  var tools=Get<WrapPanel>("Tools");bool wrapTools=small||width<676;
+  Grid.SetRow(actions,width<575?1:0);
+  actions.HorizontalAlignment=HorizontalAlignment.Right;
+  var tools=Get<WrapPanel>("Tools");bool wrapTools=small||width<815;
   Grid.SetRow(tools,wrapTools?1:0);Grid.SetColumn(tools,wrapTools?0:1);Grid.SetColumnSpan(tools,wrapTools?2:1);
   tools.HorizontalAlignment=wrapTools?HorizontalAlignment.Left:HorizontalAlignment.Right;
   var area=Get<Grid>("Collection");
-  area.MinHeight=tight?42:62;
+  area.MinHeight=medium?46:62;
   area.MaxHeight=single?185:Math.Max(area.MinHeight,Math.Min(420,height-(tight?610:674)));
-  Label("Formats").Visibility=width<375?Visibility.Collapsed:Visibility.Visible;
-  Label("DragLabel").Visibility=Rules.Admin()?Visibility.Collapsed:Visibility.Visible;
+  ResultsList.Height=tight?136:178;
+  Get<Viewbox>("Welcome").Height=tight?96:129;
+  Get<Border>("Formats").Padding=new Thickness(width<400?5:10,4,width<400?5:10,4);
+
  }
  void Buttons(){
   bool idle=det==null,ok=store!=null;
-  Btn("Scan").IsEnabled=ok||isFactory||!idle;
+  Btn("Scan").IsEnabled=idle;
   Btn("ExportProfile").IsEnabled=Btn("ImportProfile").IsEnabled=idle;
-  Btn("Locations").IsEnabled=Btn("Choose").IsEnabled=Btn("Undo").IsEnabled=Btn("Refresh").IsEnabled=model.IsEnabled=device.IsEnabled=idle;
-  Btn("Apply").IsEnabled=idle&&ok&&confirmed!=""&&gif!=null;
+  Btn("Locations").IsEnabled=Btn("Undo").IsEnabled=Btn("Refresh").IsEnabled=model.IsEnabled=idle;
+
   GuideState();UpdateDraftRow();
   Btn("Clear").IsEnabled=idle&&ok&&pods.Items.Count>0;
-  Btn("Remove").IsEnabled=idle&&ok&&pods.SelectedIndex>=0;
+  Btn("Remove").IsEnabled=idle&&ok&&pods.SelectedItems.Count>0;
+  Counts();
+ }
+ void Counts(){
+  Label("Count").Text="共 "+pods.Items.Count+" 项  ·  已选 "+pods.SelectedItems.Count+" 项";
+ }
+ internal void ShowManagerVersion(string value){
+  detected=value;Label("ManagerNumber").Text=detected;
+  bool match=value==Manager.Target,missing=value=="未安装";
+  var badge=Get<Border>("ManagerBadge");
+  badge.Background=Ink(match?"#07976F":missing?"#D54B58":"#CF760D");
+  Get<System.Windows.Shapes.Path>("ManagerMark").Data=Geometry.Parse(match?
+   "M4,8.3 L7,11.3 L12.4,5.3":missing?"M5,5 L11,11 M11,5 L5,11":"M8,4 L8,8.5 M8,11.6 L8,11.8");
+  string status=match?"已适配小米电脑管家 "+value:missing?"未检测到小米电脑管家":(Manager.Strict(value)==null?"无法确认版本":"版本不匹配")+"，当前适配 "+Manager.Target;
+  Get<Border>("Version").ToolTip=status;
+  System.Windows.Automation.AutomationProperties.SetName(badge,status);
+  Visible("Environment",detected!=Manager.Target);
+  Label("EnvironmentText").Text=detected=="未安装"?"未检测到小米电脑管家。请安装 "+Manager.Target+"，当前可搜索、预览和导出。":"检测结果为 "+detected+"，仅适配小米电脑管家 "+Manager.Target+"。已停用写入。";
+  Label("ManagerNumber").Foreground=Ink(match?"#284FCE":missing?"#BE3748":"#B55823");
  }
  internal void Reload(bool manual){
-  detected=Manager.Detect();Label("ManagerNumber").Text=detected;
-  Label("ManagerNumber").Foreground=Ink(detected==Manager.Target?"#284FCE":"#B55823");
+  ShowManagerVersion(Manager.Detect());
   unavailable="";isFactory=false;store=null;pods.Items.Clear();Btn("Undo").Visibility=Visibility.Collapsed;
   try{
+   Rules.Ok(detected!="未安装","未检测到小米电脑管家。请安装 "+Manager.Target+" 后再写入。");
    Rules.Ok(detected==Manager.Target,"当前适配 "+Manager.Target+"。检测到 "+detected+"，已停止写入，请等待适配。");
    isFactory=Rules.Sha(Rules.Read(Path.Combine(folder,"libMiPods.dll")))==Health.Original;
    if(isFactory){
-    added=false;
     var check=new Health(folder);
-
-    if(!check.stock&&!check.ready)unavailable=check.state;
-    Collection();Buttons();return;
+    Rules.Ok(check.stock||check.ready,check.state);
    }
    var next=new Store(folder);
    Btn("Undo").Visibility=UIBack.Installed(folder)?Visibility.Visible:Visibility.Collapsed;
+   if(isFactory)next.VerifyOrigin();
    store=next;
-   foreach(var p in store.pods)pods.Items.Add(p);
+   foreach(var p in store.pods){p.Number=(pods.Items.Count+1).ToString("00");pods.Items.Add(p);}
   }catch(Exception e){unavailable=e.Message;}
+  if(lastApplied!=null&&(store==null||!store.pods.Any(p=>p.Id==lastApplied.Id&&p.Name==lastApplied.Name)))DismissApplied();
   Collection();Buttons();
  }
  internal void Collection(){
-  Label("Count").Text=store!=null?"已安装 "+(1+pods.Items.Count)+" 款":isFactory?"未安装":"—";
-  Label("EmptyText").Text=store==null?"暂时无法读取型号":"暂未添加扩展型号";
+  Counts();
+  Label("EmptyText").Text=store==null?"暂时无法读取型号":"应用后的耳机会显示在这里";
   Get<StackPanel>("Empty").Visibility=pods.Items.Count==0?Visibility.Visible:Visibility.Collapsed;
   pods.Visibility=pods.Items.Count>0?Visibility.Visible:Visibility.Collapsed;
   UpdateBaseRow();
@@ -188,14 +185,6 @@ internal partial class Studio {
  static string FileDrop(DragEventArgs e){
   string[] paths=e.Data.GetData(DataFormats.FileDrop) as string[];
   return paths!=null&&paths.Length==1&&File.Exists(paths[0])?paths[0]:null;
- }
- void Choose(){
-  var dialog=new OpenFileDialog{Title="选择弹窗素材",Filter="耳机素材|*.png;*.jpg;*.jpeg;*.gif"};
-  if(dialog.ShowDialog(win)==true)Import(dialog.FileName);
- }
- void ShowFrame(int i){
-  frame=i;Get<Image>("Preview").Source=frames[i];
-  if(frames.Count>1){motion.Interval=TimeSpan.FromMilliseconds(delays[i]);motion.Start();}
  }
  static void DecodePreview(byte[] bytes,out List<BitmapSource> images,out List<int> times){
    int n=Picture.ValidateGif(bytes);
@@ -216,25 +205,6 @@ internal partial class Studio {
     }
    }
  }
- internal void SetPreview(byte[] bytes){
-   List<BitmapSource> images;List<int> times;
-   DecodePreview(bytes,out images,out times);
-   int n=images.Count;
-   motion.Stop();frames=images;delays=times;gif=bytes;ShowFrame(0);
-   Get<ContentControl>("Placeholder").Visibility=Visibility.Collapsed;
-   Label("ChooseText").Text="更换素材";
-   Label("Meta").Text="150 × 150 像素   ·   "+n+" 帧   ·   "+Math.Ceiling(bytes.Length/1024d)+" KB";
- }
- internal void Import(string file){
-  try{
-   Mouse.OverrideCursor=Cursors.Wait;
-   var bytes=Picture.Prepare(file);
-   SetPreview(bytes);
-   Buttons();
-  }catch(Exception ex){Inform("无法导入素材",ex.Message);}
-  finally{Mouse.OverrideCursor=null;}
- }
-
  void UndoUI(){
   try{
    Manager.RequireVersion();
@@ -243,27 +213,54 @@ internal partial class Studio {
    Inform("界面已恢复","原生设置按钮已恢复。请重新启动小米电脑管家。");
   }catch(Exception e){Inform("未完成还原",e.Message);}
  }
+ Pod lastApplied;
+ void DismissApplied(){
+  lastApplied=null;
+  Visible("AppliedNotice",false);
+  Label("AppliedText").Text="";
+ }
+ internal void FinishApplied(Pod pod){
+  var installed=store.pods.Single(q=>q.Id==pod.Id);
+  var images=Profile.Installed(store,installed).Images;
+  Rules.Ok(installed.Name==pod.Name&&images.Select(Rules.Sha).SequenceEqual(pieces.Select(Rules.Sha)),"名称或四段素材回读不一致，请检查备份。");
+  if(PopupTitle.Custom(pod))Rules.Ok(PopupTitle.Matches(folder,store,Rules.Sha(Rules.Read(Path.Combine(folder,Snapshot.Ui)))),"弹窗名称同步校验失败。");
+  pendingName=PrepModel.Text="";Hits.ItemsSource=null;
+  Setup("","","");
+  lastApplied=installed;
+  Label("AppliedText").Text=installed.Name+" 配置已应用。可继续添加耳机，全部完成后重启小米电脑管家。";
+  Visible("AppliedNotice",true);
+  Get<ScrollViewer>("Scroll").ScrollToTop();
+ }
  void Change(int op){
   try{
    if(store==null)return;
-   Pod pod=null;string msg;
+   Pod pod=null;string msg,retained=null;string[] ids=null;
    if(op==1){
-    Rules.Ok(gif!=null,"请先选择弹窗素材。");pod=new Pod(confirmed,model.Text);store.Preflight(pod);
-    msg="添加 "+pod.Label+"\n四个弹窗状态将共用同一份素材。";
+    Rules.Ok(Complete&&!busy,"请先选择弹窗素材。");pod=new Pod(confirmed,model.Text);store.Preflight(pod);
+    retained=store.Retained(pod);
+    msg=(retained!=null||store.Native(pod.Id)||store.pods.Any(x=>x.Id==pod.Id)?"替换 ":"添加 ")+pod.Label+"\n"+(Same.IsChecked==true?"四段共用素材。":"写入发现、连接中、已连接和重置动画。");
+    if(retained!=null)msg+="\n将替换上次恢复原厂时保留的同型号素材。";
    }else if(op==2){
-    pod=pods.SelectedItem as Pod;Rules.Ok(pod!=null,"请先选中要移除的型号。");msg="移除 "+pod.Label;
-   }else msg="移除本工具添加的全部型号，保留基础适配。";
+    var chosenItems=pods.SelectedItems.Cast<Pod>().ToList();
+    Rules.Ok(chosenItems.Count>0,"请先选中要移除的型号。");
+    ids=chosenItems.Select(p=>p.Id).ToArray();
+    msg="移除选中的 "+ids.Length+" 项配置\n"+String.Join("\n",chosenItems.Take(5).Select(p=>p.Label))+(ids.Length>5?"\n…":"");
+   }else msg="移除本工具添加的全部型号，恢复应用前的配置。";
    Manager.RequireVersion();
-   if(!Confirm(msg+"\n\n此非官方工具会修改 libMiPods.dll，不能保留原厂签名。不会更改管家界面。","确认本机操作",op==1?"确认添加":"确认移除",op!=1)||!PrepareWrite())return;
+   bool uiChange=(op==1&&PopupTitle.Custom(pod))||store.pods.Any(PopupTitle.Custom);
+   string notice=uiChange?"自定义弹窗名称需要同步控制中心 PcControlCenter.dll。将自动保留原厂副本，Windows 蓝牙名称不变。":"";
+   if(!Confirm(msg+(isFactory?"\n首次应用将自动备份原厂组件。":"")+"\n\n此非官方工具会修改 libMiPods.dll。"+notice+"修改件不再保留原厂有效签名。","确认本机操作",op==1?(msg.StartsWith("替换")?"确认替换":"确认添加"):"确认移除",op!=1)||!PrepareWrite())return;
    Manager.RequireVersion();string note="";
-   if(op==1){store.Add(pod,gif);confirmed="";device.Clear();preset="";added=true;}else note=store.Remove(op==2?pod.Id:null);
+   if(op==1)store.Add(pod,pieces,retained);else note=store.RemoveMany(ids);
    ShowPage("");Reload(false);Rules.Ok(store!=null,"请检查当前版本和备份。");
-   Inform("操作完成",(op==1?"已添加。请重新启动管家，合盖 20 秒后开盖实测。":"已移除。请重新启动管家。")+note);
+   if(op==1)FinishApplied(pod);
+   else Inform("操作完成","已移除。请重新启动管家。"+note);
   }catch(Exception ex){string message=ex.Message;Reload(false);Notice("未完成操作",message);}
  }
 }
 static class Program {
- [STAThread]static int Main(){
+ [STAThread]static int Main(string[] args){
+  EmbeddedLibrary.Init();
   try{
    var app=new Application();
    var studio=new Studio();

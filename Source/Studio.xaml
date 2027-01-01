@@ -1,5 +1,5 @@
 ﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Buds Studio v1.1" Background="#F4F6FB" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" Foreground="#17243D"
+ Title="MiBuds Studio v1.2" Background="#F4F6FB" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" Foreground="#17243D"
  UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display" WindowStartupLocation="CenterScreen">
  <Window.Resources>
  <SolidColorBrush x:Key="Blue" Color="#3159DB"/>
@@ -54,6 +54,23 @@
   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border Background="Transparent" Padding="0,6"><ScrollViewer Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"/></Border></ControlTemplate></Setter.Value></Setter>
  </Style>
+ <Style x:Key="BlueCheck" TargetType="CheckBox">
+  <Setter Property="Foreground" Value="#30446B"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+   <StackPanel Orientation="Horizontal" Background="Transparent">
+    <Border Name="Surface" Width="18" Height="18" VerticalAlignment="Center" CornerRadius="5" Background="#FAFCFF" BorderBrush="#ACBFE3" BorderThickness="1.4">
+     <Path Name="Tick" Data="M1,5 L4,8 L11,1" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Border>
+    <ContentPresenter Name="CheckText" Margin="8,0,0,0" VerticalAlignment="Center"/>
+   </StackPanel>
+   <ControlTemplate.Triggers>
+    <Trigger Property="Content" Value="{x:Null}"><Setter TargetName="CheckText" Property="Visibility" Value="Collapsed"/></Trigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#4369E5"/></Trigger>
+    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#3459DB"/><Setter TargetName="Surface" Property="Background" Value="#3C63E9"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
  <Style x:Key="RowStyle" TargetType="ListBoxItem">
    <Setter Property="Padding" Value="12,8"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
@@ -63,6 +80,27 @@
      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Back" Property="Background" Value="#E5EDFF"/><Setter Property="Foreground" Value="#234DD2"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="SearchRow" TargetType="ListBoxItem" BasedOn="{StaticResource RowStyle}">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="ListBoxItem">
+    <Border Name="SearchBack" CornerRadius="7" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
+     <Grid>
+      <Border Name="SearchAccent" Width="4" CornerRadius="2" HorizontalAlignment="Left" Margin="4,7,0,7"/>
+      <ContentPresenter Margin="13,7,11,7"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True">
+      <Setter TargetName="SearchBack" Property="Background" Value="#DDE9FF"/>
+      <Setter TargetName="SearchBack" Property="BorderBrush" Value="#94B4FA"/>
+      <Setter TargetName="SearchAccent" Property="Background" Value="#315FE3"/>
+      <Setter Property="Foreground" Value="#163FAA"/>
+     </Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate>
+  </Setter.Value></Setter>
  </Style>
  <ControlTemplate TargetType="ComboBox" x:Key="Combo">
   <Grid>
@@ -115,10 +153,10 @@
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
     <ContentControl Name="Logo" Width="43" Height="43" Margin="0,0,13,0" Focusable="False"/>
-    <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Text="耳机弹窗助手"/><Border Name="VersionChip" Background="#E6ECFA" CornerRadius="7" VerticalAlignment="Center" Padding="8,2" Margin="10,3,0,0"><TextBlock Text="v1.1" Foreground="#4B64A3" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"/></Border>
+    <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Text="MiBuds Studio"/><Border Name="VersionChip" Cursor="Hand" Background="#E6ECFA" CornerRadius="7" VerticalAlignment="Center" Padding="8,2" Margin="10,3,0,0"><TextBlock Name="VersionText" Text="v1.2" Foreground="#4B64A3" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"/></Border>
    </StackPanel>
    <StackPanel Name="TopLinks" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
- <Button Name="Updates" Style="{StaticResource Quiet}" Padding="8,7" ToolTip="Buds Studio 更新与联网偏好" AutomationProperties.Name="检查更新">
+ <Button Name="Updates" Style="{StaticResource Quiet}" Padding="8,7" ToolTip="检查正式版更新" AutomationProperties.Name="检查更新">
  <StackPanel Orientation="Horizontal"><Viewbox Width="17" Height="17" Margin="0,0,5,0"><Canvas Width="24" Height="24"><Path Data="M12,16 V3 M6,10 L12,16 L18,10 M3,16 V20 Q3,21 5,21 H19 Q21,21 21,19 V16" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Name="UpdateLabel" VerticalAlignment="Center" Text="检查更新"/></StackPanel></Button>
  <Button Name="Repo" Style="{StaticResource Quiet}" Padding="8,6" ToolTip="GitHub · gethub-15/MiPCBuds" AutomationProperties.Name="打开 GitHub 仓库">
   <Viewbox Width="22" Height="22"><Path Fill="#222E45" Data="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></Viewbox>
@@ -126,24 +164,40 @@
  </StackPanel>
  <Border Name="Version" Margin="0,0,145,0" CornerRadius="11" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#E5ECFF" Padding="14,7">
     <StackPanel Orientation="Horizontal">
-     <Viewbox Width="18" Height="18" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M4,4 H20 Q22,4 22,6 V15 Q22,17 20,17 H4 Q2,17 2,15 V6 Q2,4 4,4 Z M12,17 V21 M8,21 H16" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
+     <Viewbox Name="ManagerIcon" Width="18" Height="18" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M4,4 H20 Q22,4 22,6 V15 Q22,17 20,17 H4 Q2,17 2,15 V6 Q2,4 4,4 Z M12,17 V21 M8,21 H16" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
      <TextBlock Foreground="#395695" FontSize="13" VerticalAlignment="Center" Text="小米电脑管家"/>
      <TextBlock Foreground="#284FCE" FontSize="20" FontFamily="Segoe UI" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,1" Name="ManagerNumber" Text="5.8.1.140"/>
+     <Border Name="ManagerBadge" Width="16" Height="16" CornerRadius="8" VerticalAlignment="Center" Margin="7,0,0,0">
+      <Path Name="ManagerMark" Stroke="White" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+     </Border>
     </StackPanel>
    </Border>
   </Grid>
   <Grid Grid.Row="1" Name="Home">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel>
+    <Border Name="AppliedNotice" Visibility="Collapsed" Background="#E2F6EF" CornerRadius="9" Padding="12,4,5,4" Margin="0,0,0,8">
+     <DockPanel>
+      <Button Name="DismissApplied" DockPanel.Dock="Right" Style="{StaticResource Quiet}" ToolTip="关闭应用提示" AutomationProperties.Name="关闭应用提示" Width="28" Height="28" MinHeight="28" Padding="0" Margin="8,0,0,0" VerticalAlignment="Center">
+       <Path Data="M1,1 L11,11 M11,1 L1,11" Stroke="#08745B" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+      </Button>
+      <Border DockPanel.Dock="Left" Background="#07976F" Width="16" Height="16" CornerRadius="8" Margin="0,0,8,0" VerticalAlignment="Center">
+       <Path Data="M4,8.3 L7,11.3 L12.4,5.3" Stroke="White" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+      </Border>
+      <TextBlock Name="AppliedText" TextWrapping="Wrap" Foreground="#08745B" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     </DockPanel>
+    </Border>
+    <Border Name="Environment" Visibility="Collapsed" Padding="12,8" Margin="0,0,0,9" Background="#FFF1DF" CornerRadius="9"><TextBlock Name="EnvironmentText" Style="{StaticResource Note}" Foreground="#984D00"/></Border>
    <Border Name="Steps" Style="{StaticResource Card}" Padding="13,9" Margin="0,0,0,15">
  <DockPanel>
  <Button DockPanel.Dock="Right" Name="Guide" Style="{StaticResource Btn}" Padding="11,5" FontSize="13" Margin="5,0,0,0" AutomationProperties.Name="使用引导"><StackPanel Orientation="Horizontal"><Viewbox Width="17" Height="17" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M12,6 Q7,2 2,5 V19 Q7,16 12,20 Q17,16 22,19 V5 Q17,2 12,6 V20" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="使用引导" VerticalAlignment="Center"/></StackPanel></Button>
  <Grid Name="Track" HorizontalAlignment="Stretch" MaxWidth="628"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
- <Button Name="Step1" Style="{StaticResource Quiet}" FontSize="14" Padding="5,4" Background="Transparent" AutomationProperties.Name="确认耳机"><StackPanel Orientation="Horizontal"><Border Name="Badge1" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num1" Text="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel1" Text="确认耳机" VerticalAlignment="Center"/></StackPanel></Button><Border Grid.Column="1" Name="Line1" Background="#DFE6F4" MinWidth="15" MaxWidth="88" Height="2" Margin="6,0"/><Button Grid.Column="2" Name="Step2" Style="{StaticResource Quiet}" FontSize="14" Padding="5,4" Background="Transparent" AutomationProperties.Name="选择素材"><StackPanel Orientation="Horizontal"><Border Name="Badge2" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num2" Text="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel2" Text="选择素材" VerticalAlignment="Center"/></StackPanel></Button><Border Grid.Column="3" Name="Line2" Background="#DFE6F4" MinWidth="15" MaxWidth="88" Height="2" Margin="6,0"/><Button Grid.Column="4" Name="Step3" Style="{StaticResource Quiet}" FontSize="14" Padding="5,4" Background="Transparent" AutomationProperties.Name="添加到管家"><StackPanel Orientation="Horizontal"><Border Name="Badge3" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num3" Text="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel3" Text="添加到管家" VerticalAlignment="Center"/></StackPanel></Button>
+ <Border Name="Step1" IsHitTestVisible="False" HorizontalAlignment="Center" Padding="5,4"><StackPanel Orientation="Horizontal"><Border Name="Badge1" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num1" Text="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel1" Text="确认耳机" VerticalAlignment="Center"/></StackPanel></Border><Border Grid.Column="1" Name="Line1" Background="#DFE6F4" MinWidth="15" MaxWidth="88" Height="2" Margin="6,0"/><Border Grid.Column="2" Name="Step2" IsHitTestVisible="False" HorizontalAlignment="Center" Padding="5,4"><StackPanel Orientation="Horizontal"><Border Name="Badge2" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num2" Text="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel2" Text="预览素材" VerticalAlignment="Center"/></StackPanel></Border><Border Grid.Column="3" Name="Line2" Background="#DFE6F4" MinWidth="15" MaxWidth="88" Height="2" Margin="6,0"/><Border Grid.Column="4" Name="Step3" IsHitTestVisible="False" HorizontalAlignment="Center" Padding="5,4"><StackPanel Orientation="Horizontal"><Border Name="Badge3" Width="27" Height="27" CornerRadius="14" Margin="0,0,8,0"><TextBlock Name="Num3" Text="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="Bold"/></Border><TextBlock Name="StepLabel3" Text="应用配置" VerticalAlignment="Center"/></StackPanel></Border>
  </Grid>
  </DockPanel>
-</Border>
+</Border></StackPanel>
   <Grid Grid.Row="1" Name="Editor">
-   <Grid.ColumnDefinitions><ColumnDefinition Width="1.28*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.08*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <Border Name="Details" Style="{StaticResource Card}" Margin="0,0,16,0">
     <Grid>
@@ -155,40 +209,57 @@
  <StackPanel Name="ConfigLinks" Orientation="Horizontal" HorizontalAlignment="Right">
  <Button Name="ImportProfile" Style="{StaticResource Quiet}" Padding="6,2" MinHeight="26" Foreground="#3159DB" ToolTip="导入 .buds 单型号或 .zip 完整适配备份"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,5,0"><Canvas Width="24" Height="24"><Path Data="M12,3 V15 M7,10 L12,15 17,10 M3,14 V19 Q3,21 5,21 H19 Q21,21 21,19 V14" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="导入配置"/></StackPanel></Button>
  <Button Name="ExportProfile" Style="{StaticResource Quiet}" Padding="6,2" MinHeight="26" Foreground="#3159DB" ToolTip="保存完整适配备份或分享单个型号"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,5,0"><Canvas Width="24" Height="24"><Path Data="M12,15 V3 M7,8 L12,3 17,8 M3,14 V19 Q3,21 5,21 H19 Q21,21 21,19 V14" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="导出配置"/></StackPanel></Button>
- <Border Width="1" Height="13" Margin="4,0" Background="#DEE4F3"/>
- <Button Name="Advanced" Style="{StaticResource Quiet}" Content="高级设置" Padding="6,2" MinHeight="26" Foreground="#53688A"/>
  </StackPanel></Grid>
-      <TextBlock Text="耳机型号" Style="{StaticResource FieldLabel}"/>
-      <Border Style="{StaticResource Field}">
-       <Grid><ComboBox Name="Model" AutomationProperties.Name="耳机型号" FontSize="15" IsEditable="True" IsTextSearchEnabled="False" Template="{StaticResource Combo}"/><TextBlock Name="Watermark" Text="选择或输入耳机型号" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="#8491A9"/></Grid>
+      <Border Name="SearchField" Style="{StaticResource Field}" Margin="0,13,0,5" MinHeight="44">
+       <DockPanel>
+        <Button DockPanel.Dock="Right" Name="ClearQuery" ToolTip="重选耳机" AutomationProperties.Name="重选耳机" Style="{StaticResource Quiet}" Padding="8,2" MinHeight="27">
+         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M21,10 A9,9 0 0 0 5,6 L3,9 M3,3 V9 H9 M3,14 A9,9 0 0 0 19,18 L21,15 M21,21 V15 H15" Stroke="#4166DC" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
+        </Button>
+        <Viewbox Width="17" Height="17" Margin="0,0,10,0"><Canvas Width="24" Height="24"><Path Data="M17,17 L22,22 M18,10 A8,8 0 1,1 2,10 A8,8 0 1,1 18,10" Stroke="#6980A7" StrokeThickness="2" StrokeEndLineCap="Round"/></Canvas></Viewbox>
+        <Grid><TextBox Name="Query" Style="{StaticResource Box}" AutomationProperties.Name="名称或设备编号" MaxLength="96"/><TextBlock Name="Watermark" Text="搜索耳机名称或设备编号" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="#8491A9"/></Grid>
+       </DockPanel>
       </Border>
-
-      <Border Name="AdvancedBox" Visibility="Collapsed" Margin="0,10,0,0" Background="#F5F7FE" Padding="10" CornerRadius="10">
-       <StackPanel>
-        <TextBlock Style="{StaticResource Note}" Text="设备编号（仅在已核实编号时手动填写）" Margin="0,0,0,6"/>
-        <DockPanel>
-         <Button Name="SaveCode" DockPanel.Dock="Right" Style="{StaticResource Btn}" Margin="8,0,0,0" Content="确认"/>
-         <Border Style="{StaticResource Field}"><TextBox Name="Device" AutomationProperties.Name="设备编号" Style="{StaticResource Box}" MaxLength="10" CharacterCasing="Upper" FontFamily="Consolas" Foreground="#1F304F" FontSize="16"/></Border>
-        </DockPanel>
-        <TextBlock Name="CodeError" Style="{StaticResource Note}" Foreground="#B94335" TextWrapping="Wrap"/>
-       </StackPanel>
-      </Border>
+      <Border Name="Drop" Visibility="Collapsed" Padding="5,7,5,5" CornerRadius="10" BorderThickness="1" BorderBrush="#DBE4F6" Background="White">
+      <StackPanel><TextBlock Name="Matches" Style="{StaticResource Note}" Margin="7,0,0,5"/>
+      <ListBox Name="SearchList" Height="188" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" BorderThickness="0" Background="#F6F8FD" ItemContainerStyle="{StaticResource SearchRow}" AutomationProperties.Name="搜索结果">
+       <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="2,0"><TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/><TextBlock Text="{Binding Codes}" FontSize="12" Foreground="#4B6082"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+      </StackPanel></Border>
+      <StackPanel Name="SelectedPanel" Visibility="Collapsed">
+       <TextBlock Name="Chosen" Foreground="#657A9B" FontSize="12" TextWrapping="Wrap" Margin="2,1,0,7"/>
+       <TextBlock Name="Caution" Foreground="#9B550F" Style="{StaticResource Note}" Margin="0,2,0,5"/>
+       <ComboBox Name="Refs" Visibility="Collapsed" Margin="0,0,0,5" MinHeight="33" Background="#F3F6FF" Foreground="#2951C1" BorderBrush="#D5E0F7" Padding="7,4" FontSize="13"/>
+       <DockPanel Margin="1,8,0,6">
+        <TextBlock Text="弹窗名称" FontWeight="SemiBold" Foreground="#293E64" FontSize="15"/>
+        <Border Margin="9,0,0,0" Padding="7,1" CornerRadius="5" Background="#EAF0FF" HorizontalAlignment="Left"><TextBlock Text="可自定义" FontSize="12" Foreground="#3159DB"/></Border>
+       </DockPanel>
+       <Border Style="{StaticResource Field}" MinHeight="44"><DockPanel>
+        <Button Name="EditName" DockPanel.Dock="Right" Style="{StaticResource Quiet}" ToolTip="编辑弹窗名称" Padding="8,2" MinHeight="27">
+         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M4,16 L3,21 L8,20 L21,7 L17,3 Z M14,6 L18,10 M12,21 L22,21" Stroke="#4166DC" StrokeThickness="1.8" StrokeLineJoin="Round"/></Canvas></Viewbox>
+        </Button>
+        <TextBox Name="Model" Style="{StaticResource Box}" FontSize="16" MaxLength="44" AutomationProperties.Name="自定义弹窗名称"/>
+       </DockPanel></Border>
+       <TextBlock Name="Transfer" Style="{StaticResource Note}" Foreground="#22604F" Margin="1,12,0,0" LineHeight="20"/>
+       <Button Name="SyncConnected" Visibility="Collapsed" Style="{StaticResource Btn}" HorizontalAlignment="Left" Foreground="#3156C4" FontWeight="SemiBold" MinHeight="29" Padding="10,4" Margin="0,6,0,0" Content="同步到已连接" ToolTip="仅将「发现」素材复制到「已连接」"/>
+       <TextBlock Name="ManualHelp" Visibility="Collapsed" Margin="1,4,0,0" Style="{StaticResource Note}"><Hyperlink Name="ManualLink" Foreground="#3159DB">手动下载素材</Hyperlink><Run Text=" 后在右侧上传"/></TextBlock>
+      </StackPanel>
      </StackPanel>
-     <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,12">
-      <DockPanel Margin="0,0,0,4">
-       <Button Name="Alternative" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Foreground="#3159DB" Padding="6,2" MinHeight="24" Visibility="Collapsed" Content="使用预设"/>
+     <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,8">
+      <Viewbox Name="Welcome" Height="133" Margin="0,2,0,12" Stretch="Uniform"><ContentControl Name="WelcomeArt" Focusable="False"/></Viewbox>
+      <DockPanel Margin="0,0,0,3">
+       <Button Name="Alternative" DockPanel.Dock="Right" Style="{StaticResource Btn}" Background="#E3ECFF" Foreground="#234FCB" FontWeight="SemiBold" Padding="10,5" MinHeight="31" Visibility="Collapsed"><StackPanel Orientation="Horizontal"><Path Data="M5,1 Q-2,8 5,15 M9,4 Q5,8 9,12 M17,1 Q24,8 17,15 M13,4 Q17,8 13,12" Stroke="#315AE6" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="开盖识别"/></StackPanel></Button>
+       <Viewbox Name="ScanWarning" DockPanel.Dock="Left" Height="17" Width="17" Visibility="Collapsed" Margin="0,0,6,0"><Canvas Width="20" Height="20"><Path Data="M8,3 Q10,-1 12,3 L19,16 Q20,19 17,19 H3 Q0,19 1,16 Z" Fill="#E98916"/><Path Data="M10,7 L10,12 M10,15 V15.1" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>
        <TextBlock Name="Task" FontWeight="Bold" Foreground="#294FC1" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
       </DockPanel>
-      <TextBlock Name="Hint" Style="{StaticResource Note}" LineHeight="21"/>
+      <TextBlock Name="Hint" Style="{StaticResource Note}" LineHeight="20"/>
      </StackPanel>
      <Grid Grid.Row="2">
       <Button Name="Scan" Style="{StaticResource Primary}" AutomationProperties.Name="开盖识别">
-       <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M8.5,8.5 A5,5 0 0 0 8.5,15.5 M15.5,8.5 A5,5 0 0 1 15.5,15.5 M5,5 A10,10 0 0 0 5,19 M19,5 A10,10 0 0 1 19,19 M13.3,12 A1.3,1.3 0 1 1 10.7,12 A1.3,1.3 0 1 1 13.3,12" Stroke="White" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="开盖识别" VerticalAlignment="Center"/></StackPanel>
+       <Button.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,.85"><GradientStop Color="#096FBF" Offset="0"/><GradientStop Color="#3269EE" Offset=".51"/><GradientStop Color="#5847D6" Offset="1"/></LinearGradientBrush></Button.Background>
+       <StackPanel Orientation="Horizontal"><Viewbox Width="26" Height="26" Margin="0,0,10,0"><Canvas Width="30" Height="30"><Path Data="M3,10 V6 Q3,3 6,3 H10 M20,3 H24 Q27,3 27,6 V10 M27,20 V24 Q27,27 24,27 H20 M10,27 H6 Q3,27 3,24 V20" Stroke="#B5F6FF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Path Data="M7,14 V12 Q7,8 12,8 H18 Q23,8 23,12 V14 Z M7,16 H23 V19 Q23,23 19,23 H11 Q7,23 7,19 Z" Fill="White"/><Ellipse Width="2.5" Height="2.5" Canvas.Left="13.75" Canvas.Top="18" Fill="#346FE2"/></Canvas></Viewbox><TextBlock Text="开盖识别" FontSize="16" VerticalAlignment="Center"/><Path Data="M0,0 L5,5 L0,10" Stroke="White" StrokeThickness="1.9" VerticalAlignment="Center" Margin="14,0,0,0" StrokeLineJoin="Round"/></StackPanel>
       </Button>
-      <Button Name="NextAsset" Style="{StaticResource Primary}" Content="选择弹窗素材" Visibility="Collapsed"/>
-      <Button Name="ExportDraft" Style="{StaticResource Primary}" Visibility="Collapsed" Content="导出单个型号"/>
       <Button Name="Apply" Style="{StaticResource Primary}" Visibility="Collapsed">
-       <StackPanel Orientation="Horizontal"><Viewbox Name="AddSymbol" Width="18" Height="18" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M4,12 H20 M12,4 V20" Stroke="White" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Name="ApplyText" Text="添加到电脑管家" VerticalAlignment="Center"/></StackPanel>
+       <StackPanel Orientation="Horizontal"><Viewbox Name="AddSymbol" Width="18" Height="18" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M4,12 H20 M12,4 V20" Stroke="White" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Name="ApplyText" Text="应用选定耳机配置" VerticalAlignment="Center"/></StackPanel>
       </Button>
      </Grid>
     </Grid>
@@ -197,34 +268,26 @@
     <Grid>
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <DockPanel>
-      <TextBlock DockPanel.Dock="Right" Name="Formats" Text="PNG / JPG / GIF" Style="{StaticResource Note}" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+      <Border Name="Formats" DockPanel.Dock="Right" Background="#E7EEFF" Padding="10,4" CornerRadius="8" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><Path Data="M2,1 L6,15 9,10 14,8 Z M9,10 L14,15" Stroke="#315BD7" StrokeThickness="1.65" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,6,0"/><TextBlock Text="点击卡片可替换" Foreground="#244DC7" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/></StackPanel></Border>
       <StackPanel Orientation="Horizontal"><Viewbox Width="21" Height="21" Margin="0,0,9,0"><Canvas Width="24" Height="24"><Path Data="M5,3 H19 Q21,3 21,5 V19 Q21,21 19,21 H5 Q3,21 3,19 V5 Q3,3 5,3 Z M3,16 L9,10 L14,15 L17,12 L21,16 M17,8 A1.45,1.45 0 1 1 14.1,8 A1.45,1.45 0 1 1 17,8" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Style="{StaticResource Heading}" Text="弹窗素材"/></StackPanel>
      </DockPanel>
-     <Button Grid.Row="1" Name="Choose" Margin="0,16,0,11" Style="{StaticResource Btn}" AllowDrop="True" Padding="0" AutomationProperties.Name="选择弹窗素材" Background="#F1F5FF">
-      <Button.Template><ControlTemplate TargetType="Button">
-       <Grid>
-        <Rectangle RadiusX="12" RadiusY="12" Fill="{TemplateBinding Background}"/>
-        <Rectangle Name="Outline" RadiusX="12" RadiusY="12" Stroke="#AFC2F6" StrokeThickness="1.3" StrokeDashArray="4 3"/>
-        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5,11"/>
-       </Grid>
-       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E9EFFF"/><Setter TargetName="Outline" Property="Stroke" Value="#4369EF"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Outline" Property="Stroke" Value="#4369EF"/><Setter TargetName="Outline" Property="StrokeThickness" Value="2"/></Trigger>
-       </ControlTemplate.Triggers>
-      </ControlTemplate></Button.Template>
-      <StackPanel HorizontalAlignment="Center">
-       <Grid Name="Artwork" Height="146" Margin="0,0,0,9">
-        <ContentControl Name="Placeholder" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Focusable="False"/>
-        <Image Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-       </Grid>
-       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-        <Viewbox Width="17" Height="17" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M12,16 V3 M6.5,8.5 L12,3 L17.5,8.5 M3,15 V19 Q3,21 5,21 H19 Q21,21 21,19 V15" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
-        <TextBlock Name="ChooseText" Text="选择素材" FontWeight="Bold" VerticalAlignment="Center"/>
-        <TextBlock Name="DragLabel" Margin="7,0,0,0" Text="或拖入图片" Style="{StaticResource Note}" VerticalAlignment="Center"/>
-       </StackPanel>
-      </StackPanel>
-     </Button>
-     <TextBlock Grid.Row="2" Name="Meta" Text="静态图自动缩放，GIF 需为 150 × 150 像素" Style="{StaticResource Note}" TextAlignment="Center"/>
+     <UniformGrid Name="Cards" Rows="2" Columns="2" Grid.Row="1" Margin="-4,7,-4,5"/>
+     <StackPanel Grid.Row="2">
+      <WrapPanel VerticalAlignment="Center" Margin="0,5,0,1">
+       <CheckBox Style="{StaticResource BlueCheck}" Name="ShareAll" VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="0,0,10,0" Content="四段共用" ToolTip="以最近选择的素材为准，取消勾选可恢复独立素材"/>
+
+      </WrapPanel>
+      <Grid Margin="1,8,0,0" Name="Meta">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <TextBlock Text="PNG / JPG" Style="{StaticResource Note}" FontWeight="SemiBold" Margin="0,0,12,0" LineHeight="19"/>
+       <TextBlock Grid.Row="1" Text="GIF" Style="{StaticResource Note}" FontWeight="SemiBold" LineHeight="19"/>
+
+       <TextBlock Grid.Column="1" Text="≤ 8 MB  ·  最大 4096 × 4096，自动缩放" Style="{StaticResource Note}" LineHeight="19"/>
+       <TextBlock Grid.Column="1" Grid.Row="1" Text="≤ 8 MB  ·  150 × 150 像素，最多 300 帧" Style="{StaticResource Note}" LineHeight="19"/>
+
+      </Grid>
+     </StackPanel>
     </Grid>
    </Border>
   </Grid>
@@ -233,13 +296,14 @@
     <Grid>
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
-      <StackPanel Orientation="Horizontal"><Viewbox Width="21" Height="21" Margin="0,0,9,0"><Canvas Width="24" Height="24"><Path Data="M12,2 L22,7 12,12 2,7 Z M2,12 L12,17 22,12 M2,17 L12,22 22,17" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Style="{StaticResource Heading}" Text="扩展型号"/></StackPanel>
-      <Border Background="#EFF3FA" CornerRadius="9" Margin="10,0,0,0" Padding="9,2"><TextBlock Name="Count" FontSize="13" Foreground="#546585" FontFamily="Segoe UI" FontWeight="SemiBold" Text="0 / 16"/></Border>
+      <StackPanel Orientation="Horizontal"><Viewbox Width="21" Height="21" Margin="0,0,9,0"><Canvas Width="24" Height="24"><Path Data="M12,2 L22,7 12,12 2,7 Z M2,12 L12,17 22,12 M2,17 L12,22 22,17" Stroke="#3F66E8" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Style="{StaticResource Heading}" Text="已应用的配置"/></StackPanel>
+
      </StackPanel>
      <StackPanel Name="Actions" Orientation="Horizontal" HorizontalAlignment="Right">
-      <Button Name="Remove" Style="{StaticResource Quiet}" Content="移除所选"/>
-      <Border Width="1" Height="13" Background="#DCE2EC" Margin="4,0"/>
+      <Border Background="#EDF3FF" CornerRadius="8" Padding="10,4" VerticalAlignment="Center" Margin="0,0,6,0"><TextBlock Name="Count" FontSize="13" Foreground="#3159CE" FontWeight="SemiBold" Text="共 0 项  ·  已选 0 项"/></Border>
       <Button Name="Clear" Style="{StaticResource Quiet}" Foreground="#C13E50" Content="全部移除"/>
+      <Border Width="1" Height="13" Background="#DCE2EC" Margin="4,0"/>
+      <Button Name="Remove" Style="{StaticResource Quiet}" Content="移除所选"/>
      </StackPanel>
     </Grid>
     <Border Height="1" Background="#EDF0F6" Margin="0,9,0,6"/>
@@ -257,12 +321,32 @@
  </DockPanel>
 </Border>
 <Grid Name="Collection" MinHeight="62">
-     <ListBox Name="Pods" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" ItemContainerStyle="{StaticResource RowStyle}" AutomationProperties.Name="已添加的型号">
-      <ListBox.ItemTemplate><DataTemplate><DockPanel>
-       <Button Tag="DeviceDetails" DockPanel.Dock="Right" Content="详情" Style="{StaticResource Quiet}" Foreground="#3159DB" Padding="7,2" MinHeight="24" Margin="6,0,0,0"/>
-       <TextBlock DockPanel.Dock="Right" Text="{Binding Code}" Margin="10,0,0,0" FontFamily="Consolas" Foreground="#526582" FontSize="15" VerticalAlignment="Center"/>
+     <ListBox Name="Pods" SelectionMode="Multiple" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" ItemContainerStyle="{StaticResource RowStyle}" AutomationProperties.Name="已添加的型号">
+      <ListBox.ItemTemplate><DataTemplate>
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <DockPanel x:Name="RowActions" Grid.Column="1" LastChildFill="False" HorizontalAlignment="Right">
+         <Button Tag="DeviceDetails" DockPanel.Dock="Right" Content="详情" Style="{StaticResource Quiet}" Foreground="#3159DB" Padding="7,2" MinHeight="26" Margin="6,0,0,0"/>
+         <Button Tag="ReloadEditor" DockPanel.Dock="Right" Content="重新载入编辑" Style="{StaticResource Btn}" Background="#E5EDFF" Foreground="#3159DB" FontSize="13" Padding="10,3" MinHeight="26" Margin="14,0,0,0"/>
+         <TextBlock DockPanel.Dock="Right" Text="{Binding Code}" Margin="10,0,0,0" FontFamily="Consolas" Foreground="#526582" FontSize="15" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DockPanel x:Name="RowTitle">
+       <CheckBox DockPanel.Dock="Left" IsHitTestVisible="False" Focusable="False" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=OneWay}"><CheckBox.Style><Style TargetType="CheckBox" BasedOn="{StaticResource BlueCheck}"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><Trigger Property="IsChecked" Value="True"><Setter Property="Visibility" Value="Visible"/></Trigger></Style.Triggers></Style></CheckBox.Style></CheckBox>
+       <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="SemiBold" FontSize="13" Foreground="#4261A6" MinWidth="22" VerticalAlignment="Center"/>
        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" VerticalAlignment="Center"/>
-      </DockPanel></DataTemplate></ListBox.ItemTemplate>
+        </DockPanel>
+       </Grid>
+       <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="compact">
+         <Setter TargetName="RowTitle" Property="Grid.ColumnSpan" Value="2"/>
+         <Setter TargetName="RowActions" Property="Grid.Row" Value="1"/>
+         <Setter TargetName="RowActions" Property="Grid.Column" Value="0"/>
+         <Setter TargetName="RowActions" Property="Grid.ColumnSpan" Value="2"/>
+         <Setter TargetName="RowActions" Property="Margin" Value="0,5,0,0"/>
+        </DataTrigger>
+       </DataTemplate.Triggers>
+      </DataTemplate></ListBox.ItemTemplate>
      </ListBox>
      <StackPanel Name="Empty" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8">
       <Viewbox Width="22" Height="22" Margin="0,0,10,0"><Canvas Width="24" Height="24"><Path Data="M2,13 L6,5 H18 L22,13 V19 Q22,21 20,21 H4 Q2,21 2,19 Z M2,13 H8 L10,16 H14 L16,13 H22" Stroke="#8999B7" StrokeThickness="1.85" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
@@ -305,9 +389,9 @@
   </DockPanel>
   <StackPanel Name="Tutorial">
    <TextBlock Text="三步添加耳机弹窗" Style="{StaticResource Heading}" FontSize="23" Margin="0,0,0,16"/>
-   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="1" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="确认耳机" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="输入或选择耳机型号。保持管家和蓝牙开启，按照倒计时提示开盖，选中本次出现的设备。已确认编号一致时，可直接使用预设。收到 .buds 配置可跳过识别。原厂状态下也可识别耳机，导出单型号配置。" LineHeight="21"/></StackPanel></DockPanel>
-   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="2" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="选择弹窗素材" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="选择 PNG、JPG 图片或 150 × 150 像素的 GIF 动画。预览区显示实际效果，四个弹窗状态共用这份素材。" LineHeight="21"/></StackPanel></DockPanel>
-   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="3" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="添加到电脑管家" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="已启用基础适配时，点击“添加到电脑管家”，按提示退出管家。原厂状态下请先通过“导入配置”恢复本机 ZIP 备份。" LineHeight="21"/></StackPanel></DockPanel>
+   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="1" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="确认耳机" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="搜索中英文名称或设备编号，选中配色后可以自定义弹窗名称。找不到时，确认耳机支持小米快连广播，再按提示开盖识别。也可导入 .buds。" LineHeight="21"/></StackPanel></DockPanel>
+   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="2" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="选择弹窗素材" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="自动依次尝试小米原址、GitHub 和 jsDelivr 镜像。点击卡片可替换图片或 GIF，也可将原包拖到卡片，或勾选四段共用。参考素材不会更改设备编号。" LineHeight="21"/></StackPanel></DockPanel>
+   <DockPanel Margin="0,0,0,15"><Border Width="29" Height="29" Background="#EAF0FF" CornerRadius="15" VerticalAlignment="Top" Margin="0,1,13,0"><TextBlock FontFamily="Segoe UI" FontSize="15" Text="3" Foreground="#3159DB" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="应用选定耳机配置" FontWeight="Bold" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,4"/><TextBlock Style="{StaticResource Note}" Text="确认名称和四段素材后应用，按提示退出管家。首次应用会自动备份原厂组件。重启小米电脑管家即可测试，助手可以关闭。" LineHeight="21"/></StackPanel></DockPanel>
    <Border Background="#F0F5FF" CornerRadius="10" Padding="14,11" Margin="0,1,0,18"><TextBlock Name="ModeNote" Foreground="#345494" TextWrapping="Wrap" LineHeight="22"/></Border>
    <Button Name="BeginGuide" Style="{StaticResource Primary}" Content="开始设置"/>
   </StackPanel>
@@ -322,13 +406,13 @@
      </StackPanel>
     </DockPanel>
    </Border>
-   <TextBlock Text="耳机型号" Style="{StaticResource Heading}" FontSize="14" HorizontalAlignment="Left" Margin="0,0,0,7"/>
+   <TextBlock Text="耳机名称（选填）" Style="{StaticResource Heading}" FontSize="14" HorizontalAlignment="Left" Margin="0,0,0,7"/>
    <Border Style="{StaticResource Field}"><Grid>
-    <TextBox Name="PrepModel" AutomationProperties.Name="要识别的耳机型号" Style="{StaticResource Box}" FontSize="15" MaxLength="44"/>
-    <TextBlock Name="PrepMark" IsHitTestVisible="False" Foreground="#8290A8" Text="输入耳机型号，例如 REDMI Clip Neo" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    <TextBox Name="PrepModel" AutomationProperties.Name="耳机名称（选填）" Style="{StaticResource Box}" FontSize="15" MaxLength="44"/>
+    <TextBlock Name="PrepMark" IsHitTestVisible="False" Foreground="#8290A8" Text="可留空，识别后按设备编号匹配型号" TextWrapping="Wrap" VerticalAlignment="Center"/>
    </Grid></Border>
    <TextBlock Name="PrepError" Style="{StaticResource Note}" Foreground="#B44435"/>
-   <TextBlock Margin="0,13,0,17" Text="开始后先合盖 9 秒，听到提示音或看到绿色提示再开盖，保持开盖 17 秒。" Style="{StaticResource Note}" LineHeight="21"/>
+   <TextBlock Margin="0,13,0,17" Text="请确认耳机支持小米快连广播。开始后先合盖 9 秒，听到提示音或看到绿色提示再开盖，保持开盖 17 秒。" Style="{StaticResource Note}" LineHeight="21"/>
    <Button Name="BeginScan" Style="{StaticResource Primary}" Content="已准备好，开始识别"/>
   </StackPanel>
   <StackPanel Name="Live">
@@ -390,13 +474,24 @@
    <ListBox Name="Hits" Padding="3" BorderThickness="0" MaxHeight="231" Background="#F5F8FF" ItemContainerStyle="{StaticResource RowStyle}" AutomationProperties.Name="开盖识别候选设备" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
     <ListBox.ItemTemplate><DataTemplate>
      <DockPanel Margin="2,4">
-      <TextBlock DockPanel.Dock="Right" Text="{Binding Signal}" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" Foreground="#4066BD" Margin="8,0,0,0"/>
-      <StackPanel><TextBlock Text="{Binding State}" TextWrapping="Wrap" FontSize="15" FontWeight="Bold"/>
-      <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" Margin="0,4,0,0" Style="{StaticResource Note}"/></StackPanel>
+      <Border DockPanel.Dock="Right" VerticalAlignment="Center" Background="#E5EDFF" Margin="8,0,0,0" CornerRadius="7" Padding="8,4">
+       <TextBlock Text="{Binding State}" FontSize="12" FontWeight="SemiBold" Foreground="#2851C0"/>
+      </Border>
+      <StackPanel>
+       <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontSize="15" FontWeight="Bold"/>
+       <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" Margin="0,4,0,0" Style="{StaticResource Note}"/>
+      </StackPanel>
      </DockPanel>
     </DataTemplate></ListBox.ItemTemplate>
    </ListBox>
-   <Button Name="Accept" Style="{StaticResource Primary}" Content="确认使用所选设备" Margin="0,17,0,0"/>
+   <Border Name="ScanOptions" Visibility="Collapsed" Padding="14,11" CornerRadius="10" Margin="0,12,0,0">
+    <StackPanel>
+     <TextBlock Name="ScanMatch" TextWrapping="Wrap" FontWeight="SemiBold" LineHeight="21"/>
+     <CheckBox Name="KeepScanName" Visibility="Collapsed" Style="{StaticResource BlueCheck}" Margin="0,8,0,0"/>
+     <CheckBox Name="KeepScanArt" Visibility="Collapsed" Style="{StaticResource BlueCheck}" Content="保留当前素材，不自动替换" Margin="0,8,0,0"/>
+    </StackPanel>
+   </Border>
+   <Button Name="Accept" Style="{StaticResource Primary}" Content="确认使用所选设备" Margin="0,14,0,0"/>
    <Button Name="Retry" Style="{StaticResource Btn}" Content="重新识别" Margin="0,11,0,0"/>
   </StackPanel>
   <StackPanel Name="HealthPanel">
@@ -469,7 +564,7 @@
     <ListBox Name="ShareList" MaxHeight="106" Background="White" Margin="0,7,0,0" BorderThickness="0" Padding="4" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" ItemContainerStyle="{StaticResource RowStyle}">
      <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Caption}" TextWrapping="Wrap" LineHeight="22"/></DataTemplate></ListBox.ItemTemplate>
     </ListBox>
-    <CheckBox Name="IncludeGif" FontSize="14" Foreground="#2B456B" VerticalContentAlignment="Center" Margin="2,13,0,9" Content="包含弹窗素材"/>
+    <CheckBox Style="{StaticResource BlueCheck}" Name="IncludeGif" FontSize="14" Foreground="#2B456B" VerticalContentAlignment="Center" Margin="2,13,0,9" Content="包含弹窗素材"/>
     <Button Name="DoExport" Style="{StaticResource Btn}" Content="导出单个型号  .buds" Margin="0,4,0,2"/>
    </StackPanel>
   </StackPanel>
@@ -482,27 +577,13 @@
    <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" TextWrapping="Wrap"/></DataTemplate></ListBox.ItemTemplate>
   </ListBox>
   <Border Background="#EFF4FF" Padding="16,13" CornerRadius="13">
-   <Grid>
-    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <StackPanel Name="InspectMeta" VerticalAlignment="Center">
+   <StackPanel>
      <TextBlock Name="BackupBuild" Foreground="#355ACB" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap"/>
      <TextBlock Name="InspectTitle" FontSize="21" FontWeight="Bold" TextWrapping="Wrap" Margin="0,6,0,2"/>
      <TextBlock Name="InspectCode" Foreground="#40577E" FontSize="14" TextWrapping="Wrap" Margin="0,3,0,0"/>
      <TextBlock Name="InspectFormat" Foreground="#40577E" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,6"/>
-     <TextBlock Name="StateFile" Foreground="#40577E" FontSize="13" Margin="0,0,0,6" TextWrapping="Wrap"/>
-     <WrapPanel Margin="0,3,0,0">
-      <WrapPanel Name="StateButtons"/>
-      <Button Name="Playback" Visibility="Collapsed" Style="{StaticResource Quiet}" MinHeight="28" FontWeight="SemiBold" Foreground="#3159DB" Padding="8,4" Content="暂停"/>
-     </WrapPanel>
-    </StackPanel>
-    <Border Name="InspectArt" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="6" Background="White" CornerRadius="12">
-     <Grid Width="142" Height="142">
-      <Image Name="InspectImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="耳机弹窗预览"/>
-      <TextBlock Name="InspectEmpty" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="13" Foreground="#617392" TextWrapping="Wrap"/>
-     </Grid>
-    </Border>
-   </Grid>
+     <UniformGrid Name="InspectArt" Rows="1" Columns="4" Margin="-3,8,-3,0"/>
+   </StackPanel>
   </Border>
   <Border Name="InfoCard" Margin="0,12,0,0" CornerRadius="9" Background="#E9F8F3" Padding="13,9">
    <TextBlock Name="RestoreInfo" TextWrapping="Wrap" FontSize="14" FontWeight="SemiBold" Foreground="#086651" LineHeight="22"/>
@@ -511,23 +592,22 @@
    <TextBlock Name="RestoreWarning" TextWrapping="Wrap" FontSize="14" FontWeight="Bold" Foreground="#A44909" LineHeight="22"/>
   </Border>
   <Button Name="ApplyBackup" Margin="0,15,0,0" Style="{StaticResource Primary}" Content="确认导入"/>
+  <Button Name="EditInstalled" Visibility="Collapsed" Margin="0,15,0,0" Style="{StaticResource Primary}" Content="重新载入编辑"/>
   <Button Name="CancelBackup" Margin="0,6,0,0" Style="{StaticResource Quiet}" Content="取消"/>
  </StackPanel>
  <StackPanel Name="NetworkPanel">
- <TextBlock FontSize="22" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12" Text="Buds Studio 更新"/>
- <Border Padding="16,12" Background="#F2F6FF" CornerRadius="12" Margin="0,3,0,13"><StackPanel><TextBlock Name="OnlineState" Text="当前版本 v1.1" TextWrapping="Wrap" LineHeight="24" Foreground="#2850BA" FontSize="16" FontWeight="Bold"/><TextBlock Name="OnlineDetail" TextWrapping="Wrap" LineHeight="21" Foreground="#516480" Margin="0,6,0,0"/></StackPanel></Border>
- <TextBlock  Text="检查时将联网读取 GitHub 的正式发布和 dist 目录。若目录不可用，将尝试通过 raw.githubusercontent.com 读取仓库中的版本清单。GitHub 会收到 IP 地址等网络请求信息，不会上传耳机配置或管家日志。" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12" Foreground="#556785"/>
- <TextBlock  Text="只提示可用版本，不自动下载、安装或更新小米电脑管家。" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12" Foreground="#556785"/>
- <Button Name="OpenRelease" Style="{StaticResource Primary}" Content="前往 GitHub 查看新版" Margin="0,6,0,4"/>
- <Button Name="CheckOnce" Style="{StaticResource Primary}" Content="同意联网，仅检查一次" Margin="0,6,0,4"/>
- <Button Name="SwitchAuto" Style="{StaticResource Btn}" Content="允许每次启动时联网检查" Margin="0,6,0,4"/>
- <Button Name="Offline" Style="{StaticResource Quiet}" Content="暂不联网，返回" Margin="0,6,0,0"/>
-</StackPanel>
-<StackPanel Name="RepoPanel">
+ <TextBlock FontSize="22" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12" Text="MiBuds Studio 更新"/>
+ <Border Padding="16,12" Background="#F2F6FF" CornerRadius="12" Margin="0,3,0,13"><StackPanel><TextBlock Name="OnlineState" Text="当前版本 v1.2" TextWrapping="Wrap" LineHeight="24" Foreground="#2850BA" FontSize="16" FontWeight="Bold"/><TextBlock Name="OnlineDetail" TextWrapping="Wrap" LineHeight="21" Foreground="#516480" Margin="0,6,0,0"/></StackPanel></Border>
+ <TextBlock Name="InstallPath" Style="{StaticResource Note}" Margin="0,0,0,12"/>
+ <Button Name="CheckOnce" MinHeight="46" Style="{StaticResource Primary}" Content="检查更新" Margin="0,6,0,4"/>
+ <Button Name="OpenRelease" Style="{StaticResource Btn}" Foreground="#3152B2" MinHeight="42" Content="手动下载" Margin="0,6,0,4"/>
+ <Button Name="Offline" Style="{StaticResource Btn}" Foreground="#3152B2" MinHeight="42" Content="返回主界面" Margin="0,6,0,0"/>
+ </StackPanel>
+ <StackPanel Name="RepoPanel">
  <TextBlock FontSize="22" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12" Text="访问项目仓库"/>
  <Border Padding="16,12" Background="#F2F6FF" CornerRadius="12" Margin="0,3,0,13"><StackPanel><TextBlock Text="github.com/gethub-15/MiPCBuds" TextWrapping="Wrap" FontWeight="Bold" Foreground="#244CBB" FontSize="16"/></StackPanel></Border>
- <TextBlock  Text="将通过默认浏览器联网打开 GitHub。此操作不会启用启动更新检查。" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12" Foreground="#556785"/>
- <Button Name="BrowseRepo" Style="{StaticResource Primary}" Content="同意联网，打开仓库" Margin="0,6,0,4"/>
+ <TextBlock  Text="使用默认浏览器查看项目说明和正式版本。" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12" Foreground="#556785"/>
+ <Button Name="BrowseRepo" Style="{StaticResource Primary}" Content="打开仓库" Margin="0,6,0,4"/>
  <Button Name="StayLocal" Style="{StaticResource Btn}" Content="取消" Margin="0,6,0,4"/>
 </StackPanel>
   <StackPanel Name="Review">

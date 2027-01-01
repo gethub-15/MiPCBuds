@@ -31,12 +31,13 @@ internal partial class Studio {
   InitUpdates();InitSnapshots();InitLocations();
  }
  void PlaceLinks(double width){
-  bool narrow=width<696;Visible("VersionChip",true);
+  bool narrow=width<785;Visible("VersionChip",true);
   var version=Get<Border>("Version");
   Grid.SetRow(version,narrow?1:0);
   version.HorizontalAlignment=narrow?HorizontalAlignment.Left:HorizontalAlignment.Right;
   version.Margin=narrow?new Thickness(0,8,0,0):new Thickness(0,0,148,0);
   var top=Get<StackPanel>("TopLinks");Grid.SetRow(top,width<505?1:0);
+  Visible("ManagerIcon",width>=440);Visible("UpdateLabel",width>=418);
   if(width<505){
    version.Padding=new Thickness(8,5,8,5);Label("ManagerNumber").FontSize=16;
    Btn("Updates").Padding=new Thickness(4,5,4,5);Btn("Repo").Padding=new Thickness(5);
@@ -106,7 +107,7 @@ internal partial class Studio {
  }
  void ImportProfile(){
   var dlg=new OpenFileDialog{Title="导入耳机配置",Filter="所有支持的配置|*.buds;*.zip|完整配置|*.zip|耳机信息|*.buds"};
-  if(dlg.ShowDialog(win)!=true)return;
+  if(Modal(()=>dlg.ShowDialog(win))!=true)return;
   try{
    Rules.Real(dlg.FileName);
    Rules.Ok(new FileInfo(dlg.FileName).Length<=192L*1024*1024,"配置文件过大。");
@@ -120,16 +121,13 @@ internal partial class Studio {
   }catch(Exception e){Notice("未能导入配置",e.Message);}
  }
  internal void LoadProfile(Profile p){
-  if(p.Gif!=null)SetPreview(p.Gif);
-  else{
-   motion.Stop();frames.Clear();delays.Clear();gif=null;Get<Image>("Preview").Source=null;
-   Visible("Placeholder",true);Label("ChooseText").Text="选择素材";Label("Meta").Text="静态图自动缩放，GIF 需为 150 × 150 像素";
-  }
-  model.SelectedIndex=-1;model.Text=p.Pod.Name;ModelChanged();ConfirmCode(p.Pod.Id,"已导入配置");
-  draftPod=p.Pod;UpdateDraftRow();
+  Setup(p.Pod.Name,p.Pod.Id,"已导入配置   ·   "+p.Pod.Id);editing=false;
+  if(p.Images!=null)SetImages(p.Images);
+  draftPod=p.Pod;Buttons();
  }
  void ExportProfile(){
-  if(Shown("AdvancedBox")&&confirmed!=""&&confirmed!=device.Text.Trim()){Label("CodeError").Text="请先确认新编号，或收起设置放弃修改。";device.Focus();return;}var choices=Get<ListBox>("ShareList");choices.Items.Clear();int select=0;
+  if(confirmed!="")try{new Pod(confirmed,model.Text);}catch(Exception e){Inform("请修改弹窗名称",e.Message);return;}
+  var choices=Get<ListBox>("ShareList");choices.Items.Clear();int select=0;
   if(confirmed!="")choices.Items.Add(new Option{draft=true,pod=new Pod(confirmed,model.Text)});
   if(store!=null)foreach(var pod in store.pods){
    if(pod==pods.SelectedItem)select=choices.Items.Count;
@@ -142,9 +140,9 @@ internal partial class Studio {
   try{
    var option=Get<ListBox>("ShareList").SelectedItem as Option;if(option==null)return;
    bool include=Get<CheckBox>("IncludeGif").IsChecked==true;
-   var p=include&&!option.draft?Profile.Installed(store,option.pod):new Profile(option.pod,include?gif:null);
-   var dlg=new SaveFileDialog{Title="保存耳机配置",FileName="MiPCBuds-"+p.Pod.Id+".buds",Filter="Buds Studio 配置|*.buds",DefaultExt=".buds",OverwritePrompt=true};
-   if(dlg.ShowDialog(win)!=true)return;
+   var p=include&&!option.draft?Profile.Installed(store,option.pod):include?Profile.Four(option.pod,pieces):new Profile(option.pod,null);
+   var dlg=new SaveFileDialog{Title="保存耳机配置",FileName="MiPCBuds-"+p.Pod.Id+".buds",Filter="MiBuds Studio 配置|*.buds",DefaultExt=".buds",OverwritePrompt=true};
+   if(Modal(()=>dlg.ShowDialog(win))!=true)return;
    Rules.Ok(!File.Exists(dlg.FileName),"请使用新文件名，以免覆盖已有配置。");
    Profile.SaveNew(dlg.FileName,p.Pack());Profile.Open(dlg.FileName);
    Notice("已导出耳机配置",p.Pod.Label+"\n"+(p.Gif==null?"仅型号和编号":"含弹窗素材")+"\n\n"+dlg.FileName);

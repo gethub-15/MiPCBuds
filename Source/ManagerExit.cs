@@ -8,7 +8,7 @@ using System.Threading;
 internal static class ManagerExit {
  static readonly string[] Names={"XiaomiPcManager","PcControlCenter","MiSmartShareDevice","MiSmartShare","MiSmartShareHandoff"};
 #if TEST
- internal static string TestRoot;
+ internal static string TestRoot=null;
  static string BaseDirectory {
   get{
    Rules.Ok(!String.IsNullOrEmpty(TestRoot)&&Path.GetFullPath(TestRoot).StartsWith(Path.GetFullPath("QA\\sandbox")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"Only test fixtures are allowed.");
