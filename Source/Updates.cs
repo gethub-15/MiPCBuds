@@ -13,7 +13,13 @@ using System.Windows.Controls;
 internal static class Releases {
  internal const string Repo="https://github.com/gethub-15/MiPCBuds";
  internal static readonly Version Current=Assembly.GetExecutingAssembly().GetName().Version;
- internal static string ProgramPath{get{return Assembly.GetExecutingAssembly().Location;}}
+ internal static string ProgramPath{get;private set;}
+ static Releases(){ProgramPath=Assembly.GetExecutingAssembly().Location;}
+ const string LegacyName="MiBudsStudio-v1.2.exe";
+ const string FixedName="MiBudsStudio-v1.3.exe";
+ // Published assets. Only these exact files qualify for cleanup of the old GUID-based swap.
+ const string LegacyHash="B82DF3C30F720299B0F0CF27C57191F6D553C0BC5BCCF7D2E4851DA2945C1144";
+ const string First13Hash="933871E4EBCA002E8A43DC7449A7114F06FC1F39F72F9F529707ABEA0B5B1F7F";
  internal sealed class Result {
   internal Version version;
   internal string label,url,asset,hash,route,detail;
@@ -30,17 +36,65 @@ internal static class Releases {
  internal static void Verify(Result r,byte[] bytes){
   Rules.Ok(r.Newer&&r.asset!=null&&Rules.Sha(bytes)==r.hash,"安装包版本或 SHA-256 校验未通过。");
  }
- internal static void Swap(string live,string staged,Action<string> launch){
-  var backup=live+"."+Guid.NewGuid().ToString("N")+".previous";
+ internal static string Target(string live,Result r){
+  return Path.Combine(Path.GetDirectoryName(live),"MiBudsStudio-"+r.label+".exe");
+ }
+ internal static void Swap(string live,string staged,string target,Action<string> launch){
+  Rules.Ok(String.Equals(live,target,StringComparison.OrdinalIgnoreCase)||!File.Exists(target),
+   "目录中已有 "+Path.GetFileName(target)+"，请先移走同名文件。");
+  var backup=target+"."+Rules.Sha(Rules.Read(live))+".previous";
   File.Move(live,backup);
   bool replaced=false;
   try{
-   File.Move(staged,live);replaced=true;launch(live);
+   File.Move(staged,target);replaced=true;launch(target);
   }catch{
-   if(replaced)File.Move(live,staged);
+   if(replaced)File.Move(target,staged);
    File.Move(backup,live);throw;
   }
-  // Windows releases the executable after shutdown. Keep the prior version for rollback.
+ }
+ // v1.2 launches the downloaded v1.3 under the old name. Assembly.Location
+ // does not change after moving a running image, so keep the updated path.
+ internal static void RepairLegacyName(){
+  if(Current!=new Version(1,3,0,0)||!String.Equals(Path.GetFileName(ProgramPath),LegacyName,StringComparison.OrdinalIgnoreCase))return;
+  Rules.Real(ProgramPath);
+  string target=Path.Combine(Path.GetDirectoryName(ProgramPath),FixedName);
+  File.Move(ProgramPath,target);
+  ProgramPath=target;
+ }
+ static bool RemoveVerified(string file,string digest){
+  // The previous process can still have its image mapped when the new window opens.
+  for(int i=0;i<25&&File.Exists(file);i++){
+   try{Rules.Check(file,digest);File.Delete(file);return true;}
+   catch(IOException){}
+   catch(UnauthorizedAccessException){}
+   Thread.Sleep(200);
+  }
+  return !File.Exists(file);
+ }
+ internal static void CleanupAfterStart(string live,Version version){
+  string dir=Path.GetDirectoryName(live),name=Path.GetFileName(live);
+  try{
+   Rules.Real(live);
+   bool legacy=String.Equals(name,FixedName,StringComparison.OrdinalIgnoreCase)&&version==new Version(1,3,0,0);
+   foreach(string file in Directory.EnumerateFiles(dir,"MiBudsStudio-*.exe.*.previous")){
+    try{
+     string leaf=Path.GetFileName(file);
+     if(legacy&&Regex.IsMatch(leaf,@"\A"+Regex.Escape(LegacyName)+@"\.[a-f0-9]{32}\.previous\z",RegexOptions.IgnoreCase)){
+      Rules.Check(file,LegacyHash);
+      // A manual same-version replacement can leave the first v1.3 under the v1.2 name.
+      string old=Path.Combine(dir,LegacyName);
+      if(File.Exists(old)&&Rules.Sha(Rules.Read(old))==First13Hash&&!RemoveVerified(old,First13Hash))continue;
+      RemoveVerified(file,LegacyHash);
+      continue;
+     }
+     var m=Regex.Match(leaf,@"\A"+Regex.Escape(name)+@"\.([A-F0-9]{64})\.previous\z");
+     if(!m.Success)continue;
+     Rules.Check(file,m.Groups[1].Value);
+     if(AssemblyName.GetAssemblyName(file).Version<version&&FileVersionInfo.GetVersionInfo(file).ProductName=="MiBuds Studio")
+      RemoveVerified(file,m.Groups[1].Value);
+    }catch(Exception ex){Trace.WriteLine(ex.Message);}
+   }
+  }catch(Exception ex){Trace.WriteLine(ex.Message);}
  }
  internal static void Install(Result r,byte[] bytes){
   Verify(r,bytes);
@@ -55,7 +109,7 @@ internal static class Releases {
    Verify(r,File.ReadAllBytes(staged));
    var a=AssemblyName.GetAssemblyName(staged);
    Rules.Ok(a.Version==r.version&&a.Name.StartsWith("MiBudsStudio",StringComparison.OrdinalIgnoreCase)&&FileVersionInfo.GetVersionInfo(staged).ProductName=="MiBuds Studio","不是匹配当前版本的单文件程序。");
-   Swap(live,staged,path=>{
+   Swap(live,staged,Target(live,r),path=>{
     Verify(r,File.ReadAllBytes(path));
     using(var p=Process.Start(new ProcessStartInfo(path){WorkingDirectory=dir,UseShellExecute=false}))
      Rules.Ok(p!=null,"新版未启动。");
@@ -114,7 +168,7 @@ internal partial class Studio {
   Label("OnlineState").Text="MiBuds Studio v1.3   ·   GitHub Releases";
   Label("OnlineDetail").Text=failed?NetworkHint+"\n"+checkMessage:checkMessage;
   Label("OnlineDetail").Foreground=Ink(failed?"#914507":"#516480");
-  Label("InstallPath").Text="当前程序位置\n"+Releases.ProgramPath+"\n\n自动更新会直接替换此文件并重启助手。手动更新时请先退出助手，将新程序保存到同一位置并替换原文件。";
+  Label("InstallPath").Text="当前程序位置\n"+Releases.ProgramPath+"\n\n自动更新会在原目录使用新版文件名，重启助手后清理旧版。手动更新时请先退出助手，再将新版保存到原目录。";
   Btn("CheckOnce").Content=checking?"正在检测更新…":installing?"正在下载更新…":newer?"立即更新":checkFailed?"重新检测更新":latest==null?"检测更新":"再次检测更新";
   Btn("CheckOnce").IsEnabled=!checking&&!installing;
  }
@@ -134,7 +188,7 @@ internal partial class Studio {
  async void InstallUpdate(){
   var r=latest;
   if(checking||installing||r==null||!r.Newer||r.asset==null)return;
-  if(!Confirm("将下载 "+r.label+" 并校验后覆盖当前程序。请先导出未保存的编辑内容。\n\n"+Releases.ProgramPath,"更新 MiBuds Studio","下载并更新"))return;
+  if(!Confirm("将下载并校验 "+r.label+"，重启助手后清理旧版。请先导出未保存的编辑内容。\n\n更新后的位置\n"+Releases.Target(Releases.ProgramPath,r),"更新 MiBuds Studio","下载并更新"))return;
   installing=true;checkMessage="正在下载 "+r.label+"，超时后可手动下载。";UpdateLabels();
   try{
    var bytes=await ReleaseLookup.Package(r,Download.ReleaseAsset);

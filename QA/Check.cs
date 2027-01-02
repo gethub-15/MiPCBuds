@@ -302,6 +302,9 @@ class Check {
   Console.WriteLine("Camera local: "+window.Get<TextBlock>("CameraVerdict").Text+" "+window.Get<TextBlock>("CameraReason").Text);
   Layout(window,994,798,1,"camera-local");
   window.RenderCamera(failed,initial);
+  var mode=window.Get<Border>("CameraModeCard");
+  var verdict=window.Get<Border>("CameraResultCard");
+  Assert(Grid.GetRow(verdict)==0&&Grid.GetRow(mode)==1&&window.Get<TextBlock>("CameraVerdict").Text=="检测未通过","initial detection first");
   Layout(window,994,798,1,"camera-failed");
   Assert(window.Get<Button>("FixCamera").IsEnabled&&!window.Get<Button>("UndoCamera").IsEnabled,"fix available");
   window.RenderCamera(new CameraReport(),initial);
@@ -317,6 +320,9 @@ class Check {
   Rules.Check(lib,Health.Original);Rules.Check(ui+PopupTitle.Suffix,UIBack.Stock);
   Assert(muted.camera&&!muted.aliases&&muted.ready,"camera only");
   window.RenderCamera(failed,muted);
+  Assert(Grid.GetRow(mode)==0&&Grid.GetRow(verdict)==1&&window.Get<TextBlock>("CameraMode").Text.Contains("已隐藏"),"verified filter first");
+  Assert(window.Get<TextBlock>("CameraVerdict").Text=="修改后检测已通过"&&window.Get<TextBlock>("CameraReason").Text.Contains("异常 3")&&
+   verdict.Background.ToString()=="#FFDDF6EC"&&window.Get<TextBlock>("HealthCamera").Text.Contains("已通过"),"filter verified despite camera log");
   Assert(!window.Get<Button>("FixCamera").IsEnabled&&window.Get<Button>("UndoCamera").IsEnabled,"undo available");
   Layout(window,994,798,1,"camera-muted");
   Layout(window,396,740,1,"camera-narrow");
@@ -324,6 +330,8 @@ class Check {
   Assert(cameraOnly.camera&&cameraOnly.component==null&&new SnapshotPlan(dir,cameraOnly).Identical,"camera only archive");
   PopupTitle.SetCamera(dir,muted.identity,false);
   Rules.Check(ui,UIBack.Stock);
+  window.RenderCamera(failed,new Health(dir));
+  Assert(Grid.GetRow(verdict)==0&&Grid.GetRow(mode)==1&&window.Get<TextBlock>("CameraVerdict").Text=="检测未通过"&&window.Get<Button>("FixCamera").IsEnabled,"camera undo restores verdict");
   new SnapshotPlan(dir,cameraOnly).Apply(null);
   var gifs=Snapshot.Pictures.Select(n=>File.ReadAllBytes(Path.Combine("Source","Demo",n))).ToArray();
   var pod=new Pod("01010605","自定义耳机");
@@ -356,22 +364,59 @@ class Check {
   Assert(stopped&&broken.SequenceEqual(File.ReadAllBytes(ui)),"unknown UI refused");
   Console.WriteLine("PASS camera evidence / stock / combined / rollback / undo / backup / restore / unknown UI");
  }
+ static void TestSwap(){
+  var dir=Path.GetFullPath(Path.Combine("QA","sandbox","update-"+Guid.NewGuid().ToString("N")));
+  Directory.CreateDirectory(dir);
+  var probe=Path.Combine(dir,"Probe.exe");
+  var target=Releases.Target(probe,Releases.ParseTag("v1.4"));
+  File.Copy(Releases.ProgramPath,probe,false);
+  using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(probe,"swap-child"){UseShellExecute=false,CreateNoWindow=true})){
+   Assert(child.WaitForExit(12000)&&child.ExitCode==0,"live swap");
+  }
+  for(int i=0;i<100&&Directory.GetFiles(dir,"*.previous").Length!=0;i++)Thread.Sleep(100);
+  Assert(Path.GetFileName(target)=="MiBudsStudio-v1.4.exe"&&File.Exists(target)&&Directory.GetFiles(dir).Length==1,"only new EXE after restart");
+  var stage=Path.Combine(dir,"next");
+  File.WriteAllText(probe,"old");File.WriteAllText(stage,"new");
+  bool conflict=false;
+  try{Releases.Swap(probe,stage,target,f=>{});}catch(InvalidOperationException){conflict=true;}
+  Assert(conflict&&File.ReadAllText(probe)=="old"&&File.ReadAllText(stage)=="new","protect existing target");
+  Rules.Check(target,Rules.Sha(Rules.Read(Releases.ProgramPath)));
+  string next=Releases.Target(probe,Releases.ParseTag("v1.5"));
+  try{Releases.Swap(probe,stage,next,f=>{throw new IOException();});}catch(IOException){}
+  Assert(File.ReadAllText(probe)=="old"&&File.ReadAllText(stage)=="new"&&!File.Exists(next)&&Directory.GetFiles(dir,"*.previous").Length==0,"versioned rollback");
+  string legacy=Path.Combine(dir,"MiBudsStudio-v1.2.exe");
+  string unrelated=legacy+"."+Guid.NewGuid().ToString("N")+".previous";
+  File.WriteAllText(unrelated,"unrelated");File.Copy(Releases.ProgramPath,legacy);
+  using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(legacy,"legacy-restarted"){UseShellExecute=false,CreateNoWindow=true})){
+   Assert(child.WaitForExit(12000)&&child.ExitCode==0,"old updater launches under v1.2 name");
+  }
+  Assert(!File.Exists(legacy)&&File.Exists(Path.Combine(dir,"MiBudsStudio-v1.3.exe"))&&File.ReadAllText(unrelated)=="unrelated","legacy rename preserves unrelated files");
+  Console.WriteLine("PASS running EXE versioned swap / restart / cleanup / conflict / rollback");
+ }
  [STAThread]static int Main(string[] args){
   EmbeddedLibrary.Init();
   try{
+   if(args.Length==1&&args[0]=="swap"){TestSwap();return 0;}
+   if(args.Length==1&&(args[0]=="swap-restarted"||args[0]=="legacy-restarted")){
+    Assert(Releases.ProgramPath.StartsWith(Path.GetFullPath(@"QA\sandbox")+"\\",StringComparison.OrdinalIgnoreCase),"fixture only");
+    Releases.RepairLegacyName();
+    var v=args[0]=="swap-restarted"?new Version(1,4,0,0):Releases.Current;
+    Assert(Path.GetFileName(Releases.ProgramPath)=="MiBudsStudio-v"+v.ToString(2)+".exe","restart name");
+    Releases.CleanupAfterStart(Releases.ProgramPath,v);
+    return 0;
+   }
    if(args.Length==1&&args[0]=="swap-child"){
     string active=Releases.ProgramPath;
     Assert(Path.GetFileName(active)=="Probe.exe"&&active.StartsWith(Path.GetFullPath(@"QA\sandbox")+"\\",StringComparison.OrdinalIgnoreCase),"fixture only");
     string candidate=active+".next";
     File.Copy(active,candidate,false);
-    Releases.Swap(active,candidate,f=>{
+    Releases.Swap(active,candidate,Releases.Target(active,Releases.ParseTag("v1.4")),f=>{
      using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(f,"swap-restarted"){UseShellExecute=false,CreateNoWindow=true})){
-      Assert(child.WaitForExit(5000)&&child.ExitCode==17,"restart");
+      Assert(child!=null,"restart");
      }
     });
     return 0;
    }
-   if(args.Length==1&&args[0]=="swap-restarted")return 17;
    if(args.Length>0&&args[0]=="check-update"){
     try{
      var hit=ReleaseLookup.Check(ReleaseLookup.Query,ReleaseLookup.UsesProxy(),Console.WriteLine).GetAwaiter().GetResult();
@@ -522,12 +567,7 @@ class Check {
    var dir=Path.GetFullPath(Path.Combine("QA","sandbox",Guid.NewGuid().ToString("N")));
    Directory.CreateDirectory(Path.Combine(dir,"Assets","earphone"));
    File.WriteAllBytes(Path.Combine(dir,Snapshot.Lib),d.baseline);
-   var probe=Path.Combine(dir,"Probe.exe");
-   File.Copy(Releases.ProgramPath,probe,false);
-   using(var child=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(probe,"swap-child"){UseShellExecute=false,CreateNoWindow=true})){
-    Assert(child.WaitForExit(12000)&&child.ExitCode==0&&Directory.GetFiles(dir,"Probe.exe.*.previous").Length==1,"live swap");
-   }
-   Console.WriteLine("PASS running EXE swap and restart");
+   TestSwap();
    File.WriteAllBytes(Path.Combine(dir,Snapshot.Ui),PopupTitle.Stock(Manager.Folder));
    var store=new Store(dir);
    PopupTitle.SimulateFailure=true;bool rolledBack=false;
@@ -685,9 +725,9 @@ class Check {
    bool rejected=false;try{Releases.Verify(rel,samples[1]);}catch{rejected=true;}Assert(rejected,"digest");
    string live=Path.Combine(dir,"live"),next=Path.Combine(dir,"next");
    File.WriteAllText(live,"old");File.WriteAllText(next,"new");
-   try{Releases.Swap(live,next,x=>{throw new IOException();});}catch(IOException){}
+   try{Releases.Swap(live,next,live,x=>{throw new IOException();});}catch(IOException){}
    Assert(File.ReadAllText(live)=="old","rollback");
-   Releases.Swap(live,next,x=>{});Assert(File.ReadAllText(live)=="new","update");
+   Releases.Swap(live,next,live,x=>{});Assert(File.ReadAllText(live)=="new","update");
    var model=ModelEntry.All.First(x=>x.files.Length==4&&x.urls.Length==1);
    var trace=new List<string>();
    var result=model.Get(CancellationToken.None,x=>{},(url,max,token)=>{

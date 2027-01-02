@@ -23,14 +23,14 @@ internal partial class Studio {
   bool hidden=known&&status.camera;
   bool failed=report.outcome==CameraReport.Outcome.Disabled;
   bool passed=report.outcome==CameraReport.Outcome.Passed;
-  Risk risk=failed?Risk.Problem:passed?Risk.Ok:Risk.Unknown;
+  Risk risk=hidden||passed?Risk.Ok:failed?Risk.Problem:Risk.Unknown;
   string mode=!known?"摄像头状态弹窗 · 无法核实":hidden?"摄像头状态弹窗 · 已隐藏":"摄像头状态弹窗 · 未隐藏";
   string ready;
   bool canApply=false;
   if(status==null)ready="仅适配小米电脑管家 "+Manager.Target+"，请核对安装版本。";
   else if(!known)ready=status.state;
   else if(status.legacyUi)ready="请先备份并撤销旧版自动打开详情页的修改。";
-  else if(hidden)ready="已启用异常 3 过滤。重新启动管家后生效。撤销只恢复这条提示，保留现有耳机配置。";
+  else if(hidden)ready="已启用异常 3 过滤，重启小米电脑管家后生效。撤销时会保留耳机配置。";
   else if(!failed)ready=passed?"无需修改。检测结果来自最近一次启动日志。":"未发现明确的异常 3 记录，暂不修改。";
   else{
    try{
@@ -40,10 +40,13 @@ internal partial class Studio {
    }catch(Exception ex){ready="组件核对未通过，已停止修改。"+ex.Message;}
   }
   StateMark("Camera",risk);
+  Grid.SetRow(Get<Border>("CameraModeCard"),hidden?0:1);
+  Grid.SetRow(Get<Border>("CameraResultCard"),hidden?1:0);
   Get<Border>("CameraResultCard").Background=Ink(RiskBackground(risk));
   Label("CameraVerdict").Foreground=Label("HealthCamera").Foreground=Ink(RiskColor(risk));
-  Label("CameraVerdict").Text=report.Title;
-  Label("CameraReason").Text=report.reason;
+  Label("CameraVerdict").Text=hidden?"修改后检测已通过":report.Title;
+  Label("CameraReason").Text=hidden?"已核实弹窗过滤设置。"+(failed?
+   "管家日志仍记录异常 3，摄像头的实际可用性未改变。":report.reason):report.reason;
   Label("CameraTime").Text=report.When;
   Label("CameraMode").Text=mode;
   Label("CameraReadiness").Text=ready;
@@ -63,7 +66,7 @@ internal partial class Studio {
      "\n"+original+"\nSHA-256  "+hash+"\n当前控制中心  ·  "+Trust.Report(file);
    }catch{Label("CameraProof").Text="无法读取原厂文件，请在「管家与恢复」核对组件。";}
   }
-  Label("HealthCamera").Text="摄像头"+report.Title;
+  Label("HealthCamera").Text=hidden?"摄像头弹窗 · 修改后检测已通过":"摄像头"+report.Title;
   Label("HealthCameraMode").Text=mode+(hidden?"。恢复原厂将同时撤销此修改，建议先保存完整备份。":"。"+report.reason);
   Btn("FixCamera").IsEnabled=canApply;
   Btn("UndoCamera").IsEnabled=hidden;
@@ -84,7 +87,7 @@ internal partial class Studio {
    if(enable)Rules.Ok(CameraReport.Read().outcome==CameraReport.Outcome.Disabled,"管家日志已变化，请重新检测。");
    PopupTitle.SetCamera(folder,before.identity,enable);
    Reload(false);CameraView();
-   Inform(enable?"已隐藏摄像头状态弹窗":"已撤销摄像头修改","请重新启动小米电脑管家。耳机配置已保留。"+(enable?"\n\n日志仍会记录异常 3，检测结果可能仍显示未通过。":""));
+   Inform(enable?"已隐藏摄像头状态弹窗":"已撤销摄像头修改","请重新启动小米电脑管家。耳机配置已保留。");
   }catch(Exception ex){CameraView();Notice("未完成操作",ex.Message);}
  }
 }

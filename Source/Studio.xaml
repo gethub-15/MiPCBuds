@@ -635,6 +635,8 @@
     <Button DockPanel.Dock="Right" Style="{StaticResource Btn}" FontSize="13" Name="RecheckCamera" Content="重新检测" Margin="8,0,0,0"/>
     <TextBlock FontSize="22" FontWeight="Bold" Text="摄像头弹窗检测" VerticalAlignment="Center" TextWrapping="Wrap"/>
    </DockPanel>
+   <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <Border Name="CameraResultCard" CornerRadius="13" Padding="16,14" Margin="0,0,0,12">
     <StackPanel>
      <StackPanel Orientation="Horizontal">
@@ -647,7 +649,7 @@
      <TextBlock Name="CameraTime" Style="{StaticResource Note}" LineHeight="21"/>
     </StackPanel>
    </Border>
-   <Border CornerRadius="12" Padding="16,14" Margin="0,0,0,13" Background="#F3F6FC">
+   <Border Name="CameraModeCard" Grid.Row="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,13" Background="#F3F6FC">
     <StackPanel>
      <TextBlock Name="CameraMode" TextWrapping="Wrap" FontSize="16" FontWeight="Bold" LineHeight="24"/>
      <TextBlock Name="CameraReadiness" TextWrapping="Wrap" Margin="0,5,0,6" Foreground="#40516D" LineHeight="22"/>
@@ -657,6 +659,7 @@
      </Expander>
     </StackPanel>
    </Border>
+   </Grid>
    <TextBlock Text="修改会影响什么？" TextWrapping="Wrap" FontSize="16" FontWeight="Bold" Margin="0,4,0,5"/>
    <TextBlock Text="仅隐藏管家的「请确认摄像头状态」弹窗。以后真正禁用本机摄像头时，同一提示也会隐藏。管家仍会记录异常，权限和占用等其他提示保留。" Foreground="#714511" LineHeight="23" TextWrapping="Wrap"/>
    <TextBlock Text="检测只读取管家日志和组件，不打开摄像头。修改不会更改驱动、系统权限或增加 USB 支持。若需要使用摄像头，请先确认设备正常。" Margin="0,6,0,15" Style="{StaticResource Note}" LineHeight="21"/>

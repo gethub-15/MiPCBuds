@@ -272,8 +272,16 @@ static class Program {
  [STAThread]static int Main(string[] args){
   EmbeddedLibrary.Init();
   try{
+   try{Releases.RepairLegacyName();}
+   catch(Exception ex){MessageBox.Show("未能将程序改名为 MiBudsStudio-v1.3.exe，已保留原文件。请检查同名文件和目录权限。\n"+ex.Message,"更新文件名");}
    var app=new Application();
    var studio=new Studio();
+   EventHandler cleanup=null;
+   cleanup=(s,e)=>{
+    studio.win.ContentRendered-=cleanup;
+    System.Threading.Tasks.Task.Run(()=>Releases.CleanupAfterStart(Releases.ProgramPath,Releases.Current));
+   };
+   studio.win.ContentRendered+=cleanup;
    StartupWindow.Arm(studio.win);
    return app.Run(studio.win);
   }catch(Exception e){MessageBox.Show(e.GetBaseException().Message,"启动失败");return 1;}
