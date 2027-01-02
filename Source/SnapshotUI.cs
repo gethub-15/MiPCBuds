@@ -37,6 +37,7 @@ internal partial class Studio {
   Btn("SaveBackup").IsEnabled=local!=null&&local.ready;
   Label("FullSummary").Text=local==null?"请先检查管家版本。":local.stock?"当前为原厂状态，没有已安装的适配可备份。":
    !local.ready?local.state:local.data!=null?local.data.pods.Count+" 个自定义型号"+(local.changes.Count>1?"  +  控制中心":""):"控制中心适配";
+  if(local!=null&&local.ready&&local.camera)Label("FullSummary").Text+="  ·  已隐藏摄像头状态弹窗";
   Label("ShareNote").Text=any?"选择要导出的耳机，可按需附带图片。":"先在主页确认耳机编号，或选择已添加的型号。";
   Visible("SingleControls",any);
  }

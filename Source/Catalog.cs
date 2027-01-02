@@ -124,7 +124,7 @@ internal static class Download {
   using(var timer=CancellationTokenSource.CreateLinkedTokenSource(token))
   using(var http=new HttpClient(new HttpClientHandler{UseProxy=system,UseCookies=false,UseDefaultCredentials=false,AllowAutoRedirect=false})){
    timer.CancelAfter(TimeSpan.FromSeconds(max>Animation.Limit?40:12));
-   http.MaxResponseContentBufferSize=max;http.DefaultRequestHeaders.UserAgent.ParseAdd("MiBudsStudio/1.2");
+   http.MaxResponseContentBufferSize=max;http.DefaultRequestHeaders.UserAgent.ParseAdd("MiBudsStudio/1.3");
    for(int hop=0;hop<5;hop++){
     var uri=new Uri(url);Rules.Ok(uri.Scheme=="https"&&uri.IsDefaultPort&&uri.UserInfo==""&&
      new[]{"cdn.cnbj1.fds.api.mi-img.com","raw.githubusercontent.com","cdn.jsdelivr.net","github.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}.Contains(uri.Host),"下载地址未通过检查");

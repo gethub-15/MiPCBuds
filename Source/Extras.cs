@@ -28,15 +28,22 @@ internal partial class Studio {
   Bind("BackupRestore",()=>RestoreChosen(true));Bind("NoBackupRestore",()=>RestoreChosen(false));
   versionTimer.Tick+=(s,e)=>PollVersion();win.Activated+=(s,e)=>PollVersion();
   win.Loaded+=(s,e)=>versionTimer.Start();win.Closed+=(s,e)=>versionTimer.Stop();
-  InitUpdates();InitSnapshots();InitLocations();
+  InitUpdates();InitSnapshots();InitLocations();InitCamera();
  }
  void PlaceLinks(double width){
-  bool narrow=width<785;Visible("VersionChip",true);
+  bool narrow=width<968;Visible("VersionChip",true);
   var version=Get<Border>("Version");
-  Grid.SetRow(version,narrow?1:0);
-  version.HorizontalAlignment=narrow?HorizontalAlignment.Left:HorizontalAlignment.Right;
-  version.Margin=narrow?new Thickness(0,8,0,0):new Thickness(0,0,148,0);
+  var group=Get<StackPanel>("ManagerGroup");
+  Grid.SetRow(group,narrow?1:0);
+  group.Orientation=width<545?Orientation.Vertical:Orientation.Horizontal;
+  group.HorizontalAlignment=narrow?HorizontalAlignment.Left:HorizontalAlignment.Right;
+  group.Margin=narrow?new Thickness(0,8,0,0):new Thickness(0,0,148,0);
+  version.HorizontalAlignment=HorizontalAlignment.Left;
+  Visible("CameraEntry",page=="");
+  Btn("CameraEntry").HorizontalAlignment=HorizontalAlignment.Left;
+  Btn("CameraEntry").Margin=width<545?new Thickness(0,0,0,7):new Thickness(0,0,11,0);
   var top=Get<StackPanel>("TopLinks");Grid.SetRow(top,width<505?1:0);
+  top.VerticalAlignment=width<505?VerticalAlignment.Bottom:VerticalAlignment.Center;
   Visible("ManagerIcon",width>=440);Visible("UpdateLabel",width>=418);
   if(width<505){
    version.Padding=new Thickness(8,5,8,5);Label("ManagerNumber").FontSize=16;
@@ -52,7 +59,7 @@ internal partial class Studio {
  void PollVersion(){
   if(detected==""||closed)return;
   string next=Manager.Detect();
-  if(next==detected)return;
+  if(next==detected){RefreshConnectionSettings();return;}
   if(det!=null)StopScan();
   string prior=detected;Reload(false);
   Notice("管家版本发生变化","上次检测为 "+prior+"，现在为 "+detected+"。"+(detected==Manager.Target?"已重新检查组件。":"请等待新版本适配。为避免跨版本覆盖，写入和恢复均已停用。"));
@@ -61,7 +68,7 @@ internal partial class Studio {
   Reload(false);
   inspected=null;
   bool known=Manager.Strict(detected)!=null, supported=detected==Manager.Target;
-  string dir=known?Path.Combine(Manager.Root,detected):null;
+  string dir=supported?folder:known?Path.Combine(Manager.Root,detected):null;
   Label("HealthVersion").Text="检测到 "+detected+"   ·   当前适配 "+Manager.Target;
   string[] names={"XiaomiPcManager.exe","libMiPods.dll","PcControlCenter.dll","libMiPods.dll.RB3-original.bak","PcControlCenter.dll.RB3-UI-original.bak"};
   string[] ids={"MainSign","PodSign","UISign","PodOriginal","UIOriginal"};
@@ -74,6 +81,7 @@ internal partial class Studio {
   if(supported)inspected=new Health(folder);
   Label("HealthState").Text=supported?inspected.state:"仅提供只读检查。版本不匹配或异常，请等待重新适配。";
   Btn("RestoreStock").IsEnabled=inspected!=null&&inspected.ready;
+  RenderCamera(CameraReport.Read(),inspected);
   ShowPage("HealthPanel");
  }
  void AskBackup(){

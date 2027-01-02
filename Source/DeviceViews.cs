@@ -131,6 +131,8 @@ internal partial class Studio {
   if(archive.BasePod!=null)items.Add(new Inspection{pod=archive.BasePod,hasStates=true,role="基础适配",picture=f=>archive.pics[f]});
   foreach(var p in archive.profiles){var item=Multi(p.Pod,p.Images,"扩展型号");item.hasStates=true;items.Add(item);}
   string summary=items.Count==0?"仅含控制中心配置":items.Count+" 款耳机"+(archive.control!=null?"  ·  含控制中心配置":"");
+  if(archive.camera)summary+="  ·  已隐藏摄像头状态弹窗";
+  else if(plan.before.camera)summary+="  ·  将恢复摄像头状态弹窗";
   Present("导入完整配置",Path.GetFileName(file)+"   ·   "+summary,"小米电脑管家 "+Manager.Target+"   ·   组件校验通过",items,
    plan.Identical?"当前配置与文件一致，无需重复导入。":"确认导入后将保留已验证的原厂组件副本，以便以后恢复原厂。",
    plan.Identical?null:"导入后会替换相应的管家组件，修改件不再保留原厂有效签名。",

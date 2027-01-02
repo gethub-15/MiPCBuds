@@ -13,7 +13,7 @@ internal sealed class Snapshot {
  internal Pod BasePod {get;private set;}
  internal const string PicRoot="Assets/earphone/0605/";
  internal string identity,digest;
- internal bool legacy,personalized;
+ internal bool legacy,personalized,camera;
  internal byte[] baseline,component,control;
  internal readonly List<Profile> profiles=new List<Profile>();
  internal readonly Dictionary<string,byte[]> pics=new Dictionary<string,byte[]>();
@@ -56,14 +56,14 @@ internal sealed class Snapshot {
   Rules.Ok(lines.Length==2&&lines[0]==Manager.Target,"仅支持小米电脑管家 "+Manager.Target+" 的备份。");
   identity=lines[1];
   var parts=identity.Split(':');Rules.Ok(parts.Length==2,"组件清单不完整。");
-  personalized=parts[1]!=UIBack.Stock&&parts[1]!=UIBack.Enhanced;
-  Rules.Ok(!personalized||parts[0]!=Health.Original,"缺少与弹窗名称相符的配置。");
+  bool rebuild=parts[1]!=UIBack.Stock&&parts[1]!=UIBack.Enhanced;
+  Store validated=null;
   if(parts[1]==UIBack.Enhanced){
    Rules.Ok(files.TryGetValue("components/"+Ui,out control)&&Rules.Sha(control)==UIBack.Enhanced,"控制中心文件与已核对的版本不一致。");
-  }else if(!personalized)Rules.Ok(!files.ContainsKey("components/"+Ui),"存在清单外的控制中心文件。");
+  }else if(!rebuild)Rules.Ok(!files.ContainsKey("components/"+Ui),"存在清单外的控制中心文件。");
   if(parts[0]!=Health.Original){
    Rules.Ok(files.TryGetValue("components/base.dll",out baseline),"缺少耳机基础组件。");
-   var validated=Store.FromBase(baseline);BasePod=validated.BasePod;
+   validated=Store.FromBase(baseline);BasePod=validated.BasePod;
    foreach(var pair in files.Where(e=>e.Key.StartsWith("profiles/",StringComparison.Ordinal))){
     var profile=Profile.Load(pair.Value);
     Rules.Ok(profile.Gif!=null&&pair.Key=="profiles/"+profile.Pod.Id+".buds","扩展编号或素材不完整。");
@@ -75,25 +75,28 @@ internal sealed class Snapshot {
    Rules.Ok(files.TryGetValue("components/"+Lib,out recorded)&&Rules.Sha(recorded)==parts[0],"快连组件校验失败。");
    if(!component.SequenceEqual(recorded)&&!validated.StockBase)component=validated.Rebuild(profiles.Select(p=>p.Pod),false);
    Rules.Ok(component.SequenceEqual(recorded),"快连组件与基础适配及扩展配置不一致。");
-   if(personalized){
-    control=PopupTitle.Build(Manager.Folder,validated,profiles.Select(x=>x.Pod));
-    byte[] uiCheck;
-    Rules.Ok(Rules.Sha(control)==parts[1]&&files.TryGetValue("components/"+Ui,out uiCheck)&&control.SequenceEqual(uiCheck),"控制中心与自定义耳机名称不一致。");
-   }
    if(BasePod==null)Rules.Ok(!files.Keys.Any(k=>k.StartsWith(PicRoot)),"备份含无关素材。");
    else foreach(var n in Pictures){
     byte[] picture;
     Rules.Ok(files.TryGetValue(PicRoot+n,out picture),"备份缺少 耳机素材 "+n+"，请从原配置重新导出。");
     Picture.ValidateGif(picture);pics.Add(n,picture);
    }
-  }else{
+  }
+  if(rebuild){
+   byte[] recordedUI;
+   control=PopupTitle.Identify(Manager.Folder,validated,profiles.Select(x=>x.Pod),parts[1],out camera,out personalized);
+   Rules.Ok(control!=null&&files.TryGetValue("components/"+Ui,out recordedUI)&&control.SequenceEqual(recordedUI),"无法复现控制中心设置，请检查耳机名称和摄像头提示配置。");
+  }
+  if(parts[0]==Health.Original){
    Rules.Ok(control!=null&&files.Keys.All(k=>k=="checksums.txt"||k=="version.txt"||k=="components/"+Ui),"备份中没有可恢复的适配，或包含未声明的项目。");
   }
  }
  internal string Description(){
   var title=BasePod!=null?BasePod.Label+"   ·   基础适配":profiles.Count>0?"耳机弹窗配置":"仅包含控制中心配置";
   if(profiles.Count>0)title+="\n"+String.Join("\n",profiles.Select(p=>p.Pod.Label));
-  if(control!=null)title+=personalized?"\n控制中心  自定义弹窗名称":"\n控制中心  自动打开详情页";
+  if(personalized)title+="\n控制中心  自定义弹窗名称";
+  if(camera)title+="\n隐藏摄像头状态弹窗（异常 3），包括真正禁用摄像头时的同类提示。";
+  if(control!=null&&!camera&&!personalized)title+="\n控制中心  自动打开详情页";
   return title;
  }
 }
@@ -199,6 +202,7 @@ internal sealed class SnapshotPlan {
   Rules.Ok(folder==Manager.Folder,"安装目录不一致。");Manager.RequireVersion();Rules.NeedExit();
 #endif
   Rules.Ok(!Identical,"当前状态与备份一致。");
+  if(snap.camera)CameraFilter.CheckWrapper();
   if(NeedsBackup){
    Rules.Ok(!String.IsNullOrEmpty(preserved),"请先备份当前修改。");
    var keep=Snapshot.Open(preserved);

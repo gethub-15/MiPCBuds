@@ -65,9 +65,13 @@ internal static class Releases {
 }
 internal partial class Studio {
  bool checking,installing,closed,checkFailed;
+ const string NetworkHint="检查更新失败。请更换网络环境或开启魔法，确认能访问 GitHub 后重试。";
+ bool networkDismissed;
  Releases.Result latest;
  string checkMessage="启动时自动检查 GitHub 正式发布。";
  void InitUpdates(){
+  Bind("RetryNetwork",CheckOnline);
+  Bind("DismissNetwork",()=>{networkDismissed=true;Visible("NetworkNotice",false);});
   Bind("Repo",()=>ShowPage("RepoPanel"));Bind("StayLocal",LeaveFlow);
   Bind("BrowseRepo",()=>Browse(Releases.Repo));
   Bind("Updates",()=>{UpdateLabels();ShowPage("NetworkPanel");});
@@ -93,30 +97,38 @@ internal partial class Studio {
   }catch{Notice("未能打开浏览器",url);}
  }
 #if TEST
- internal void CheckUpdateState(bool failed,Releases.Result value){checkFailed=failed;latest=value;UpdateLabels();}
+ internal void CheckUpdateState(bool failed,Releases.Result value){
+  checkFailed=failed;latest=value;networkDismissed=false;checkMessage=failed?"系统网络 · 连接超时。":"启动时自动检查 GitHub 正式发布。";UpdateLabels();
+ }
 #endif
  void UpdateLabels(){
   bool newer=latest!=null&&latest.Newer;
-  Label("UpdateLabel").Text=checking?"检查中…":installing?"下载中…":newer?"发现新版":"检查更新";
-  Label("VersionText").Text=newer?"v1.2  ↑ 更新":"v1.2";
+  bool failed=checkFailed&&!checking;
+  Label("NetworkAdvice").Text=NetworkHint;
+  Visible("NetworkNotice",failed&&!networkDismissed);
+  Btn("Updates").ToolTip=failed?NetworkHint:"检查正式版更新";
+  Label("UpdateLabel").Text=checking?"检查中…":installing?"下载中…":newer?"发现新版":failed?"检查失败":"检查更新";
+  Label("VersionText").Text=newer?"v1.3  ↑ 更新":"v1.3";
   Get<Border>("VersionChip").Background=Ink(newer?"#D2F7E9":"#E6ECFA");
   Get<Border>("VersionChip").ToolTip=newer?"更新至 "+latest.label:"检查正式版本";
-  Label("OnlineState").Text="MiBuds Studio v1.2   ·   GitHub Releases";
-  Label("OnlineDetail").Text=checkMessage;
+  Label("OnlineState").Text="MiBuds Studio v1.3   ·   GitHub Releases";
+  Label("OnlineDetail").Text=failed?NetworkHint+"\n"+checkMessage:checkMessage;
+  Label("OnlineDetail").Foreground=Ink(failed?"#914507":"#516480");
   Label("InstallPath").Text="当前程序位置\n"+Releases.ProgramPath+"\n\n自动更新会直接替换此文件并重启助手。手动更新时请先退出助手，将新程序保存到同一位置并替换原文件。";
   Btn("CheckOnce").Content=checking?"正在检测更新…":installing?"正在下载更新…":newer?"立即更新":checkFailed?"重新检测更新":latest==null?"检测更新":"再次检测更新";
   Btn("CheckOnce").IsEnabled=!checking&&!installing;
  }
- async void CheckOnline(){
-  if(checking||installing)return;checking=true;checkMessage="正在检查最新正式版…";UpdateLabels();
+ async void CheckOnline(){await CheckOnlineAsync(()=>ReleaseLookup.UsesProxy(),ReleaseLookup.Query);}
+ internal async Task CheckOnlineAsync(Func<bool> proxy,Func<string,bool,Task<ReleaseLookup.Reply>> query){
+  if(checking||installing)return;checking=true;networkDismissed=false;checkMessage="正在检查最新正式版…";UpdateLabels();
   try{
    var status=new Progress<string>(message=>{if(checking&&!closed){checkMessage=message;UpdateLabels();}});
-   checkFailed=false;latest=await Task.Run(()=>ReleaseLookup.Check(ReleaseLookup.Query,ReleaseLookup.UsesProxy(),s=>((IProgress<string>)status).Report(s)));
+   checkFailed=false;latest=await Task.Run(()=>ReleaseLookup.Check(query,proxy(),s=>((IProgress<string>)status).Report(s)));
    checkMessage=(latest.Newer?"发现正式版 "+latest.label+"，可直接更新。":
     latest.version==Releases.Current?"当前已是最新正式版。":"最新正式版为 "+latest.label+"，本机版本较新。")+
     "\n"+(latest.detail??"来源为 "+latest.route+"。");
   }catch(Exception e){
-   latest=null;checkFailed=true;checkMessage="暂时无法确认最新正式版。\n"+e.Message;
+   latest=null;checkFailed=true;checkMessage=e.Message;
   }finally{checking=false;if(!closed)UpdateLabels();}
  }
  async void InstallUpdate(){

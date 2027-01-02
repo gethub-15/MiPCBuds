@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 internal partial class Studio {
  internal static string RestoreText(string saved){
   return (saved==null?"本次没有保存备份。若没有之前的完整 ZIP，将无法用助手恢复当前适配。":"完整备份已保存并校验。\n"+saved)+
-   "\n\n恢复后，自定义弹窗和已添加的扩展型号将停用。管家目录中的弹窗图片和原厂组件副本会保留，恢复后可查看或删除。";
+   "\n\n恢复后，自定义弹窗和已添加的扩展型号将停用，摄像头状态提示也将恢复原厂行为。管家目录中的弹窗图片和原厂组件副本会保留，恢复后可查看或删除。";
  }
  static TextBlock DialogText(string value,double size,string color,bool bold){
   return new TextBlock{Text=value,FontSize=size,TextWrapping=TextWrapping.Wrap,Foreground=Ink(color),

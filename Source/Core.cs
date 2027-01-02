@@ -18,7 +18,7 @@ using Windows.Devices.Bluetooth.Advertisement;
 using Windows.Storage.Streams;
 using Dict=System.Collections.Generic.Dictionary<string,object>;
 [assembly:AssemblyTitle("MiBuds Studio")]
-[assembly:AssemblyVersion("1.2.0.0")]
+[assembly:AssemblyVersion("1.3.0.0")]
 class Pod {
  public string Id,Name;
  public string Number {get;set;} public string Title {get{return Name;}} public string Code {get{return Id;}}

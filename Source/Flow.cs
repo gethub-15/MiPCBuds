@@ -132,9 +132,9 @@ internal partial class Studio {
  void ShowPage(string target){
   if(page=="SnapshotPanel"&&target!=page)ClearInspection();
   CloseList();page=target;PlaceLinks(Get<ScrollViewer>("Scroll").ActualWidth);Visible("Home",page=="");Visible("Flow",page!="");
-  foreach(string item in new[]{"Tutorial","Prep","Live","Results","Review","NetworkPanel","HealthPanel","BackupPanel","SharePanel","RepoPanel","SnapshotPanel","LocationsPanel"})Visible(item,page==item);
+  foreach(string item in new[]{"Tutorial","Prep","Live","Results","Review","NetworkPanel","CameraPanel","HealthPanel","BackupPanel","SharePanel","RepoPanel","SnapshotPanel","LocationsPanel"})Visible(item,page==item);
   Visible("FlowBar",page!="Live");Label("Section").Text=page=="Tutorial"?"使用引导":page=="Review"?"添加与管理":"开盖识别";
-  if(page.EndsWith("Panel"))Label("Section").Text=page=="RepoPanel"||page=="NetworkPanel"?"GitHub":page=="SharePanel"?"导出配置":page=="SnapshotPanel"?(viewOnly?"型号管理":"导入配置"):page=="LocationsPanel"?"素材和原厂副本":"管家与恢复";
+  if(page.EndsWith("Panel"))Label("Section").Text=page=="RepoPanel"||page=="NetworkPanel"?"GitHub":page=="SharePanel"?"导出配置":page=="SnapshotPanel"?(viewOnly?"型号管理":"导入配置"):page=="LocationsPanel"?"素材和原厂副本":page=="CameraPanel"?"伪装版管家":"管家与恢复";
   var scroll=Get<ScrollViewer>("Scroll");FlowSize(scroll.ActualWidth,scroll.ActualHeight);
 
   Keyboard.ClearFocus();
@@ -149,7 +149,7 @@ internal partial class Studio {
   Prepare(model.Text.Trim());
  }
  void Prepare(string name){
-  PrepModel.Text=name;Label("PrepError").Text="";ShowPage("Prep");
+  RefreshConnectionSettings();PrepModel.Text=name;Label("PrepError").Text="";ShowPage("Prep");
   if(name.Length==0)PrepModel.Focus();
  }
  void Begin(){
@@ -220,6 +220,8 @@ internal partial class Studio {
   var list=hits.Select(h=>new Candidate(h)).ToList();
   Hits.ItemsSource=list;Hits.SelectedIndex=-1;UpdateCandidate();
   bool found=list.Count>0;
+  if(!found)RefreshConnectionSettings();
+  Visible("ResultSettings",!found&&hasConnectionWarning);
   Visible("Accept",found);Visible("Hits",found);
   Label("ResultTitle").Text=found?"找到 "+list.Count+" 个候选设备":"未发现可添加的耳机";
   int ready=list.Count(c=>c.entry!=null&&c.entry.HasPopup);

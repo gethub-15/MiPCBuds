@@ -16,7 +16,7 @@ internal static class ReleaseLookup {
   using(var h=new HttpClientHandler{UseProxy=system,UseCookies=false,UseDefaultCredentials=false,AllowAutoRedirect=false})
   using(var http=new HttpClient(h)){
    http.Timeout=TimeSpan.FromSeconds(7);
-   http.DefaultRequestHeaders.UserAgent.ParseAdd("MiBudsStudio/1.2");
+   http.DefaultRequestHeaders.UserAgent.ParseAdd("MiBudsStudio/1.3");
    using(var response=await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false)){
     return new Reply{code=(int)response.StatusCode,location=response.Headers.Location==null?null:response.Headers.Location.ToString()};
    }

@@ -130,6 +130,144 @@ class Check {
    Console.WriteLine("PASS BLE frames / manager log / ID lookup / no name / typo / keep existing / WAV");
   }finally{if(File.Exists(path))File.Delete(path);}
  }
+ static void FinishTask(Task task){
+  var timer=System.Diagnostics.Stopwatch.StartNew();
+  while(!task.IsCompleted&&timer.ElapsedMilliseconds<5000){Pump();Thread.Sleep(5);}
+  Assert(task.IsCompleted,"update timeout");task.GetAwaiter().GetResult();Pump();
+ }
+ static void TestSettings(Studio s){
+  Console.WriteLine("Startup: "+s.Get<TextBlock>("HealthConnectionTitle").Text);
+  Assert(ConnectionSettings.Decode(0)==false&&ConnectionSettings.Decode(1)==true,"DWORD switch");
+  Assert(ConnectionSettings.Decode(null)==null&&ConnectionSettings.Decode("0")==null&&ConnectionSettings.Decode(2)==null,"unknown switch");
+  var options=new bool?[]{true,false,null};
+  foreach(var off in options)foreach(var mode in options)
+   foreach(var supply in new[]{PowerLineStatus.Online,PowerLineStatus.Offline,PowerLineStatus.Unknown}){
+    var state=new ConnectionSettings(off,mode,supply);
+    s.RenderConnectionSettings(state);
+    Assert(state.Warning==(off!=false||mode!=false),"severity");
+    Assert(state.Title.Contains("耳机快连"+(off==true?"已关闭":off==false?"已开启":"未确认")),"twsoff polarity");
+    Assert(state.Title.Contains("互联节能模式"+(mode==true?"已开启":mode==false?"已关闭":"未确认")),"power switch");
+    Assert(state.Advice.Contains(mode==true?"建议关闭":mode==false?"延长续航":"请核对"),"mode guidance");
+    Assert(off!=true||state.Advice.Contains("请开启「耳机快连」"),"disabled fast connect");
+    Assert((s.Get<TextBlock>("PrepSettings").Visibility==Visibility.Visible)==state.Warning,"scan help");
+    Assert(s.Get<TextBlock>("HealthConnectionTitle").Text==state.Title,"health state");
+   }
+  var ac=new ConnectionSettings(false,true,PowerLineStatus.Online);
+  var dc=new ConnectionSettings(false,true,PowerLineStatus.Offline);
+  s.RenderConnectionSettings(ac);
+  Assert(ac.Advice.Contains("拔掉电源后"),"AC warning");
+  s.Get<Button>("DismissConnection").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  s.RenderConnectionSettings(ac);
+  Assert(s.Get<Border>("ConnectionNotice").Visibility==Visibility.Collapsed,"remember dismissal");
+  s.RenderConnectionSettings(dc);
+  Assert(s.Get<Border>("ConnectionNotice").Visibility==Visibility.Visible&&dc.Advice.Contains("或接通电源"),"restore on power change");
+  Assert(s.Get<Border>("QuickChip").Background.ToString()!=s.Get<Border>("SavingChip").Background.ToString()&&s.Get<Border>("SavingChip").Background.ToString()!=s.Get<Border>("PowerChip").Background.ToString(),"independent status colors");
+  Layout(s,994,798,1,"battery");
+  Layout(s,890,820,1,"camera-medium");
+  s.RenderConnectionSettings(new ConnectionSettings(true,true,PowerLineStatus.Offline));
+  int attempts=0;
+  FinishTask(s.CheckOnlineAsync(()=>true,(url,proxy)=>{attempts++;throw new TaskCanceledException();}));
+  Assert(attempts==2&&s.Get<Border>("NetworkNotice").Visibility==Visibility.Visible,"network banner after retries");
+  Assert(s.Get<TextBlock>("OnlineDetail").Text.Contains("开启魔法")&&s.Get<TextBlock>("OnlineDetail").Text.Contains("连接超时"),"update help");
+  Layout(s,970,800,1,"both-disabled-network");
+  Layout(s,396,686,1,"settings-narrow");
+  s.Get<Button>("DismissNetwork").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  Assert(s.Get<Border>("NetworkNotice").Visibility==Visibility.Collapsed,"dismiss failure");
+  s.Get<Button>("Updates").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  Layout(s,970,770,1,"github-failure");
+  FinishTask(s.CheckOnlineAsync(()=>false,(url,proxy)=>Task.FromResult(new ReleaseLookup.Reply{code=302,location="/gethub-15/MiPCBuds/releases/tag/v1.3"})));
+  Assert(s.Get<TextBlock>("OnlineDetail").Text.Contains("最新正式版")&&!s.Get<TextBlock>("OnlineDetail").Text.Contains("魔法"),"successful retry");
+  s.Get<Button>("Offline").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  s.CheckUpdateState(false,null);
+  s.RenderConnectionSettings(null);
+  Assert(s.Get<Border>("ConnectionNotice").Visibility==Visibility.Collapsed,"unsupported");
+  s.Reload(false);
+  Console.WriteLine("PASS 27 settings states / dismiss / power transition / timeout and retry");
+ }
+ static void TestCamera(){
+  var empty=new string[0];
+  var start="2027-01-02 13:08:13.8570 [1] INFO App-OnLaunched, createdNew: True ";
+  var begin="2027-01-02 13:08:17,665 INFO 101 MultiCamera.cpp 695: [multicamera] GetlocalCamera begin";
+  var success="2027-01-02 13:08:17.7310 [1] DEBUG SynergyUIService-MiSmartShareClrWrapper.ICameraCooperationWrapperUI.OnAddLocalCamera, OnAddLocalCamera:devicename:XiaoMi WebCam ";
+  var fail="2027-01-02 13:08:17.7310 [1] DEBUG SynergyUIService-MiSmartShareClrWrapper.ICameraCooperationWrapperUI.ExceptionCallback, ExceptionCallback: kLOCAL_CAMERA_DISABLED";
+  var other=fail.Replace("kLOCAL_CAMERA_DISABLED","kPERMISSION_PROMPT");
+  var zero="2027-01-02 13:08:17,731 INFO 101 MultiCamera.cpp 75: [multicamera] GetLocalCameraResolution size:0";
+  var native="2027-01-02 13:08:17,722 INFO 101 [multicamera] OnException, exception_id: 3";
+  var failed=CameraReport.Parse(new[]{start,other,fail},empty,new[]{begin,zero});
+  var passed=CameraReport.Parse(new[]{start,success,other},empty,new[]{begin,zero});
+  Assert(failed.outcome==CameraReport.Outcome.Disabled&&passed.outcome==CameraReport.Outcome.Passed&&passed.device=="XiaoMi WebCam","camera events");
+  Assert(CameraReport.Parse(new[]{start},new[]{native},new[]{begin}).outcome==CameraReport.Outcome.Disabled,"native error 3");
+  Assert(CameraReport.Parse(new[]{start},empty,new[]{begin,zero,native+"0"}).outcome==CameraReport.Outcome.Unknown,"zero size and error 30");
+  Assert(CameraReport.Parse(new[]{start,fail,start.Replace("13:08","13:09")},new[]{native},empty).outcome==CameraReport.Outcome.Unknown,"old launch");
+  Assert(CameraReport.Parse(new[]{start,fail},empty,new[]{begin.Replace("13:08","13:09")}).outcome==CameraReport.Outcome.Unknown,"new scan");
+  Assert(CameraReport.Parse(new[]{fail},empty,empty).outcome==CameraReport.Outcome.Unknown,"no launch");
+  CameraFilter.CheckWrapper();
+  string dir=Path.GetFullPath(Path.Combine("QA","sandbox","camera-"+Guid.NewGuid().ToString("N")));
+  Directory.CreateDirectory(Path.Combine(dir,"Assets","earphone"));
+  string ui=Path.Combine(dir,Snapshot.Ui),lib=Path.Combine(dir,Snapshot.Lib);
+  File.WriteAllBytes(ui,PopupTitle.Stock(Manager.Folder));
+  File.WriteAllBytes(lib,new Store(Manager.Folder).baseline);
+  var initial=new Health(dir);
+  Assert(initial.stock,"stock camera fixture");
+  var window=new Studio();
+  window.Get<Button>("CameraEntry").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  Console.WriteLine("Camera local: "+window.Get<TextBlock>("CameraVerdict").Text+" "+window.Get<TextBlock>("CameraReason").Text);
+  Layout(window,994,798,1,"camera-local");
+  window.RenderCamera(failed,initial);
+  Layout(window,994,798,1,"camera-failed");
+  Assert(window.Get<Button>("FixCamera").IsEnabled&&!window.Get<Button>("UndoCamera").IsEnabled,"fix available");
+  window.RenderCamera(new CameraReport(),initial);
+  Assert(!window.Get<Button>("FixCamera").IsEnabled,"unconfirmed no patch");
+  window.RenderCamera(passed,initial);
+  Assert(!window.Get<Button>("FixCamera").IsEnabled,"passed no patch");
+  PopupTitle.SimulateFailure=true;
+  bool rolled=false;
+  try{PopupTitle.SetCamera(dir,initial.identity,true);}catch(IOException){rolled=true;}finally{PopupTitle.SimulateFailure=false;}
+  Assert(rolled&&new Health(dir).stock,"camera rollback");
+  PopupTitle.SetCamera(dir,initial.identity,true);
+  var muted=new Health(dir);
+  Rules.Check(lib,Health.Original);Rules.Check(ui+PopupTitle.Suffix,UIBack.Stock);
+  Assert(muted.camera&&!muted.aliases&&muted.ready,"camera only");
+  window.RenderCamera(failed,muted);
+  Assert(!window.Get<Button>("FixCamera").IsEnabled&&window.Get<Button>("UndoCamera").IsEnabled,"undo available");
+  Layout(window,994,798,1,"camera-muted");
+  Layout(window,396,740,1,"camera-narrow");
+  var cameraOnly=Snapshot.Open(muted.Backup(Path.Combine(dir,"camera.zip")));
+  Assert(cameraOnly.camera&&cameraOnly.component==null&&new SnapshotPlan(dir,cameraOnly).Identical,"camera only archive");
+  PopupTitle.SetCamera(dir,muted.identity,false);
+  Rules.Check(ui,UIBack.Stock);
+  new SnapshotPlan(dir,cameraOnly).Apply(null);
+  var gifs=Snapshot.Pictures.Select(n=>File.ReadAllBytes(Path.Combine("Source","Demo",n))).ToArray();
+  var pod=new Pod("01010605","自定义耳机");
+  new Store(dir).Add(pod,gifs);
+  var both=new Health(dir);
+  Assert(both.camera&&both.aliases&&both.ready,"aliases retain camera");
+  Assert(PopupTitle.Matches(dir,both.data,both.identity.Split(':')[1]),"combined title verification");
+  var archive=Snapshot.Open(both.Backup(Path.Combine(dir,"both.zip")));
+  Assert(archive.camera&&archive.personalized&&new SnapshotPlan(dir,archive).Identical,"archive both");
+  window.folder=dir;
+  window.Get<Button>("Refresh").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  Assert(window.Get<TextBlock>("HealthCameraMode").Text.Contains("已隐藏")&&window.Get<Button>("RestoreStock").IsEnabled,"health camera");
+  Layout(window,994,875,1,"camera-health");
+  PopupTitle.SetCamera(dir,both.identity,false);
+  Rules.Check(lib,both.identity.Split(':')[0]);
+  var titles=new Health(dir);
+  Assert(titles.aliases&&!titles.camera&&titles.ready,"camera undo preserves aliases");
+  PopupTitle.SetCamera(dir,titles.identity,true);
+  Assert(new Health(dir).identity==both.identity,"deterministic combined UI");
+  new Store(dir).Remove(null);Assert(new Health(dir).identity==muted.identity,"remove preserves filter");
+  new Health(dir).Restore();
+  Assert(new Health(dir).stock,"camera full restore");
+  new SnapshotPlan(dir,archive).Apply(null);
+  var back=new Health(dir);Assert(back.camera&&back.aliases&&back.identity==both.identity,"combined reimport");
+  back.Restore();
+  Rules.Check(ui,UIBack.Stock);Rules.Check(lib,Health.Original);
+  var broken=File.ReadAllBytes(ui);broken[400]^=1;File.WriteAllBytes(ui,broken);
+  Assert(!new Health(dir).ready&&!new Health(dir).stock,"unknown changes");
+  bool stopped=false;try{PopupTitle.SetCamera(dir,initial.identity,true);}catch(InvalidOperationException){stopped=true;}
+  Assert(stopped&&broken.SequenceEqual(File.ReadAllBytes(ui)),"unknown UI refused");
+  Console.WriteLine("PASS camera evidence / stock / combined / rollback / undo / backup / restore / unknown UI");
+ }
  [STAThread]static int Main(string[] args){
   EmbeddedLibrary.Init();
   try{
@@ -179,11 +317,14 @@ class Check {
     foreach(var h in replay)Console.WriteLine("ID "+h.id+" post="+h.post+" pre="+h.pre+" manager="+h.managerPost+" match="+(ModelEntry.ForId(h.id)==null?"unknown":ModelEntry.ForId(h.id).Title));
     return replay.Count==0?1:0;
    }
+   if(args.Length==0||args[0]=="camera"){TestCamera();if(args.Length!=0)return 0;}
+   if(args.Length>0&&args[0]=="settings"){var window=new Studio();TestSettings(window);Layout(window,994,798,1,"home");return 0;}
    if(args.Length>0&&args[0]=="scan"){TestScanner();return 0;}
    TestScanner();
    var s=new Studio();
-   Assert(s.win.Title=="MiBuds Studio v1.2"&&Releases.Current==new Version(1,2,0,0),"assembly branding");
-   Assert(!Releases.ParseTag("MiBudsStudio-v1.2").Newer,"same release");
+   Assert(s.win.Title=="MiBuds Studio v1.3"&&Releases.Current==new Version(1,3,0,0),"assembly branding");
+   Assert(!Releases.ParseTag("MiBudsStudio-v1.3").Newer,"same release");
+   TestSettings(s);
    s.ShowManagerVersion("未安装");Layout(s,440,650,1,"missing");
    Assert(s.Get<Border>("ManagerBadge").Background.ToString()=="#FFD54B58","missing");
    s.ShowManagerVersion("6.0.0.0");Layout(s,970,770,1,"mismatch");
@@ -210,8 +351,8 @@ class Check {
    s.Get<Button>("Updates").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
    Layout(s,970,770,1,"updates");
    s.CheckUpdateState(true,null);Assert((string)s.Get<Button>("CheckOnce").Content=="重新检测更新","retry");
-   s.CheckUpdateState(false,Releases.ParseTag("v1.3"));Assert((string)s.Get<Button>("CheckOnce").Content=="立即更新","new");
-   s.CheckUpdateState(false,Releases.ParseTag("v1.2"));Assert((string)s.Get<Button>("CheckOnce").Content=="再次检测更新","same");
+   s.CheckUpdateState(false,Releases.ParseTag("v1.4"));Assert((string)s.Get<Button>("CheckOnce").Content=="立即更新","new");
+   s.CheckUpdateState(false,Releases.ParseTag("v1.3"));Assert((string)s.Get<Button>("CheckOnce").Content=="再次检测更新","same");
    s.CheckUpdateState(false,null);
    s.Get<Button>("Offline").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
    s.Query.Text="小 米";
@@ -433,18 +574,18 @@ class Check {
    var routes=new List<string>();
    var rel=ReleaseLookup.Check((url,proxy)=>{
     routes.Add(url);
-    return Task.FromResult(proxy?new ReleaseLookup.Reply{code=403}:new ReleaseLookup.Reply{code=302,location="/gethub-15/MiPCBuds/releases/tag/v1.3"});
+    return Task.FromResult(proxy?new ReleaseLookup.Reply{code=403}:new ReleaseLookup.Reply{code=302,location="/gethub-15/MiPCBuds/releases/tag/v1.4"});
    },true,t=>{}).GetAwaiter().GetResult();
    Assert(rel.Newer&&rel.route.Contains("直连")&&routes.Count==2&&routes.All(url=>url==ReleaseLookup.Web),"Release page only");
    var pkg=ReleaseLookup.Package(rel,url=>{
     routes.Add(url);
-    return Task.FromResult(url.EndsWith(".sha256")?System.Text.Encoding.ASCII.GetBytes(Rules.Sha(samples[0])+"  MiBudsStudio-v1.3.exe\r\n"):samples[0]);
+    return Task.FromResult(url.EndsWith(".sha256")?System.Text.Encoding.ASCII.GetBytes(Rules.Sha(samples[0])+"  MiBudsStudio-v1.4.exe\r\n"):samples[0]);
    }).GetAwaiter().GetResult();
-   Assert(pkg==samples[0]&&routes[2]==routes[3]+".sha256"&&routes[3]==Releases.Repo+"/releases/download/v1.3/MiBudsStudio-v1.3.exe","pinned direct download");
+   Assert(pkg==samples[0]&&routes[2]==routes[3]+".sha256"&&routes[3]==Releases.Repo+"/releases/download/v1.4/MiBudsStudio-v1.4.exe","pinned direct download");
    var pagePackage=ReleaseLookup.Package(rel,url=>{
     if(url.EndsWith(".sha256"))throw new FileNotFoundException();
     if(url.Contains("/expanded_assets/"))return Task.FromResult(System.Text.Encoding.UTF8.GetBytes(
-      "<li><a href=\"/gethub-15/MiPCBuds/releases/download/v1.3/MiBudsStudio-v1.3.exe\">exe</a><span>sha256:"+Rules.Sha(samples[0])+"</span></li>"));
+      "<li><a href=\"/gethub-15/MiPCBuds/releases/download/v1.4/MiBudsStudio-v1.4.exe\">exe</a><span>sha256:"+Rules.Sha(samples[0])+"</span></li>"));
     return Task.FromResult(samples[0]);
    }).GetAwaiter().GetResult();
    Assert(pagePackage==samples[0],"Release attachment without separate checksum");

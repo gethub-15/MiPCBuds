@@ -101,7 +101,7 @@ internal sealed class Health {
  }
  internal Store data;
  internal string state,identity;
- internal bool ready,stock;
+ internal bool ready,stock,camera,aliases,legacyUi;
  static readonly string[] names={"find.gif","reset.gif","linking.gif","linkon.gif"};
  internal Health(string folder){
   root=folder;
@@ -114,13 +114,14 @@ internal sealed class Health {
     changes.Add(new Part{file=lib,bak=lib+".RB3-original.bak",hash=live,target=Original});
    }
    if(currentUI!=UIBack.Stock){
-    Rules.Ok(currentUI==UIBack.Enhanced||PopupTitle.Matches(root,data,currentUI),"控制中心存在未知改动，已停止自动恢复。");
+    legacyUi=currentUI==UIBack.Enhanced;
+    Rules.Ok(legacyUi||PopupTitle.Identify(root,data,data==null?new List<Pod>():data.pods,currentUI,out camera,out aliases)!=null,"控制中心存在未知改动，已停止自动恢复。");
     changes.Add(new Part{file=ui,bak=ui+".RB3-UI-original.bak",hash=currentUI,target=UIBack.Stock});
    }
    stock=changes.Count==0;
    if(stock){state="两个组件都与已核对的原厂文件一致，无需恢复。";return;}
    state=(data==null?"":"已启用耳机弹窗，包含 "+data.pods.Count+" 个扩展型号。")+
-     (currentUI==UIBack.Enhanced?"控制中心已修改。":currentUI!=UIBack.Stock?"已启用弹窗自定义名称。":"");
+     (legacyUi?"控制中心已修改。":aliases?"已启用弹窗自定义名称。":"")+(camera?"已隐藏摄像头状态弹窗（异常 3）。":"");
    foreach(var item in changes)item.Check();
    state+="原厂备份的哈希和签名已通过校验。";
    ready=true;

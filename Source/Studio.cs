@@ -15,9 +15,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly:AssemblyInformationalVersion("1.2")]
+[assembly:AssemblyInformationalVersion("1.3")]
 [assembly:AssemblyProduct("MiBuds Studio")]
-[assembly:AssemblyFileVersion("1.2.0.0")]
+[assembly:AssemblyFileVersion("1.3.0.0")]
 
 internal partial class Studio {
 #if TEST
@@ -67,7 +67,7 @@ internal partial class Studio {
   Bind("DismissApplied",DismissApplied);
   Bind("Scan",Scan);Bind("Refresh",HealthView);
   Bind("Apply",ReviewAdd);Bind("Remove",()=>Change(2));Bind("Clear",()=>Change(3));Bind("Undo",UndoUI);
-  InitFlow();InitExtras();InitEditor();
+  InitFlow();InitExtras();InitEditor();InitConnectionSettings();
   pods.SelectionChanged+=(s,e)=>Buttons();
   clock.Tick+=(s,e)=>UpdateScan();
   win.Closed+=(s,e)=>{clock.Stop();if(det!=null)det.Dispose();};
@@ -96,10 +96,14 @@ internal partial class Studio {
  }
  internal void Arrange(double width,double height){
   FlowSize(width,height);
-  bool single=width<749, tight=height<745, small=width<548;
+  bool single=width<749, tight=height<745||(Shown("ConnectionNotice")&&height<850), small=width<548;
+  var settingsPath=Label("ConnectionPath");
+  Grid.SetRow(settingsPath,width>=860?0:2);
+  settingsPath.HorizontalAlignment=width>=860?HorizontalAlignment.Right:HorizontalAlignment.Left;
   var page=Get<Grid>("Page");
   double edge=small?14:width<820?18:26;
-  bool medium=height<822;
+  bool compact=!single&&Shown("ConnectionNotice")&&height<850;
+  bool medium=height<822||compact;
   page.Margin=new Thickness(edge,medium?12:20,edge,medium?7:12);
   Get<Grid>("Header").Margin=new Thickness(0,0,0,medium?12:19);
   PlaceLinks(width);
@@ -110,7 +114,13 @@ internal partial class Studio {
   info.Margin=single?new Thickness(0,0,0,gap):new Thickness(0,0,gap,0);
   int pad=small?14:width<820?17:22;
   info.Padding=assets.Padding=new Thickness(pad,tight?14:19,pad,tight?14:21);
-  foreach(var t in tiles)if(t!=null)t.img.Height=tight?89:113;
+  if(compact){
+   var steps=Get<Border>("Steps");
+   steps.Margin=new Thickness(0,0,0,10);
+   steps.Padding=new Thickness(13,6,13,6);
+   info.Padding=assets.Padding=new Thickness(pad,12,pad,12);
+  }
+  foreach(var t in tiles)if(t!=null)t.img.Height=compact?82:tight?89:113;
   var lib=Get<Border>("Library");lib.Margin=new Thickness(0,gap,0,0);
   lib.Padding=new Thickness(pad,medium?8:13,pad,medium?8:14);
   var actions=Get<StackPanel>("Actions");
@@ -121,7 +131,7 @@ internal partial class Studio {
   tools.HorizontalAlignment=wrapTools?HorizontalAlignment.Left:HorizontalAlignment.Right;
   var area=Get<Grid>("Collection");
   area.MinHeight=medium?46:62;
-  area.MaxHeight=single?185:Math.Max(area.MinHeight,Math.Min(420,height-(tight?610:674)));
+  area.MaxHeight=single?185:Math.Max(area.MinHeight,Math.Min(420,height-(tight?610:674)-(Shown("ConnectionNotice")?62:0)));
   ResultsList.Height=tight?136:178;
   Get<Viewbox>("Welcome").Height=tight?96:129;
   Get<Border>("Formats").Padding=new Thickness(width<400?5:10,4,width<400?5:10,4);
@@ -142,7 +152,7 @@ internal partial class Studio {
   Label("Count").Text="共 "+pods.Items.Count+" 项  ·  已选 "+pods.SelectedItems.Count+" 项";
  }
  internal void ShowManagerVersion(string value){
-  detected=value;Label("ManagerNumber").Text=detected;
+  detected=value;RefreshConnectionSettings();Label("ManagerNumber").Text=detected;
   bool match=value==Manager.Target,missing=value=="未安装";
   var badge=Get<Border>("ManagerBadge");
   badge.Background=Ink(match?"#07976F":missing?"#D54B58":"#CF760D");
