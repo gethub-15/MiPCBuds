@@ -42,6 +42,25 @@
  <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource Btn}">
   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#40516D"/><Setter Property="Padding" Value="9,5"/><Setter Property="FontSize" Value="13"/>
  </Style>
+ <Style x:Key="FieldAction" TargetType="Button">
+  <Setter Property="Foreground" Value="#4166DC"/>
+  <Setter Property="Background" Value="Transparent"/>
+  <Setter Property="Width" Value="33"/>
+  <Setter Property="MinHeight" Value="27"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="Button">
+    <Border Background="Transparent">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+   </ControlTemplate>
+  </Setter.Value></Setter>
+  <Style.Triggers>
+   <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#1B44BE"/></Trigger>
+   <Trigger Property="IsPressed" Value="True"><Setter Property="Foreground" Value="#153389"/></Trigger>
+   <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".47"/></Trigger>
+  </Style.Triggers>
+ </Style>
  <Style x:Key="Field" TargetType="Border">
   <Setter Property="Background" Value="#FBFCFF"/><Setter Property="BorderBrush" Value="#D7DEEC"/><Setter Property="BorderThickness" Value="1"/>
   <Setter Property="CornerRadius" Value="8"/><Setter Property="MinHeight" Value="40"/><Setter Property="Padding" Value="11,0,5,0"/>
@@ -102,27 +121,75 @@
    </ControlTemplate>
   </Setter.Value></Setter>
  </Style>
- <ControlTemplate TargetType="ComboBox" x:Key="Combo">
+ <Style x:Key="ReferenceRow" TargetType="ComboBoxItem">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Foreground" Value="#223351"/>
+  <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+  <Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="ComboBoxItem">
+    <Border Name="Row" CornerRadius="8" Margin="0,1" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+     <Grid>
+      <Border Name="Accent" HorizontalAlignment="Left" Width="3" CornerRadius="1.5" Margin="4,8,0,8"/>
+      <Path Name="Tick" Visibility="Collapsed" Data="M1,6 L5,10 L13,2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,13,0" Stroke="#3159DB" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+      <ContentPresenter Margin="14,7,38,7" VerticalAlignment="Center"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsSelected" Value="True">
+      <Setter TargetName="Row" Property="Background" Value="#EBF1FF"/>
+      <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+      <Setter Property="Foreground" Value="#234DD2"/>
+     </Trigger>
+     <Trigger Property="IsHighlighted" Value="True">
+      <Setter TargetName="Row" Property="Background" Value="#DDE9FF"/>
+      <Setter TargetName="Row" Property="BorderBrush" Value="#94B4FA"/>
+      <Setter TargetName="Accent" Property="Background" Value="#315FE3"/>
+      <Setter Property="Foreground" Value="#163FAA"/>
+     </Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate>
+  </Setter.Value></Setter>
+ </Style>
+ <ControlTemplate TargetType="ComboBox" x:Key="ReferencePicker">
   <Grid>
-   <TextBox Name="PART_EditableTextBox" Style="{StaticResource Box}" Margin="0,0,37,0" MaxLength="44" Foreground="#17243D"/>
-   <ToggleButton Width="36" HorizontalAlignment="Right" Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
-     <Border Background="Transparent"><Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,0 L5,5 10,0" Stroke="#526583" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Border>
-    </ControlTemplate></ToggleButton.Template>
+   <Border Name="ReferenceField" CornerRadius="9" Background="#F3F6FF" BorderBrush="#CAD9F9" BorderThickness="1" Padding="11,6">
+    <DockPanel VerticalAlignment="Center">
+     <Viewbox DockPanel.Dock="Left" Width="18" Height="18" Margin="0,0,9,0">
+      <Canvas Width="24" Height="24">
+       <Rectangle Canvas.Left="2" Canvas.Top="4" Width="20" Height="16" RadiusX="4" RadiusY="4" Stroke="#4166DC" StrokeThickness="1.8"/>
+       <Path Data="M10,8 L16,12 L10,16 Z" Fill="#4166DC" Stroke="#4166DC" StrokeLineJoin="Round"/>
+      </Canvas>
+     </Viewbox>
+     <Path Name="Caret" DockPanel.Dock="Right" Data="M1,1 L6,6 L11,1" Stroke="#4166DC" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="9,0,3,0"/>
+     <TextBlock Name="ReferenceText" Text="{Binding SelectedItem.Caption,RelativeSource={RelativeSource TemplatedParent}}" Foreground="#254EC2" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Border>
+   <ToggleButton Name="ReferenceToggle" Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
    </ToggleButton>
    <Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-    <Border Background="White" CornerRadius="9" BorderBrush="#DAE1EE" BorderThickness="1" Margin="0,4" Padding="5" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}">
-     <ScrollViewer MaxHeight="182"><ItemsPresenter/></ScrollViewer>
+    <Border Name="ReferenceMenu" Background="White" CornerRadius="11" BorderBrush="#C8D7F3" BorderThickness="1" Margin="0,4" Padding="5" Width="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}">
+     <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
+      <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+     </ScrollViewer>
     </Border>
    </Popup>
   </Grid>
+  <ControlTemplate.Triggers>
+   <Trigger Property="IsMouseOver" Value="True">
+    <Setter TargetName="ReferenceField" Property="Background" Value="#EAF0FF"/>
+    <Setter TargetName="ReferenceField" Property="BorderBrush" Value="#99B1EF"/>
+   </Trigger>
+   <Trigger Property="IsKeyboardFocusWithin" Value="True">
+    <Setter TargetName="ReferenceField" Property="BorderBrush" Value="#4369EF"/>
+   </Trigger>
+   <Trigger Property="IsDropDownOpen" Value="True">
+    <Setter TargetName="ReferenceField" Property="BorderBrush" Value="#4369EF"/>
+    <Setter TargetName="ReferenceField" Property="Background" Value="White"/>
+    <Setter TargetName="Caret" Property="Data" Value="M1,6 L6,1 L11,6"/>
+   </Trigger>
+  </ControlTemplate.Triggers>
  </ControlTemplate>
- <Style TargetType="ComboBoxItem">
-  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
-   <Border Name="Item" CornerRadius="6" Background="Transparent" Padding="10,8"><ContentPresenter/></Border>
-   <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#ECF1FF"/><Setter Property="Foreground" Value="#3159DB"/></Trigger></ControlTemplate.Triggers>
-  </ControlTemplate></Setter.Value></Setter>
- </Style>
 <Style TargetType="ScrollBar">
  <Setter Property="Width" Value="12"/>
  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
@@ -270,8 +337,8 @@
  </StackPanel></Grid>
       <Border Name="SearchField" Style="{StaticResource Field}" Margin="0,13,0,5" MinHeight="44">
        <DockPanel>
-        <Button DockPanel.Dock="Right" Name="ClearQuery" ToolTip="重选耳机" AutomationProperties.Name="重选耳机" Style="{StaticResource Quiet}" Padding="8,2" MinHeight="27">
-         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M21,10 A9,9 0 0 0 5,6 L3,9 M3,3 V9 H9 M3,14 A9,9 0 0 0 19,18 L21,15 M21,21 V15 H15" Stroke="#4166DC" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
+        <Button DockPanel.Dock="Right" Name="ClearQuery" ToolTip="清空当前型号、名称和素材，保留已应用的配置" AutomationProperties.Name="清空耳机信息" Style="{StaticResource FieldAction}">
+         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M3,3 L21,21 M21,3 L3,21" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>
         </Button>
         <Viewbox Width="17" Height="17" Margin="0,0,10,0"><Canvas Width="24" Height="24"><Path Data="M17,17 L22,22 M18,10 A8,8 0 1,1 2,10 A8,8 0 1,1 18,10" Stroke="#6980A7" StrokeThickness="2" StrokeEndLineCap="Round"/></Canvas></Viewbox>
         <Grid><TextBox Name="Query" Style="{StaticResource Box}" AutomationProperties.Name="名称或设备编号" MaxLength="96"/><TextBlock Name="Watermark" Text="搜索耳机名称或设备编号" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="#8491A9"/></Grid>
@@ -286,14 +353,23 @@
       <StackPanel Name="SelectedPanel" Visibility="Collapsed">
        <TextBlock Name="Chosen" Foreground="#657A9B" FontSize="12" TextWrapping="Wrap" Margin="2,1,0,7"/>
        <TextBlock Name="Caution" Foreground="#9B550F" Style="{StaticResource Note}" Margin="0,2,0,5"/>
-       <ComboBox Name="Refs" Visibility="Collapsed" Margin="0,0,0,5" MinHeight="33" Background="#F3F6FF" Foreground="#2951C1" BorderBrush="#D5E0F7" Padding="7,4" FontSize="13"/>
+       <ComboBox Name="Refs" Visibility="Collapsed" Margin="0,2,0,5" MinHeight="41" MaxDropDownHeight="246" FontSize="14" AutomationProperties.Name="选择参考动画" Template="{StaticResource ReferencePicker}" ItemContainerStyle="{StaticResource ReferenceRow}" TextSearch.TextPath="Title">
+        <ComboBox.ItemTemplate>
+         <DataTemplate>
+          <StackPanel>
+           <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+           <TextBlock Text="{Binding Detail}" Foreground="#536887" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+         </DataTemplate>
+        </ComboBox.ItemTemplate>
+       </ComboBox>
        <DockPanel Margin="1,8,0,6">
         <TextBlock Text="弹窗名称" FontWeight="SemiBold" Foreground="#293E64" FontSize="15"/>
         <Border Margin="9,0,0,0" Padding="7,1" CornerRadius="5" Background="#EAF0FF" HorizontalAlignment="Left"><TextBlock Text="可自定义" FontSize="12" Foreground="#3159DB"/></Border>
        </DockPanel>
        <Border Style="{StaticResource Field}" MinHeight="44"><DockPanel>
-        <Button Name="EditName" DockPanel.Dock="Right" Style="{StaticResource Quiet}" ToolTip="编辑弹窗名称" Padding="8,2" MinHeight="27">
-         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M4,16 L3,21 L8,20 L21,7 L17,3 Z M14,6 L18,10 M12,21 L22,21" Stroke="#4166DC" StrokeThickness="1.8" StrokeLineJoin="Round"/></Canvas></Viewbox>
+        <Button Name="EditName" DockPanel.Dock="Right" Style="{StaticResource FieldAction}" ToolTip="编辑弹窗名称" AutomationProperties.Name="编辑弹窗名称">
+         <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path Data="M4,16 L3,21 L8,20 L21,7 L17,3 Z M14,6 L18,10 M12,21 L22,21" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeLineJoin="Round"/></Canvas></Viewbox>
         </Button>
         <TextBox Name="Model" Style="{StaticResource Box}" FontSize="16" MaxLength="44" AutomationProperties.Name="自定义弹窗名称"/>
        </DockPanel></Border>

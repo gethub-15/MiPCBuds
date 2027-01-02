@@ -26,6 +26,14 @@ internal partial class Studio {
  ListBox ResultsList{get{return Get<ListBox>("SearchList");}}
  CheckBox Same{get{return Get<CheckBox>("ShareAll");}}
  bool Complete{get{return pieces.All(b=>b!=null);}}
+ sealed class ReferenceChoice {
+  internal readonly ModelEntry entry;
+  internal ReferenceChoice(ModelEntry value){entry=value;}
+  public string Title{get{return entry==null?"不借用参考动画":entry.Title;}}
+  public string Detail{get{return entry==null?"尝试获取本款动画，也可自行添加":entry.Codes;}}
+  public string Caption{get{return entry==null?"选择参考动画":entry.Title;}}
+  public override string ToString(){return Title;}
+ }
  sealed class Tile {
   internal Image img=new Image{Width=120,Height=113,Stretch=Stretch.Uniform};
   internal TextBlock hint=new TextBlock{HorizontalAlignment=HorizontalAlignment.Center,FontSize=12,Foreground=Ink("#687B9C")};
@@ -96,7 +104,7 @@ internal partial class Studio {
    Advance(tiles);
   };
   win.Closed+=(s,e)=>{animate.Stop();CancelFetch();CancelOriginals();};
-  Bind("ClearQuery",ResetSearch);
+  Bind("ClearQuery",ClearEditor);
   Bind("SyncConnected",()=>{
    if(busy||pieces[0]==null||Modified(3))return;
    var next=pieces.ToArray();next[3]=next[0];selected=3;
@@ -122,8 +130,8 @@ internal partial class Studio {
   ResultsList.SelectionChanged+=(s,e)=>{var item=ResultsList.SelectedItem as ModelEntry;if(item!=null&&!editing)SelectItem(item);};
   Get<ComboBox>("Refs").SelectionChanged+=(s,e)=>{
    var list=Get<ComboBox>("Refs");if(editing||list.SelectedIndex<0||chosen==null)return;
-   var row=list.SelectedIndex==0?chosen:(ModelEntry)list.SelectedItem;
-   Fetch(row);
+   var choice=(ReferenceChoice)list.SelectedItem;
+   Fetch(choice.entry??chosen);
   };
   Same.Click+=(s,e)=>{
    CancelFetch();
@@ -159,6 +167,13 @@ internal partial class Studio {
   if(items.Count>0)ResultsList.ScrollIntoView(items[0]);
  }
  string previousQuery;
+ void ClearEditor(){
+  Get<ComboBox>("Refs").IsDropDownOpen=false;
+  pendingName=PrepModel.Text="";
+  Hits.ItemsSource=null;
+  Setup("","","");
+  Keyboard.ClearFocus();
+ }
  void ResetSearch(){
   if(Query.IsReadOnly)previousQuery=Query.Text;
   editing=true;Query.IsReadOnly=false;Query.Clear();editing=false;
@@ -170,15 +185,14 @@ internal partial class Studio {
   Label("Chosen").Text=row.Codes;
   var refs=Get<ComboBox>("Refs");refs.Items.Clear();
   if(row.refs.Length>0){
-   refs.Items.Add("待核实  ·  选择可借用的参考动画");
-   foreach(string code in row.refs)refs.Items.Add(ModelEntry.All.Single(i=>i.id==code));
+   refs.Items.Add(new ReferenceChoice(null));
+   foreach(string code in row.refs)refs.Items.Add(new ReferenceChoice(ModelEntry.All.Single(i=>i.id==code)));
    refs.SelectedIndex=0;
   }
   Visible("Refs",row.refs.Length>0);
   string warning=(row.Legacy?"旧款编号仅供选图，需开盖识别真实快连编号。":"")+row.note;
   if(row.refs.Length>0){
-   var target=ModelEntry.All.First(i=>i.id==row.refs[0]);
-   warning=(row.note.Contains("G10")?"仅白色引导图相同，快连四段未核实。":row.kind.Contains("系统有回退")?"部分系统可回退，原包是否一致待核实。":"本款配色和四段动画待核实。")+"可借用 "+target.name+" 的动画，保留当前设备编号。";
+   warning=(row.note.Contains("G10")?"仅白色引导图相同，四段动画待核实。":row.kind.Contains("系统有回退")?"部分系统可回退，原包是否一致待核实。":"本款配色和动画待核实。")+"借用动画不会更改设备编号。";
   }
   Label("Caution").ToolTip=row.note;
   Label("Caution").Text=warning;Visible("Caution",warning!="");editing=false;if(fetch)Fetch(row);

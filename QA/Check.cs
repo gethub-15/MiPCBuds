@@ -184,6 +184,94 @@ class Check {
   s.Reload(false);
   Console.WriteLine("PASS 27 settings states / dismiss / power transition / timeout and retry");
  }
+ static void TestEditorControls(){
+  var s=new Studio();
+  var clear=s.Get<Button>("ClearQuery");
+  var combo=s.Get<ComboBox>("Refs");
+  var installed=s.pods.Items.Cast<Pod>().ToArray();
+  Action reset=()=>{
+   Assert(clear.IsEnabled,"clear enabled");
+   clear.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+   Assert(s.Query.Text==""&&!s.Query.IsReadOnly&&s.model.Text==""&&s.gif==null&&s.pieces.All(x=>x==null),"clear draft");
+   Assert(combo.Items.Count==0&&combo.Visibility==Visibility.Collapsed&&s.Get<Border>("Drop").Visibility==Visibility.Collapsed,"clear choices");
+   Assert(s.Get<Button>("Apply").Visibility==Visibility.Collapsed&&s.Get<Viewbox>("Welcome").Visibility==Visibility.Visible&&!clear.IsEnabled,"back to initial state");
+   Assert(installed.SequenceEqual(s.pods.Items.Cast<Pod>()),"applied items preserved");
+  };
+  s.Query.Text="Redmi";
+  reset();
+  var row=ModelEntry.All.Single(x=>x.id=="01011B07");
+  s.MaterialFetch=(url,max,token)=>{throw new IOException("测试离线");};
+  s.SelectItem(row);
+  for(int i=0;i<20;i++){Pump();Thread.Sleep(5);}
+  Layout(s,994,860,1,"reference");
+  Assert(combo.Items.Count==row.refs.Length+1&&combo.SelectedIndex==0,"reference options");
+  var caption=(TextBlock)combo.Template.FindName("ReferenceText",combo);
+  Assert(caption.Text=="选择参考动画","reference prompt");
+  var menu=(Border)combo.Template.FindName("ReferenceMenu",combo);
+  var borrowed=ModelEntry.All.Single(x=>x.id==row.refs[0]);
+  s.MaterialFetch=(url,max,token)=>Task.FromResult(Local(borrowed.files[0]));
+  s.model.Text="我的 Redmi Buds 6 Lite";
+  combo.SelectedIndex=1;
+  for(int i=0;i<800&&s.gif==null;i++){Pump();Thread.Sleep(10);}
+  Pump();
+  Assert(s.gif!=null&&caption.Text==borrowed.Title&&s.model.Text=="我的 Redmi Buds 6 Lite"&&s.Get<TextBlock>("Chosen").Text==row.Codes,"borrow animation only");
+  Layout(s,994,847,1,"reference-selected");
+  Action checkIcons=()=>{
+   var pen=s.Get<Button>("EditName");
+   var first=(Viewbox)clear.Content;var second=(Viewbox)pen.Content;
+   var page=s.Get<Grid>("Page");
+   Assert(first.RenderSize==second.RenderSize&&first.ActualWidth==17&&first.ActualHeight==17,"matching icon sizes");
+   Assert(Math.Abs(first.TranslatePoint(new Point(),page).X-second.TranslatePoint(new Point(),page).X)<0.1,"aligned field actions");
+   Assert(clear.RenderSize==pen.RenderSize&&!Walk<TextBlock>(clear).Any()&&((SolidColorBrush)clear.Background).Color.A==0,"clear icon only");
+  };
+  checkIcons();
+  Action<string> renderMenu=name=>{
+   var constraint=new Size(combo.ActualWidth,Double.PositiveInfinity);
+   menu.Measure(constraint);menu.Arrange(new Rect(menu.DesiredSize));menu.UpdateLayout();Pump();
+   Assert(Math.Abs(combo.ActualWidth-menu.ActualWidth)<2&&menu.ActualHeight>110,"reference popup size "+menu.RenderSize);
+   Assert(Walk<ComboBoxItem>(menu).Count()==combo.Items.Count,"reference rows");
+   Assert(Walk<TextBlock>(menu).Any(t=>t.Text==borrowed.Codes),"region and id");
+   File.WriteAllBytes(@"QA\"+name+".png",Render(menu,1.5));
+  };
+  renderMenu("reference-menu");
+  Layout(s,396,760,1,"reference-narrow");checkIcons();renderMenu("reference-menu-narrow");
+  var share=s.Get<CheckBox>("ShareAll");share.IsChecked=true;share.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  reset();
+  Assert(share.IsChecked==false,"clear shared mode");
+  s.SelectItem(row,false);
+  s.Query.RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice,0,System.Windows.Input.MouseButton.Left){RoutedEvent=UIElement.PreviewMouseLeftButtonDownEvent});
+  reset();
+  var started=new ManualResetEventSlim();
+  var pending=new TaskCompletionSource<byte[]>();
+  bool cancelled=false;
+  s.MaterialFetch=(url,max,token)=>{token.Register(()=>cancelled=true);started.Set();return pending.Task;};
+  s.SelectItem(borrowed);Assert(started.Wait(3000),"pending request");
+  reset();
+  pending.SetResult(Local(borrowed.files[0]));
+  for(int i=0;i<30;i++){Pump();Thread.Sleep(5);}
+  Assert(cancelled&&s.gif==null&&s.Get<TextBlock>("Transfer").Text=="","stale download after clear");
+  Layout(s,994,798,1,"editor-cleared");
+  // Exercise the real WPF template and both directions of its toggle binding in a transparent window.
+  s.SelectItem(ModelEntry.All.OrderByDescending(x=>x.refs.Length).First(),false);
+  s.win.Opacity=0;s.win.ShowInTaskbar=false;s.win.ShowActivated=false;
+  var root=(ScrollViewer)s.win.Content;root.ClearValue(FrameworkElement.WidthProperty);root.ClearValue(FrameworkElement.HeightProperty);
+  var popup=(System.Windows.Controls.Primitives.Popup)combo.Template.FindName("PART_Popup",combo);
+  var toggle=(System.Windows.Controls.Primitives.ToggleButton)combo.Template.FindName("ReferenceToggle",combo);
+  popup.PopupAnimation=System.Windows.Controls.Primitives.PopupAnimation.None;
+  menu.Opacity=0;
+  try{
+   s.win.Show();Pump();
+   toggle.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty,true);Pump();
+   Assert(popup.IsOpen&&combo.IsDropDownOpen&&Math.Abs(menu.ActualWidth-combo.ActualWidth)<2,"reference menu opens full width");
+   var scroll=Walk<ScrollViewer>(menu).First();
+   Assert(scroll.ScrollableHeight>0&&scroll.ScrollableWidth<1,"long reference menu scrolls vertically");
+   scroll.ScrollToBottom();Pump();
+   Assert(scroll.VerticalOffset>0,"last reference reachable");
+   combo.IsDropDownOpen=false;Pump();
+   Assert(!popup.IsOpen&&toggle.IsChecked==false,"reference menu closes");
+  }finally{s.win.Close();}
+  Console.WriteLine("PASS clear / reselect / reference menu / original id and name / async cancellation");
+ }
  static void TestCamera(){
   var empty=new string[0];
   var start="2027-01-02 13:08:13.8570 [1] INFO App-OnLaunched, createdNew: True ";
@@ -317,6 +405,7 @@ class Check {
     foreach(var h in replay)Console.WriteLine("ID "+h.id+" post="+h.post+" pre="+h.pre+" manager="+h.managerPost+" match="+(ModelEntry.ForId(h.id)==null?"unknown":ModelEntry.ForId(h.id).Title));
     return replay.Count==0?1:0;
    }
+   if(args.Length==0||args[0]=="editor"){TestEditorControls();if(args.Length!=0)return 0;}
    if(args.Length==0||args[0]=="camera"){TestCamera();if(args.Length!=0)return 0;}
    if(args.Length>0&&args[0]=="settings"){var window=new Studio();TestSettings(window);Layout(window,994,798,1,"home");return 0;}
    if(args.Length>0&&args[0]=="scan"){TestScanner();return 0;}
@@ -373,7 +462,7 @@ class Check {
    s.Get<ListBox>("SearchList").SelectedIndex=0;
    for(int i=0;i<1100&&s.gif==null;i++){Pump();Thread.Sleep(10);}
    Layout(s,970,770,1,"downloaded");Assert(s.gif!=null,"download");
-   Assert(s.Query.Text.Contains("Redmi Buds 3")&&s.Query.IsReadOnly&&s.Get<Button>("ClearQuery").ToolTip.ToString()=="重选耳机","selection");
+   Assert(s.Query.Text.Contains("Redmi Buds 3")&&s.Query.IsReadOnly&&s.Get<Button>("ClearQuery").ToolTip.ToString().Contains("清空"),"selection");
    Assert(s.Get<Button>("Apply").IsEnabled&&s.Get<TextBlock>("ApplyText").Text=="应用选定耳机配置","apply on factory");
    Assert(s.Get<TextBlock>("Transfer").Text=="小米原址下载成功 · 弹窗素材已准备好","transfer");
    samples=s.pieces.ToArray();

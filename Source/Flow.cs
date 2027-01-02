@@ -84,6 +84,7 @@ internal partial class Studio {
    if(i<3)Get<Border>("Line"+i).Background=Ink(done?"#B0E4D6":"#DFE6F4");
   }
   bool picked=Shown("SelectedPanel");
+  Btn("ClearQuery").IsEnabled=picked||previousQuery!=null||Query.Text.Length!=0||busy||pieces.Any(b=>b!=null)||Same.IsChecked==true;
   Visible("SyncConnected",picked&&OfferSync);
   bool scanRequired=picked&&confirmed==""&&store!=null;
   Visible("ScanWarning",scanRequired);Label("Task").Foreground=Ink(scanRequired?"#B55209":"#294FC1");
